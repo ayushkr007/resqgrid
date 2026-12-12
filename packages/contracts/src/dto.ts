@@ -323,6 +323,8 @@ export const ShelterDTO = z.object({
   readiness: Readiness.nullable(),
   lastVerifiedAt: MsDate.nullable(),
   managerName: z.string().nullable(),
+  /** When the control room last asked the manager to update ("Ask manager to update"). */
+  lastNudgedAt: MsDate.nullable(),
   openNeeds: z.array(ShelterNeed),
 });
 export type ShelterDTO = z.infer<typeof ShelterDTO>;

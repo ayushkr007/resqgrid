@@ -5,13 +5,14 @@ import {
   ALERT_SEVERITY, CreateAlertReq, PHASE, PROFILE_KEY,
   type AlertDTO, type AlertStatus, type Role,
 } from '@resqgrid/contracts';
-import { request } from '../../api/client';
+import { ApiError, request } from '../../api/client';
 import { errorMessage, useApi } from '../../api/useApi';
 import { Icon } from '../../components/Icon';
 import { StatusChip } from '../../components/StatusChip';
 import { btn, Card, ErrorBox, FieldError, inputCls, Loading } from '../../components/ui';
 import {
-  blankForm, emptyRow, formFromAlert, hasErrors, toRequest, validateForm,
+  aiSummary, approveBlocked, blankForm, emptyRow, formFromAlert, hasErrors, isBlankRow, reviewRequests,
+  rowsFromGuidance, toRequest, validateForm,
   type AlertForm, type FormErrors, type GuidanceRow,
 } from '../../lib/composer';
 import { formatDateTime } from '../../lib/format';
@@ -105,13 +106,24 @@ function TargetPicker({ value, onChange, disabled, error }: { value: string[]; o
 }
 
 // ── guidance editor ──────────────────────────────────────────────────────────
-function RowStatus({ status }: { status: GuidanceRow['status'] }) {
+function RowStatus({ row }: { row: GuidanceRow }) {
   const { t } = useTranslation();
+  const { status } = row;
   const look = status === 'aiDraft' ? 'bg-[#FDEBD3] text-[#8A3B05]' : status === 'reviewed' ? 'bg-[#DDF3E4] text-[#14652F]' : 'bg-[#E3E8F2] text-[#23304F]';
-  return <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${look}`}>{t(`composer.${status === 'new' ? 'new' : status}`)}</span>;
+  const label = status === 'reviewed' && row.ai && row.reviewedBy
+    ? t('composer.ai.reviewedBy', { name: row.reviewedBy })
+    : t(`composer.${status === 'new' ? 'new' : status}`);
+  return <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${look}`}>{label}</span>;
 }
 
-function GuidanceEditor({ rows, onChange, disabled, errors }: { rows: GuidanceRow[]; onChange: (r: GuidanceRow[]) => void; disabled: boolean; errors?: Record<string, string> }) {
+function GuidanceEditor({ rows, onChange, disabled, errors, onReview, reviewing, header }: {
+  rows: GuidanceRow[]; onChange: (r: GuidanceRow[]) => void; disabled: boolean; errors?: Record<string, string>;
+  /** Saves the row's current text and marks its AI cards reviewed. */
+  onReview?: (r: GuidanceRow) => void;
+  reviewing?: string | null;
+  /** AI controls and summary, shown under the heading. */
+  header?: ReactNode;
+}) {
   const { t } = useTranslation();
   const set = (key: string, patch: (r: GuidanceRow) => GuidanceRow) => onChange(rows.map((r) => (r.key === key ? patch(r) : r)));
   return (
@@ -120,8 +132,12 @@ function GuidanceEditor({ rows, onChange, disabled, errors }: { rows: GuidanceRo
         <h2 id="guidance-title" className="text-lg font-bold">{t('composer.guidance')}</h2>
         <p className="text-sm text-muted">{t('composer.guidanceHint')}</p>
       </div>
+      {header}
       {rows.map((r, i) => (
-        <div key={r.key} className={`rounded-xl border bg-white p-3 ${errors?.[r.key] ? 'border-red' : 'border-line'}`}>
+        <div
+          key={r.key}
+          className={`rounded-xl border bg-white p-3 ${errors?.[r.key] ? 'border-red' : r.status === 'aiDraft' ? 'border-2 border-amber bg-[#FFF9EF]' : 'border-line'}`}
+        >
           <div className="flex flex-wrap items-end gap-2">
             <label className="text-sm font-semibold">
               <span className="block text-xs text-muted">{t('composer.phase')} <span className="sr-only">#{i + 1}</span></span>
@@ -135,7 +151,18 @@ function GuidanceEditor({ rows, onChange, disabled, errors }: { rows: GuidanceRo
                 {PROFILE_KEY.map((p) => <option key={p} value={p}>{t(`profile.${p}`)}</option>)}
               </select>
             </label>
-            <RowStatus status={r.status} />
+            <RowStatus row={r} />
+            {!disabled && onReview && r.status === 'aiDraft' && (
+              <button
+                type="button"
+                onClick={() => onReview(r)}
+                disabled={reviewing !== null && reviewing !== undefined}
+                className="inline-flex min-h-touch items-center gap-1.5 rounded-lg border-2 border-navy bg-white px-3 text-sm font-semibold text-navy disabled:opacity-60"
+              >
+                <Icon name="check" className="h-4 w-4" />
+                {reviewing === r.key ? t('composer.ai.reviewing') : t('composer.ai.markReviewed')}
+              </button>
+            )}
             {!disabled && (
               <button type="button" onClick={() => onChange(rows.filter((x) => x.key !== r.key))} className="ml-auto inline-flex min-h-touch items-center gap-1 rounded-lg px-2 text-sm font-semibold text-[#9B1C1C]">
                 <Icon name="trash" className="h-4 w-4" />
@@ -177,6 +204,54 @@ function GuidanceEditor({ rows, onChange, disabled, errors }: { rows: GuidanceRo
         </button>
       )}
     </section>
+  );
+}
+
+// ── AI drafting ──────────────────────────────────────────────────────────────
+type AiState = { state: 'idle' | 'busy' | 'off' | 'error' | 'done'; msg?: string };
+
+function AiPanel({ canDraft, needsSave, ai, elapsed, onDraft, summary }: {
+  canDraft: boolean; needsSave: boolean; ai: AiState; elapsed: number; onDraft: () => void;
+  summary: { total: number; pending: number };
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className="space-y-2">
+      {canDraft && (
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={onDraft} disabled={ai.state === 'busy'} className={btn.secondary}>
+            <Icon name="book" />
+            {ai.state === 'busy' ? t('composer.ai.drafting') : t('composer.ai.draft')}
+          </button>
+          <p className="min-w-0 flex-1 text-xs text-muted">{t('composer.ai.hint')}</p>
+        </div>
+      )}
+      {needsSave && <p className="text-xs text-muted">{t('composer.ai.saveFirst')}</p>}
+      {ai.state === 'busy' && (
+        <p role="status" className="flex items-center gap-2 rounded-xl bg-[#E3E8F2] px-3 py-2 text-sm font-semibold text-[#23304F]">
+          <Icon name="sync" className="h-4 w-4 shrink-0 animate-spin" />
+          <span className="min-w-0 flex-1">{t('composer.ai.progress', { s: elapsed })}</span>
+        </p>
+      )}
+      {ai.state === 'off' && (
+        <div role="note" className="rounded-xl border border-line bg-[#E3E8F2] px-3 py-2 text-sm text-[#23304F]">
+          <p className="font-semibold">{t('composer.ai.offTitle')}</p>
+          <p className="mt-0.5">{t('composer.ai.offBody')}</p>
+        </div>
+      )}
+      {ai.state === 'error' && ai.msg && <ErrorBox message={ai.msg} />}
+      {ai.state === 'done' && ai.msg && <p role="status" className="rounded-xl bg-[#DDF3E4] px-3 py-2 text-sm font-semibold text-[#14652F]">{ai.msg}</p>}
+      {summary.total > 0 && (
+        <p
+          role="status"
+          className={`rounded-xl px-3 py-2 text-sm font-semibold ${summary.pending > 0 ? 'bg-[#FDEBD3] text-[#8A3B05]' : 'bg-[#DDF3E4] text-[#14652F]'}`}
+        >
+          {summary.pending > 0
+            ? t('composer.ai.pending', { pending: summary.pending, total: summary.total })
+            : t('composer.ai.allReviewed', { total: summary.total })}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -240,6 +315,19 @@ export default function A3AlertComposer() {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [historyKey, setHistoryKey] = useState(0);
+  /** Which action the current error belongs to, so it shows next to that action. */
+  const [errorAt, setErrorAt] = useState<string | null>(null);
+  const [ai, setAi] = useState<AiState>({ state: 'idle' });
+  const [elapsed, setElapsed] = useState(0);
+  const [reviewing, setReviewing] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (ai.state !== 'busy') return undefined;
+    const start = Date.now();
+    setElapsed(0);
+    const h = setInterval(() => setElapsed(Math.round((Date.now() - start) / 1000)), 1000);
+    return () => clearInterval(h);
+  }, [ai.state]);
 
   // Load (or reset for a new alert) whenever the route changes.
   useEffect(() => {
@@ -252,6 +340,7 @@ export default function A3AlertComposer() {
     }
     setErrors({});
     setApiError(null);
+    setAi({ state: 'idle' });
   }, [id, existing.data]);
 
   const status = alert?.status ?? null;
@@ -263,6 +352,7 @@ export default function A3AlertComposer() {
   async function run(action: string, fn: () => Promise<AlertDTO>, doneKey: string) {
     setBusy(action);
     setApiError(null);
+    setErrorAt(action);
     setDone(null);
     try {
       const a = await fn();
@@ -280,6 +370,12 @@ export default function A3AlertComposer() {
 
   function save(e: FormEvent) {
     e.preventDefault();
+    setErrorAt('save');
+    // Saving re-writes guidance as human-written, so unreviewed AI drafts must be reviewed (or removed) first.
+    if (approveBlocked(form.rows)) {
+      setApiError(t('composer.ai.saveBlocked'));
+      return;
+    }
     const v = validateForm(form);
     setErrors(v);
     if (hasErrors(v)) {
@@ -294,6 +390,48 @@ export default function A3AlertComposer() {
     }
     void run('save', () => (alert ? request('updateAlert', { params: { id: alert.id }, body }) : request('createAlert', { body })), 'saved');
   }
+
+  /** Asks the AI service for guidance drafted from the saved warning text; drafts arrive unreviewed. */
+  async function draftWithAi() {
+    if (!alert) return;
+    setAi({ state: 'busy' });
+    setApiError(null);
+    setDone(null);
+    try {
+      const cards = await request('draftGuidance', { params: { id: alert.id } });
+      const added = rowsFromGuidance(cards);
+      setForm((f) => ({ ...f, rows: [...f.rows.filter((r) => !isBlankRow(r)), ...added] }));
+      setAi({ state: 'done', msg: t('composer.ai.done', { n: added.length }) });
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'CONFLICT' && /not enabled/i.test(e.message)) setAi({ state: 'off' });
+      else setAi({ state: 'error', msg: errorMessage(e, t('composer.ai.failed')) });
+    }
+  }
+
+  /** Saves the row's edited text to its cards and marks them reviewed by the signed-in officer. */
+  async function review(r: GuidanceRow) {
+    setErrorAt('save');
+    const plan = reviewRequests(r);
+    if (!plan.ok) {
+      setApiError(t('composer.ai.emptyCard', { lang: t(plan.lang === 'en' ? 'composer.english' : 'composer.odia') }));
+      return;
+    }
+    setReviewing(r.key);
+    setApiError(null);
+    try {
+      let by: string | null = null;
+      for (const item of plan.items) by = (await request('reviewGuidance', { params: { id: item.id }, body: item.body })).reviewedBy;
+      setForm((f) => ({ ...f, rows: f.rows.map((x) => (x.key === r.key ? { ...x, status: 'reviewed', ai: true, reviewedBy: by } : x)) }));
+    } catch (e) {
+      setApiError(errorMessage(e, t('error.generic')));
+    } finally {
+      setReviewing(null);
+    }
+  }
+
+  const summary = aiSummary(form.rows);
+  const actionError = apiError && errorAt && ['approve', 'publish', 'cancel'].includes(errorAt) ? apiError : null;
+  const formError = apiError && !actionError ? apiError : null;
 
   if (id && existing.loading) return <Loading />;
   if (id && existing.error && !existing.data) return <ErrorBox message={errorMessage(existing.error, t('error.generic'))} onRetry={existing.reload} />;
@@ -314,7 +452,7 @@ export default function A3AlertComposer() {
         </p>
         {!editable && alert && <p className="rounded-xl bg-[#E3E8F2] px-3 py-2 text-sm font-semibold text-[#23304F]">{t('composer.readOnly', { status: t(`status.alert.${alert.status}`) })}</p>}
         {done && <p role="status" className="rounded-xl bg-[#DDF3E4] px-3 py-2 text-sm font-semibold text-[#14652F]">{done}</p>}
-        {apiError && <ErrorBox message={apiError} />}
+        {formError && <ErrorBox message={formError} />}
       </header>
 
       <form id={formId} onSubmit={save} noValidate className="grid gap-5 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -354,7 +492,24 @@ export default function A3AlertComposer() {
 
         <div className="space-y-5">
           <Card>
-            <GuidanceEditor rows={form.rows} onChange={(rows) => patch({ rows })} disabled={!editable} errors={errors.rows} />
+            <GuidanceEditor
+              rows={form.rows}
+              onChange={(rows) => patch({ rows })}
+              disabled={!editable}
+              errors={errors.rows}
+              onReview={(r) => void review(r)}
+              reviewing={reviewing}
+              header={(
+                <AiPanel
+                  canDraft={!!alert && status === 'draft' && role === 'deoc_officer'}
+                  needsSave={!alert && role === 'deoc_officer'}
+                  ai={ai}
+                  elapsed={elapsed}
+                  onDraft={() => void draftWithAi()}
+                  summary={summary}
+                />
+              )}
+            />
           </Card>
 
           <Card className="space-y-3">
@@ -384,6 +539,10 @@ export default function A3AlertComposer() {
                 </button>
               )}
             </div>
+            {actionError && <ErrorBox message={actionError} />}
+            {alert && status === 'draft' && approveBlocked(form.rows) && (
+              <p className="rounded-lg bg-[#FDEBD3] px-3 py-2 text-sm font-semibold text-[#8A3B05]">{t('composer.ai.approveBlocked')}</p>
+            )}
             {alert && status === 'draft' && role !== 'collector' && <p className="text-sm text-muted">{t('composer.onlyCollector')}</p>}
             {alert && status === 'draft' && <p className="text-sm text-muted">{t('composer.needsApproval')}</p>}
 

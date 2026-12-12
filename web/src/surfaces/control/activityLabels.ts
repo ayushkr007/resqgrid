@@ -6,7 +6,7 @@ export const KNOWN_ACTIONS = [
   'sos.create', 'sos.verify', 'sos.duplicate', 'sos.assign', 'sos.escalate',
   'task.accepted', 'task.on_the_way', 'task.reached', 'task.resolved', 'task.needs_help', 'task.escalated',
   'alert.create', 'alert.update', 'alert.approve', 'alert.publish', 'alert.cancel',
-  'ack.confirm', 'citizen.login', 'citizen.assisted', 'shelter.update',
+  'ack.confirm', 'citizen.login', 'citizen.assisted', 'shelter.update', 'shelter.nudge', 'guidance.ai_draft',
 ] as const;
 export type KnownAction = (typeof KNOWN_ACTIONS)[number];
 

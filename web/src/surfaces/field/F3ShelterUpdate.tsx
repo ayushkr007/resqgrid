@@ -13,6 +13,7 @@ import {
   READINESS_KEYS, SUPPLY_KEYS, SUPPLY_LEVELS, validateOccupancy, type ShelterForm, type SupplyKey,
 } from '../../lib/shelter';
 import { pickName, useLang } from '../../lib/useLang';
+import { nudgeOutstanding } from '../../lib/nudge';
 import { NeedsLoginBanner } from '../../offline/NeedsLoginBanner';
 import { enqueue, retryItem } from '../../offline/sync';
 import { useOutboxKind } from '../../offline/useLive';
@@ -198,7 +199,8 @@ export default function F3ShelterUpdate() {
   const list = useApi(
     (signal) => request('listShelters', { query: villageId ? { villageId } : {}, signal }),
     [villageId],
-    { cacheKey: `f3-shelters:${villageId ?? 'all'}` },
+    // Polls so a "please update" request from the control room shows up without a reload.
+    { cacheKey: `f3-shelters:${villageId ?? 'all'}`, pollMs: 30_000 },
   );
   const shelter = list.data ? pickManagerShelter(list.data, staff?.name) : null;
 
@@ -210,6 +212,12 @@ export default function F3ShelterUpdate() {
     const unverified = isUnverified(shelter.status, shelter.lastVerifiedAt);
     body = (
       <div className="space-y-4">
+        {nudgeOutstanding(shelter) && shelter.lastNudgedAt !== null && (
+          <p role="alert" className="flex items-start gap-2 rounded-xl border-2 border-amber bg-[#FFF1C2] px-3 py-3 text-base font-bold text-[#7A4F00]">
+            <Icon name="megaphone" className="mt-0.5 h-5 w-5 shrink-0" />
+            <span className="min-w-0 flex-1">{t('shelter.nudged', { time: formatTime(shelter.lastNudgedAt, lang) })}</span>
+          </p>
+        )}
         <Card aria-labelledby="sh-name">
           <div className="flex flex-wrap items-start gap-2">
             <h2 id="sh-name" className="min-w-0 flex-1 text-lg font-bold leading-snug">{pickName(lang, shelter)}</h2>

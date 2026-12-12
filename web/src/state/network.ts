@@ -16,12 +16,19 @@ interface NetworkState {
   setOfflineReady: (v: boolean) => void;
 }
 
+/** True only when the app's own offline worker (/sw.js) controls the page — not the MSW mock worker. */
+export function appWorkerControls(): boolean {
+  if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return false;
+  const c = navigator.serviceWorker.controller;
+  return c !== null && new URL(c.scriptURL).pathname === '/sw.js';
+}
+
 export const useNetwork = create<NetworkState>((set) => ({
   online: typeof navigator === 'undefined' ? true : navigator.onLine,
   pendingCount: 0,
   lastSyncedAt: null,
   needsLogin: false,
-  offlineReady: typeof navigator !== 'undefined' && 'serviceWorker' in navigator && navigator.serviceWorker.controller !== null,
+  offlineReady: appWorkerControls(),
   setOnline: (online) => set({ online }),
   setPendingCount: (pendingCount) => set({ pendingCount }),
   markSynced: (at = Date.now()) => set({ lastSyncedAt: at }),
@@ -33,5 +40,5 @@ if (typeof window !== 'undefined') {
   window.addEventListener('online', () => useNetwork.getState().setOnline(true));
   window.addEventListener('offline', () => useNetwork.getState().setOnline(false));
   // A worker that takes control after load (first visit) also makes the app offline-ready.
-  navigator.serviceWorker?.addEventListener('controllerchange', () => useNetwork.getState().setOfflineReady(true));
+  navigator.serviceWorker?.addEventListener('controllerchange', () => useNetwork.getState().setOfflineReady(appWorkerControls()));
 }

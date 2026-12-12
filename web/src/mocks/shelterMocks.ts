@@ -4,6 +4,7 @@
  */
 import { computeShelterStatus, type RouteKey, type ShelterDTO } from '@resqgrid/contracts';
 import { fixtures } from '@resqgrid/contracts/fixtures';
+import { MockError } from './mockError';
 
 type Override = (req: Request) => Promise<unknown> | unknown;
 
@@ -40,6 +41,15 @@ export function applyShelterUpdate(p: {
 export const shelterOverrides: Partial<Record<RouteKey, Override>> = {
   listShelters: () => [current()],
   getShelter: () => current(),
+  // Same rule as the server: one request per 10 minutes.
+  nudgeShelter: () => {
+    const last = shelter.lastNudgedAt;
+    if (last !== null && Date.now() - last < 10 * 60_000) {
+      throw new MockError('CONFLICT', `Already asked ${Math.max(1, Math.round((Date.now() - last) / 60_000))} min ago`, 409);
+    }
+    shelter = { ...shelter, lastNudgedAt: Date.now() };
+    return { sent: true };
+  },
   updateShelter: async (req) => {
     applyShelterUpdate(await req.json());
     return current();

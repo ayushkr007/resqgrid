@@ -31,6 +31,8 @@ export interface ShelterRow {
   id: string; village_id: string; manager_user_id: string | null; manager_name?: string | null;
   name: string; name_or: string; lat: number; lng: number; capacity: number; occupancy: number;
   facilities_json: string; supplies_json: string | null; readiness_json: string | null; last_verified_at: number | null;
+  /** Added by migration 002; absent on a row read before it ran. */
+  last_nudged_at?: number | null;
 }
 
 export interface ShelterNeedRow {
@@ -113,6 +115,7 @@ export function mapShelter(r: ShelterRow, needs: ShelterNeedRow[] = [], now = Da
     readiness: parseJson(Readiness, r.readiness_json),
     lastVerifiedAt: r.last_verified_at,
     managerName: r.manager_name ?? null,
+    lastNudgedAt: r.last_nudged_at ?? null,
     openNeeds: needs
       .filter((n) => n.status === 'open')
       .map((n) => ({ id: n.id, item: n.item, quantity: n.quantity, status: n.status, createdAt: n.created_at })),

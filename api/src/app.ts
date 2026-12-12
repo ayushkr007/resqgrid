@@ -21,15 +21,17 @@ import { registerTaskRoutes } from './modules/tasks/tasks.routes';
 import { registerSyncRoutes } from './modules/sync/sync.routes';
 import { registerAuditRoutes } from './modules/audit/audit.routes';
 import { registerReportRoutes } from './modules/reports/reports.routes';
+import { createAnthropicDrafter, type GuidanceDrafter } from './services/ai';
 
 export function createLogger(cfg: Config): Logger {
   return pino({ level: cfg.NODE_ENV === 'test' ? 'silent' : cfg.LOG_LEVEL });
 }
 
 /** Builds the Express app. The database and config are passed in so tests can use an in-memory DB. */
-export function createApp(deps: { db: DB; cfg: Config; log?: Logger }): Express {
+export function createApp(deps: { db: DB; cfg: Config; log?: Logger; drafter?: GuidanceDrafter }): Express {
   const log = deps.log ?? createLogger(deps.cfg);
-  const ctx: AppContext = { db: deps.db, cfg: deps.cfg, log };
+  const drafter = deps.drafter ?? (deps.cfg.AI_PROVIDER === 'anthropic' ? createAnthropicDrafter(deps.cfg) : undefined);
+  const ctx: AppContext = { db: deps.db, cfg: deps.cfg, log, drafter };
 
   const app = express();
   app.disable('x-powered-by');

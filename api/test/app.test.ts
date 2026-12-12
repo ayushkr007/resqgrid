@@ -11,7 +11,7 @@ describe('GET /api/v1/health', () => {
     const res = await request(app).get('/api/v1/health');
     expect(res.status).toBe(200);
     const body = envelopeOk(HealthRes).parse(res.body);
-    expect(body.data).toEqual({ dbOk: true, lastMigration: '001_init.sql', demoMode: true });
+    expect(body.data).toEqual({ dbOk: true, lastMigration: '002_shelter_nudge.sql', demoMode: true });
   });
 });
 

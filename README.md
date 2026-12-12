@@ -13,7 +13,7 @@ One installable app with three surfaces:
 
 Stack (slide 7, unchanged): React + Vite, Tailwind CSS, Node.js + Express, SQLite, PWA + Service Workers, IndexedDB, Leaflet.
 
-> **Status:** Phase 0 (kickoff) done. Code lands phase by phase — see "Build phases" below.
+> **Status:** Phases 0–5 done. IC-4 (full demo, 46 checks) passed on 12 Dec 2026. **Feature freeze is on:** from here only crash fixes, contract-parse fixes, broken demo-flow fixes, copy/typo fixes and CSS fixes that don't change logic.
 
 ## Plans
 
@@ -93,6 +93,23 @@ Full target structure: plan doc section 17.
 - **Any change to `packages/contracts` needs one frontend and one backend approval.**
 - Messages in the team channel use three types only: `CONTRACT-CHANGE`, `BLOCKED`, `CHECKPOINT`.
 - Never commit `.env`, the database file, or real phone numbers.
+
+## Demo checks (run before every rehearsal)
+
+With a fresh seed (`npm run seed`), the API on :4000, and the built app served (`cd web && npm run build && VITE_HTTPS=false npx vite preview --port 5185`):
+
+```bash
+BASE=http://localhost:5185 OUT=/tmp node tools/qa/checkpoint-ic2.mjs        # steps 1-5: logins, approve/publish, alert, ack
+BASE=http://localhost:5185 OUT=/tmp node tools/qa/checkpoint-ic3.mjs        # steps 6-10: offline SOS -> resolved
+BASE=http://localhost:5185 OUT=/tmp node tools/qa/checkpoint-ic4-tail.mjs   # steps 11-12: shelter update, SITREP on one page
+node tools/qa/stale-sw-check.mjs                                             # offline still works over an old service worker
+```
+
+Each prints PASS/FAIL per check and exits 1 on any failure.
+
+## AI guidance draft (optional)
+
+Off by default (`AI_PROVIDER=none`): pre-written guidance is used. To turn it on, put `AI_PROVIDER=anthropic` and `AI_API_KEY=<your key>` in `api/.env` (never commit it), restart the API, then check once with `cd api && npx tsx --env-file-if-exists=.env scripts/ai-smoke.ts`. Drafts use `claude-opus-5-5` with server-side refusal fallback; every AI line must be reviewed by a person before the Collector can approve.
 
 ## Safety disclaimer
 

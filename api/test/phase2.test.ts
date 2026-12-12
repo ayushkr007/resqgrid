@@ -318,7 +318,7 @@ describe('alert lifecycle', () => {
     const deoc = await staffToken(app, 'deoc@demo');
     const r = await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/guidance/draft`).set(auth(deoc));
     expect(r.status).toBe(409);
-    expect(errOf(r).message).toBe('AI drafting is not enabled');
+    expect(errOf(r).message).toBe('AI drafting is not enabled — pre-written guidance is used');
   });
 });
 

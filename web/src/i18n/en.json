@@ -308,7 +308,11 @@
   },
   "audio": {
     "play": "Listen",
-    "soon": "Audio coming soon"
+    "soon": "Audio coming soon",
+    "pause": "Pause",
+    "stop": "Stop",
+    "progress": "Playback progress",
+    "noOdiaVoice": "No Odia voice on this phone"
   },
   "guidance": {
     "title": "What to do",
@@ -365,6 +369,8 @@
       "citizen_login": "Citizen logged in",
       "citizen_assisted": "Resident registered by volunteer",
       "shelter_update": "Shelter updated",
+      "shelter_nudge": "Asked shelter manager to update",
+      "guidance_ai_draft": "Drafted guidance with AI",
       "other": "Other update"
     }
   },
@@ -421,7 +427,26 @@
       "fix": "Please fix the highlighted fields."
     },
     "phase": "Phase",
-    "profile": "Who it is for"
+    "profile": "Who it is for",
+    "ai": {
+      "draft": "Draft guidance with AI",
+      "drafting": "Drafting…",
+      "hint": "Writes short English and Odia steps from the saved warning text. A person must review every draft.",
+      "saveFirst": "Save the draft first — AI drafts guidance from the saved warning text.",
+      "progress": "Drafting… this can take up to 40 s ({{s}} s so far).",
+      "offTitle": "AI drafting is off on this server.",
+      "offBody": "Pre-written guidance is used. To enable: set AI_PROVIDER=anthropic and an API key in api/.env.",
+      "failed": "AI drafting failed. The pre-written guidance is still there — try again or write the steps yourself.",
+      "done": "{{n}} AI drafts added below. Check and edit each one, then mark it reviewed.",
+      "pending": "{{pending}} of {{total}} AI drafts still need review — the Collector cannot approve until all are reviewed.",
+      "allReviewed": "All {{total}} AI drafts reviewed.",
+      "markReviewed": "Mark reviewed",
+      "reviewing": "Saving…",
+      "reviewedBy": "Reviewed by {{name}}",
+      "saveBlocked": "Review or remove the AI drafts before saving.",
+      "approveBlocked": "AI drafts still need review. The Collector cannot approve until every draft is reviewed.",
+      "emptyCard": "The {{lang}} card of this draft is empty. Write it or remove the row before marking it reviewed."
+    }
   },
   "queue": {
     "title": "Live SOS queue",
@@ -693,7 +718,8 @@
     "saved": "Saved. Verified {{time}}.",
     "openNeeds": "Open supply requests",
     "noNeeds": "No open supply requests.",
-    "needLine": "{{item}} × {{qty}}"
+    "needLine": "{{item}} × {{qty}}",
+    "nudged": "Control room asked for an update at {{time}}. Check the numbers and save."
   },
   "sheltersList": {
     "title": "Shelters",
@@ -757,7 +783,10 @@
     "xOfY": "{{x}} of {{y}} acknowledged",
     "volYes": "Volunteer confirmed",
     "volNo": "No volunteer confirmation",
-    "scrollHint": "Scroll sideways to see all columns →"
+    "scrollHint": "Scroll sideways to see all columns →",
+    "sent": "Request sent to {{name}} at {{time}} — they will see it in their app.",
+    "requested": "Update requested {{time}}",
+    "manager": "the manager"
   },
   "timeline": {
     "pickerTitle": "Village timeline & SITREP",

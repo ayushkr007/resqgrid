@@ -1,23 +1,17 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { GuidanceDTO } from '@resqgrid/contracts';
+import type { GuidanceDTO, Lang } from '@resqgrid/contracts';
 import { Icon } from '../../components/Icon';
 import { formatDateTime } from '../../lib/format';
 import { useLang } from '../../lib/useLang';
+import { speechText, useSpeech } from '../../lib/speech';
 
-/** Plays the card's recorded audio; disabled with "Audio coming soon" until audio exists. */
-export function AudioButton({ url }: { url: string | null }) {
+/** Recorded audio: big play/pause button with a progress bar. */
+function RecordedAudio({ url }: { url: string }) {
   const { t } = useTranslation();
   const ref = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
-  if (!url) {
-    return (
-      <button type="button" disabled className="inline-flex min-h-touch items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-semibold text-muted">
-        <Icon name="speaker" className="h-4 w-4" />
-        {t('audio.soon')}
-      </button>
-    );
-  }
+  const [progress, setProgress] = useState(0);
   const toggle = () => {
     const a = ref.current;
     if (!a) return;
@@ -25,14 +19,60 @@ export function AudioButton({ url }: { url: string | null }) {
     else { a.pause(); setPlaying(false); }
   };
   return (
-    <>
-      <audio ref={ref} src={url} preload="none" onEnded={() => setPlaying(false)} />
-      <button type="button" onClick={toggle} aria-pressed={playing} className="inline-flex min-h-touch items-center gap-1.5 rounded-lg border border-navy px-3 text-sm font-semibold text-navy">
+    <div className="flex min-w-0 flex-1 items-center gap-3">
+      <audio
+        ref={ref}
+        src={url}
+        preload="none"
+        onEnded={() => { setPlaying(false); setProgress(0); }}
+        onTimeUpdate={(e) => {
+          const a = e.currentTarget;
+          setProgress(a.duration > 0 ? Math.round((a.currentTime / a.duration) * 100) : 0);
+        }}
+      />
+      <button type="button" onClick={toggle} aria-pressed={playing} className="inline-flex min-h-touch shrink-0 items-center gap-1.5 rounded-lg border-2 border-navy px-3 text-sm font-semibold text-navy">
         <Icon name="speaker" className="h-4 w-4" />
-        {t('audio.play')}
+        {playing ? t('audio.pause') : t('audio.play')}
       </button>
-    </>
+      <div className="h-2 min-w-[4rem] flex-1 rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={t('audio.progress')}>
+        <div className="h-2 rounded-full bg-navy" style={{ width: `${progress}%` }} />
+      </div>
+    </div>
   );
+}
+
+/** The phone's built-in voice reads the card aloud (when it has a voice for that language). */
+function SpokenAudio({ lang, text }: { lang: Lang; text: string }) {
+  const { t } = useTranslation();
+  const { available, speaking, speak, stop } = useSpeech(lang);
+  if (!available) {
+    return (
+      <button type="button" disabled className="inline-flex min-h-touch items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-semibold text-muted">
+        <Icon name="speaker" className="h-4 w-4" />
+        {lang === 'or' ? t('audio.noOdiaVoice') : t('audio.soon')}
+      </button>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => (speaking ? stop() : speak(text))}
+      aria-pressed={speaking}
+      className="inline-flex min-h-touch items-center gap-1.5 rounded-lg border-2 border-navy px-3 text-sm font-semibold text-navy"
+    >
+      <Icon name="speaker" className="h-4 w-4" />
+      {speaking ? t('audio.stop') : t('audio.play')}
+    </button>
+  );
+}
+
+/**
+ * Audio for a guidance card: the recorded file when there is one; otherwise the phone's own voice
+ * for that language; otherwise an honest disabled button ("No Odia voice on this phone").
+ */
+export function AudioButton({ url, lang, title, body }: { url: string | null; lang: Lang; title: string; body: string }) {
+  if (url) return <RecordedAudio url={url} />;
+  return <SpokenAudio lang={lang} text={speechText(title, body)} />;
 }
 
 /** One guidance card: title, body, household tag, audio, and who reviewed it. */
@@ -49,7 +89,7 @@ export function GuidanceCard({ item, forHousehold, showReview = true }: { item: 
       <h3 className="text-lg font-bold leading-snug">{item.title}</h3>
       <p className="mt-1 text-base leading-relaxed">{item.body}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <AudioButton url={item.audioUrl} />
+        <AudioButton url={item.audioUrl} lang={item.lang} title={item.title} body={item.body} />
       </div>
       {showReview && item.reviewedBy && item.reviewedAt !== null && (
         <p className="mt-2 flex items-start gap-1.5 text-xs text-muted">

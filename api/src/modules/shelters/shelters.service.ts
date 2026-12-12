@@ -78,10 +78,28 @@ export function updateShelter(ctx: AppContext, actor: Actor, body: z.output<type
 }
 
 /** P1: reminder to the manager. Registered with its role and area checks; sends nothing yet. */
-export function nudgeShelter(ctx: AppContext, actor: StaffActor, id: string): { sent: boolean } {
-  const s = ctx.db.prepare('SELECT village_id FROM shelters WHERE id = ?').get(id) as { village_id: string } | undefined;
-  if (!s || !isWithin(ctx.db, staffArea(actor), { type: 'village', id: s.village_id })) throw new NotFoundError('Shelter not found');
-  return { sent: false };
+/** A second "please update" for the same shelter within this window is refused. */
+export const NUDGE_COOLDOWN_MS = 10 * 60 * 1000;
+
+/**
+ * "Ask manager to update": recorded on the shelter so the manager's screen (F3) shows the request.
+ * No push/SMS is sent; the request is outstanding while lastNudgedAt > lastVerifiedAt.
+ */
+export function nudgeShelter(ctx: AppContext, actor: StaffActor, id: string, now = Date.now()): { sent: boolean } {
+  const { db } = ctx;
+  const s = db.prepare('SELECT village_id, last_nudged_at FROM shelters WHERE id = ?').get(id) as
+    | { village_id: string; last_nudged_at: number | null }
+    | undefined;
+  if (!s || !isWithin(db, staffArea(actor), { type: 'village', id: s.village_id })) throw new NotFoundError('Shelter not found');
+  if (s.last_nudged_at !== null && now - s.last_nudged_at < NUDGE_COOLDOWN_MS) {
+    const min = Math.max(1, Math.round((now - s.last_nudged_at) / 60_000));
+    throw new ConflictError(`Already asked ${min} min ago`);
+  }
+  db.transaction(() => {
+    db.prepare('UPDATE shelters SET last_nudged_at = ? WHERE id = ?').run(now, id);
+    writeAudit(db, actor, 'shelter.nudge', 'shelter', id, { lastNudgedAt: s.last_nudged_at }, { lastNudgedAt: now }, now);
+  })();
+  return { sent: true };
 }
 
 export function assertShelterPath(paramId: string, bodyId: string): void {

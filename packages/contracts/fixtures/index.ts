@@ -129,6 +129,7 @@ const shelter = {
   readiness: { doors: true, generator: true, firstAid: true },
   lastVerifiedAt: T0 + 50 * MIN,
   managerName: 'Shelter Manager (demo)',
+  lastNudgedAt: null,
   openNeeds: [{ id: 'need-1', item: 'Drinking water packets', quantity: 200, status: 'open' as const, createdAt: T0 + 50 * MIN }],
 };
 

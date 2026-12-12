@@ -35,10 +35,10 @@ export async function bootstrap(): Promise<void> {
   }
   if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     const { registerSW } = await import('virtual:pwa-register');
-    const { useNetwork } = await import('../state/network');
+    const { appWorkerControls, useNetwork } = await import('../state/network');
     registerSW({ immediate: true, onOfflineReady: () => useNetwork.getState().setOfflineReady(true) });
     navigator.serviceWorker.ready
-      .then(() => { if (navigator.serviceWorker.controller) useNetwork.getState().setOfflineReady(true); })
+      .then(() => { if (appWorkerControls()) useNetwork.getState().setOfflineReady(true); })
       .catch(() => undefined);
   }
 }

@@ -10,6 +10,7 @@ import { btn, Card, ErrorBox, Loading, SavedCopyNote } from '../../components/ui
 import { formatTime, relativeTime } from '../../lib/format';
 import { pickName, useLang } from '../../lib/useLang';
 import { useSession } from '../../state/session';
+import { nudgeOutstanding } from '../../lib/nudge';
 import { buildAckTree, onlyPending, shelterFreshness, villageIdsInTree, type GeoTree } from './reports';
 
 const SUPPLY_KEYS = ['food', 'water', 'med', 'power', 'toilets'] as const;
@@ -28,20 +29,24 @@ function CapacityBar({ occupancy, capacity }: { occupancy: number; capacity: num
   );
 }
 
-function ShelterRow({ s, villageName, now }: { s: ShelterDTO; villageName: string; now: number }) {
+function ShelterRow({ s, villageName, now, onNudged }: { s: ShelterDTO; villageName: string; now: number; onNudged: () => void }) {
   const { t } = useTranslation();
   const lang = useLang();
   const fresh = shelterFreshness(s.lastVerifiedAt, now);
-  const [nudge, setNudge] = useState<'idle' | 'busy' | 'notSent' | 'error'>('idle');
+  const [nudge, setNudge] = useState<{ state: 'idle' | 'busy' | 'sent' | 'notSent' | 'error'; msg?: string }>({ state: 'idle' });
   const short = s.supplies ? SUPPLY_KEYS.filter((k) => s.supplies![k] !== 'ok') : [];
 
+  const outstanding = nudgeOutstanding(s);
   const ask = async () => {
-    setNudge('busy');
+    setNudge({ state: 'busy' });
     try {
       const r = await request('nudgeShelter', { params: { id: s.id } });
-      setNudge(r.sent ? 'idle' : 'notSent');
-    } catch {
-      setNudge('error');
+      setNudge(r.sent
+        ? { state: 'sent', msg: t('sheltersAdmin.sent', { name: s.managerName ?? t('sheltersAdmin.manager'), time: formatTime(Date.now(), lang) }) }
+        : { state: 'notSent' });
+      if (r.sent) onNudged();
+    } catch (e) {
+      setNudge({ state: 'error', msg: errorMessage(e, t('common.offlineError')) });
     }
   };
 
@@ -81,11 +86,17 @@ function ShelterRow({ s, villageName, now }: { s: ShelterDTO; villageName: strin
       </td>
       <td className="px-3 py-3 text-sm">{s.managerName ?? <span className="text-muted">{t('sheltersAdmin.noManager')}</span>}</td>
       <td className="px-3 py-3">
-        <button type="button" onClick={ask} disabled={nudge === 'busy'} className={`${btn.secondary} whitespace-nowrap text-sm`}>
+        <button type="button" onClick={ask} disabled={nudge.state === 'busy'} className={`${btn.secondary} whitespace-nowrap text-sm`}>
           <Icon name="megaphone" className="h-4 w-4" />{t('sheltersAdmin.ask')}
         </button>
-        {nudge === 'notSent' && <p role="status" className="mt-1 max-w-[14rem] text-xs text-muted">{t('sheltersAdmin.notSent')}</p>}
-        {nudge === 'error' && <p role="alert" className="mt-1 text-xs font-semibold text-[#9B1C1C]">{t('common.offlineError')}</p>}
+        {outstanding && s.lastNudgedAt !== null && (
+          <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#FDEBD3] px-2 py-0.5 text-xs font-semibold text-[#8A3B05]">
+            <Icon name="clock" className="h-3.5 w-3.5" />{t('sheltersAdmin.requested', { time: formatTime(s.lastNudgedAt, lang) })}
+          </p>
+        )}
+        {nudge.state === 'sent' && <p role="status" className="mt-1 max-w-[16rem] text-xs font-semibold text-[#14652F]">{nudge.msg}</p>}
+        {nudge.state === 'notSent' && <p role="status" className="mt-1 max-w-[14rem] text-xs text-muted">{t('sheltersAdmin.notSent')}</p>}
+        {nudge.state === 'error' && <p role="alert" className="mt-1 max-w-[16rem] text-xs font-semibold text-[#9B1C1C]">{nudge.msg}</p>}
       </td>
     </tr>
   );
@@ -131,7 +142,7 @@ function SheltersTable({ tree }: { tree: GeoTree }) {
               </tr>
             </thead>
             <tbody>
-              {rows.map((s) => <ShelterRow key={s.id} s={s} villageName={villages.get(s.villageId) ?? s.villageId} now={now} />)}
+              {rows.map((s) => <ShelterRow key={s.id} s={s} villageName={villages.get(s.villageId) ?? s.villageId} now={now} onNudged={shelters.reload} />)}
             </tbody>
           </table>
         </div>

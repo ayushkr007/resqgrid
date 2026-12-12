@@ -7,12 +7,15 @@ import type { Config } from '../config';
 import type { DB } from '../db/connection';
 import { assertAccess } from '../middleware/guards';
 import type { Actor } from './actor';
+import type { GuidanceDrafter } from '../services/ai';
 
 /** Everything a handler needs besides the request itself. */
 export interface AppContext {
   db: DB;
   cfg: Config;
   log: Logger;
+  /** AI guidance drafter; undefined when AI_PROVIDER=none. Tests inject a fake. */
+  drafter?: GuidanceDrafter;
 }
 
 type Out<T> = T extends z.ZodType ? z.output<T> : undefined;

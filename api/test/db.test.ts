@@ -58,8 +58,8 @@ describe('schema CHECK lists equal the contracts enums (no drift)', () => {
 describe('migrations', () => {
   it('are idempotent', () => {
     const db = testDb({ seed: false });
-    expect(migrate(db)).toBe('001_init.sql');
-    expect(migrate(db)).toBe('001_init.sql');
+    expect(migrate(db)).toBe('002_shelter_nudge.sql');
+    expect(migrate(db)).toBe('002_shelter_nudge.sql');
   });
   it('enforce foreign keys and CHECKs', () => {
     const db = testDb();

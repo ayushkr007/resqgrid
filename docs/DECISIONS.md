@@ -28,3 +28,12 @@ Decisions are final unless the whole team agrees to change them. Add new ones at
 | D11 | Library versions | zod 4, react-router 7 (package `react-router`), i18next 27 instead of zod 3 / react-router-dom 6 / i18next 23 from the v1.0 plan | The older versions have published security advisories; no code depended on them yet. 0 production vulnerabilities after the change. |
 | D12 | Alert lifecycle | `draft → approved → published` (plus `cancelled`, `superseded`) | Makes the Collector-approval step visible and enforceable; publish is refused until approved. |
 | D13 | Mock vs offline service worker | MSW (mock mode) and the PWA service worker never run together; the offline worker is active only in a production build with `VITE_API_MODE=live` | Both need scope `/` and would replace each other. |
+
+## Added in Phase 5 (2026-12-12)
+
+| # | Decision | Chosen | Why |
+| --- | --- | --- | --- |
+| D14 | AI provider for the guidance draft | Anthropic SDK (`@anthropic-ai/sdk`), model `claude-opus-5-5`, structured output, server-side refusal fallback (`fallbacks: "default"`), off unless `AI_PROVIDER=anthropic` + key | Delivers slide 6 step 02; a human must review every AI line before approval; pre-written guidance stays the fallback. |
+| D15 | Odia audio | Recorded file if `audioUrl` is set, else the phone's own voice for that language, else "No Odia voice on this phone" | No paid text-to-speech service; works offline with recorded files. |
+| D16 | Map tile preloading | Cut | Risky and not needed for the demo; markers and lists work offline. |
+| D17 | Feature freeze | From IC-4 (12 Dec 2026) | Only crash, contract-parse, demo-flow, copy and CSS fixes after this. |

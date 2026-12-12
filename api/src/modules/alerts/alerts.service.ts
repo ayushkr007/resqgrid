@@ -10,6 +10,8 @@ import { ALERT_SELECT, GUIDANCE_SELECT, mapAlert, mapGuidance, type AlertRow, ty
 import type { DB } from '../../db/connection';
 import { isWithin, staffArea, villageExists, villageIdsIn } from '../../services/jurisdiction';
 import { writeAudit } from '../../services/audit';
+import { mapAiError, type DraftRow } from '../../services/ai';
+import { istDateTime } from '../../services/time';
 
 type AlertBody = z.output<typeof CreateAlertReq>;
 type GuidanceBody = z.output<typeof GuidanceInput>;
@@ -210,9 +212,64 @@ export function reviewGuidance(ctx: AppContext, actor: StaffActor, guidanceId: s
   return mapGuidance(db.prepare(`${GUIDANCE_SELECT} WHERE g.id = ?`).get(guidanceId) as GuidanceRow);
 }
 
-/** P1. The route exists so the client contract is stable; drafting is off until an AI provider is set. */
-export function draftGuidance(ctx: AppContext, actor: StaffActor, id: string): never {
-  alertInArea(ctx.db, actor, id);
-  if (ctx.cfg.AI_PROVIDER === 'none') throw new ConflictError('AI drafting is not enabled');
-  throw new ConflictError('AI drafting is not available yet');
+/**
+ * P1: "Draft with AI". Turns the official warning into short EN + OR guidance cards.
+ * Every drafted row is stored unreviewed (ai_drafted = 1); approveAlert refuses until a person
+ * has reviewed each one. Pre-written guidance is never touched.
+ */
+export async function draftGuidance(ctx: AppContext, actor: StaffActor, id: string) {
+  const { db } = ctx;
+  const alert = alertInArea(db, actor, id);
+  if (alert.status !== 'draft') throw new ConflictError('Only drafts can be drafted with AI');
+  if (ctx.cfg.AI_PROVIDER === 'none' || !ctx.drafter) {
+    throw new ConflictError('AI drafting is not enabled — pre-written guidance is used');
+  }
+  const targets = targetsOf(db, id);
+  const villages = targets.length
+    ? (db.prepare(`SELECT name FROM villages WHERE id IN (${targets.map(() => '?').join(',')}) ORDER BY name`)
+        .all(...targets) as { name: string }[]).map((v) => v.name)
+    : [];
+
+  let items: DraftRow[];
+  try {
+    items = await ctx.drafter.draft({
+      title: alert.title,
+      titleOr: alert.title_or,
+      severity: alert.severity,
+      originalText: alert.original_text,
+      issuedAt: `${istDateTime(alert.issued_at)} IST`,
+      expiresAt: `${istDateTime(alert.expires_at)} IST`,
+      villages,
+    });
+  } catch (e) {
+    // Never log the prompt or key; the error class is enough to diagnose.
+    ctx.log.warn({ alertId: id, err: (e as Error)?.name }, 'AI guidance draft failed');
+    throw mapAiError(e);
+  }
+
+  // The alert may have changed while the AI call was running.
+  const fresh = loadAlertRow(db, id);
+  if (!fresh || fresh.status !== 'draft') throw new ConflictError('Only drafts can be drafted with AI');
+
+  const now = Date.now();
+  const ids: string[] = [];
+  db.transaction(() => {
+    // Replace earlier AI drafts nobody has reviewed yet; keep human-written and reviewed rows.
+    db.prepare('DELETE FROM guidance_items WHERE alert_id = ? AND ai_drafted = 1 AND reviewed_at IS NULL').run(id);
+    const insert = db.prepare(`
+      INSERT INTO guidance_items (id, alert_id, phase, profile_key, lang, title, body, audio_url, ai_drafted, reviewed_by, reviewed_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, NULL, 1, NULL, NULL)`);
+    for (const it of items) {
+      for (const [lang, title, body] of [['en', it.titleEn, it.bodyEn], ['or', it.titleOr, it.bodyOr]] as const) {
+        const gid = randomUUID();
+        insert.run(gid, id, it.phase, it.profileKey, lang, title, body);
+        ids.push(gid);
+      }
+    }
+    writeAudit(db, actor, 'guidance.ai_draft', 'alert', id, null, { items: items.length, rows: ids.length }, now);
+  })();
+
+  const rows = db.prepare(`${GUIDANCE_SELECT} WHERE g.id IN (${ids.map(() => '?').join(',')})
+    ORDER BY g.phase, g.profile_key, g.lang, g.id`).all(...ids) as GuidanceRow[];
+  return rows.map(mapGuidance);
 }
