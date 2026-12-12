@@ -264,67 +264,77 @@ function Stakeholders() {
   );
 }
 
-// ---- The challenge ----------------------------------------------------------------------
+// ---- The challenge + Our solution (one soft band so the two read as one story) ----------
 
 function Challenge() {
-  const problems: { icon: LIconName; text: string; tone: 'orange' | 'teal' | 'red' }[] = [
-    { icon: 'signal', text: 'Communication breakdowns during extreme weather', tone: 'red' },
-    { icon: 'users', text: 'Limited real-time coordination between multiple agencies', tone: 'teal' },
-    { icon: 'home', text: 'Scattered and outdated shelter and resource information', tone: 'orange' },
+  const problems: { icon: LIconName; text: string }[] = [
+    { icon: 'signal', text: 'Communication breakdowns during extreme weather' },
+    { icon: 'users', text: 'Limited real-time coordination between multiple agencies' },
+    { icon: 'home', text: 'Scattered and outdated shelter and resource information' },
   ];
   return (
-    <section aria-labelledby="lp-challenge" className="mx-auto mt-20 max-w-6xl px-4 sm:px-6">
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(0,0.9fr)]">
-        <div className="overflow-hidden rounded-[2rem] rounded-tr-[6rem] shadow-lg">
-          <CoastArt className="block h-auto w-full" />
+    <section aria-labelledby="lp-challenge" className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] lg:gap-12">
+        <div className="relative">
+          <div aria-hidden="true" className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-teal-100 via-teal-50 to-emerald-100" />
+          <div className="relative overflow-hidden rounded-[2rem] shadow-xl shadow-slate-900/15 ring-1 ring-white/60">
+            <CoastArt className="block h-auto w-full" />
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/25 via-transparent to-transparent" />
+          </div>
         </div>
         <div>
           <Eyebrow>The challenge</Eyebrow>
-          <h2 id="lp-challenge" className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Odisha&rsquo;s Coastal Cyclone Risk</h2>
-          <p className="mt-3 leading-relaxed text-slate-600">
+          <h2 id="lp-challenge" className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-[2.1rem]">Odisha&rsquo;s Coastal Cyclone Risk</h2>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600">
             Frequent cyclones and extreme weather events disrupt lives, infrastructure and essential services across coastal Odisha. Effective disaster response requires timely information, coordinated teams and reliable access to resources.
           </p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+            {problems.map((p) => (
+              <li key={p.text} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-col sm:gap-3">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-700 ring-1 ring-red-100">
+                  <LIcon name={p.icon} className="h-5 w-5" />
+                </span>
+                <span className="text-sm font-semibold leading-snug text-slate-800">{p.text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="space-y-4 lg:border-l lg:border-slate-200 lg:pl-8">
-          {problems.map((p) => (
-            <li key={p.text} className="flex items-center gap-3">
-              <IconBadge name={p.icon} tone={p.tone} />
-              <span className="text-sm font-medium text-slate-800">{p.text}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
 }
 
-// ---- Solution features ------------------------------------------------------------------
-
 function Features() {
-  const features: { icon: LIconName; title: string; points: string[]; tone: 'teal' | 'orange' | 'red' }[] = [
-    { icon: 'bell', tone: 'orange', title: 'Early Warning and Alerts', points: ['Create alerts; the Collector approves before publishing', 'Safety guidance in Odia and English, read aloud', 'Reaches citizens in the target villages', 'Village-level acknowledgement tracking'] },
-    { icon: 'sos', tone: 'red', title: 'SOS and Offline-first Requests', points: ['Citizens send emergency requests', 'Saved on the phone when offline', 'Sent automatically when the network returns', 'Status tracked until help arrives'] },
-    { icon: 'home', tone: 'teal', title: 'Shelter Management', points: ['Find the nearest shelter', 'Capacity and current occupancy', 'Ready, Filling, Full or Stale status', 'Facilities and supply levels'] },
-    { icon: 'box', tone: 'teal', title: 'Resource Tracking', points: ['Water, food and medical stock per shelter', 'Shelters list what they need', 'Low and out-of-stock items stand out', 'Helps officers decide where to send relief'] },
-    { icon: 'users', tone: 'teal', title: 'Multi-Agency Coordination', points: ['DEOC, volunteers and field teams on one platform', 'Verify and assign each request', 'Track field progress step by step', 'Escalate requests that are not moving'] },
-    { icon: 'chart', tone: 'teal', title: 'Live Situation Dashboard', points: ['Map of villages, shelters and SOS', 'Incoming SOS queue by urgency', 'Shelter availability at a glance', 'Acknowledgement and resolution measures'] },
+  const features: { icon: LIconName; title: string; points: string[] }[] = [
+    { icon: 'bell', title: 'Early Warning and Alerts', points: ['Create alerts; the Collector approves before publishing', 'Safety guidance in Odia and English, read aloud', 'Reaches citizens in the target villages', 'Village-level acknowledgement tracking'] },
+    { icon: 'sos', title: 'SOS and Offline-first Requests', points: ['Citizens send emergency requests', 'Saved on the phone when offline', 'Sent automatically when the network returns', 'Status tracked until help arrives'] },
+    { icon: 'home', title: 'Shelter Management', points: ['Find the nearest shelter', 'Capacity and current occupancy', 'Ready, Filling, Full or Stale status', 'Facilities and supply levels'] },
+    { icon: 'box', title: 'Resource Tracking', points: ['Water, food and medical stock per shelter', 'Shelters list what they need', 'Low and out-of-stock items stand out', 'Helps officers decide where to send relief'] },
+    { icon: 'users', title: 'Multi-Agency Coordination', points: ['DEOC, volunteers and field teams on one platform', 'Verify and assign each request', 'Track field progress step by step', 'Escalate requests that are not moving'] },
+    { icon: 'chart', title: 'Live Situation Dashboard', points: ['Map of villages, shelters and SOS', 'Incoming SOS queue by urgency', 'Shelter availability at a glance', 'Acknowledgement and resolution measures'] },
   ];
   return (
-    <section id="features" aria-labelledby="lp-features" className="mx-auto mt-24 max-w-6xl scroll-mt-20 px-4 sm:px-6">
-      <SectionHead
-        center
-        eyebrow="Our solution"
-        title="A Unified, Resilient Response Platform"
-        body="ResQGrid brings alerts, people, resources and agencies together on one digital platform, designed for cyclone preparedness, coordinated response and recovery."
-      />
-      <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <section id="features" aria-labelledby="lp-features" className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6">
+      <div className="mx-auto max-w-4xl text-center">
+        <Eyebrow>Our solution</Eyebrow>
+        <h2 id="lp-features" className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-[2.1rem]">A Unified, Resilient Response Platform</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          ResQGrid brings alerts, people, resources and agencies together on one digital platform, designed for cyclone preparedness, coordinated response and recovery.
+        </p>
+      </div>
+      <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((f) => (
-          <li key={f.title} className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
-            <IconBadge name={f.icon} tone={f.tone} />
-            <h3 className="mt-4 text-lg font-semibold text-slate-900">{f.title}</h3>
-            <ul className="mt-3 space-y-2">
+          <li key={f.title} className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-md motion-reduce:hover:translate-y-0">
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-teal-600 to-emerald-500 opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100">
+                <LIcon name={f.icon} className="h-5 w-5" />
+              </span>
+              <h3 className="text-base font-semibold leading-snug text-slate-900">{f.title}</h3>
+            </div>
+            <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-4">
               {f.points.map((pt) => (
-                <li key={pt} className="flex gap-2 text-sm text-slate-600">
+                <li key={pt} className="flex gap-2 text-sm leading-snug text-slate-600">
                   <LIcon name="checkCircle" className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" /> {pt}
                 </li>
               ))}
@@ -333,6 +343,17 @@ function Features() {
         ))}
       </ul>
     </section>
+  );
+}
+
+/** Challenge and Solution share one soft band (white → mint → white) so they flow into each other. */
+function ChallengeAndSolution() {
+  return (
+    <div className="mt-16 bg-gradient-to-b from-white via-teal-50/50 to-white pb-4 pt-14 sm:mt-20 sm:pb-6 sm:pt-16">
+      <Challenge />
+      <div aria-hidden="true" className="mx-auto my-12 h-px max-w-6xl bg-gradient-to-r from-transparent via-teal-200 to-transparent sm:my-14" />
+      <Features />
+    </div>
   );
 }
 
@@ -683,8 +704,7 @@ export default function Landing() {
         <Hero />
         <Capabilities />
         <Stakeholders />
-        <Challenge />
-        <Features />
+        <ChallengeAndSolution />
         <HowItWorks />
         <Roles />
         <Preview />
