@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { BrandName } from '../../components/LogoMark';
 import { btn } from '../../components/ui';
-import { CoastArt, LIcon, LogoMark, OdishaRiskMap, type LIconName } from './LandingArt';
+import { CoastArt, LIcon, LogoMark, type LIconName } from './LandingArt';
 
 /**
  * Public landing page (shown at "/" to visitors without a session, and always at "/about").
@@ -100,45 +100,66 @@ function Header() {
 
 // ---- Hero --------------------------------------------------------------------------------
 
+/**
+ * Hero showcase: a laptop with the REAL DEOC dashboard and a phone with the REAL citizen home.
+ * Both images are screenshots of this app (demo data, simulated drill), captured from the running build;
+ * the devices, shadows and background are drawn in CSS so the screens stay sharp at every size.
+ */
 function HeroPreview() {
-  const stats: { icon: LIconName; value: string; label: string; tone: string }[] = [
-    { icon: 'sos', value: '7', label: 'Open SOS', tone: 'text-red-700 bg-red-50' },
-    { icon: 'home', value: '3 / 4', label: 'Shelters ready', tone: 'text-teal-800 bg-teal-50' },
-    { icon: 'checkCircle', value: '68%', label: 'Villages acknowledged', tone: 'text-emerald-800 bg-emerald-50' },
-    { icon: 'clipboard', value: '5', label: 'Requests resolved', tone: 'text-slate-800 bg-slate-100' },
-  ];
   return (
     <figure className="relative">
-      <div aria-hidden="true" className="absolute -right-6 -top-6 h-64 w-64 rounded-full bg-teal-200/50 blur-3xl" />
-      <div aria-hidden="true" className="absolute -bottom-8 -left-6 h-48 w-48 rounded-full bg-emerald-200/50 blur-3xl" />
-      <div className="relative rounded-2xl border border-slate-200 bg-white p-3 shadow-xl shadow-teal-900/10 sm:p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-3">
-          <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-            <LIcon name="globe" className="h-4 w-4 text-teal-700" /> Control-room view · Odisha
-          </p>
-          <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900">Illustrative · sample data</span>
-        </div>
-        <div className="relative overflow-hidden rounded-xl">
-          <OdishaRiskMap className="block h-auto w-full" />
-          <div className="absolute right-2 top-2 max-w-[11rem] rounded-xl border border-red-200 bg-white/95 p-2.5 shadow-sm">
-            <p className="flex items-center gap-1.5 text-xs font-bold text-red-700"><LIcon name="alert" className="h-4 w-4" /> Cyclone alert</p>
-            <p className="mt-1 text-xs text-slate-700">Sample drill: severe cyclone nearing the coast</p>
+      {/* Background: light mint panel with soft teal/emerald glows and a faint coastline. */}
+      <div aria-hidden="true" className="absolute -inset-x-4 -inset-y-6 overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-teal-50 via-white to-emerald-50 sm:-inset-x-8">
+        <div className="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-teal-200/50 blur-3xl" />
+        <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-emerald-200/50 blur-3xl" />
+        <svg className="absolute inset-x-0 bottom-0 h-1/3 w-full text-teal-600/10" viewBox="0 0 600 120" preserveAspectRatio="none">
+          <path d="M0 70 Q75 50 150 68 T300 66 T450 70 T600 64 V120 H0Z" fill="currentColor" />
+          <path d="M0 92 Q90 78 180 92 T360 90 T600 88 V120 H0Z" fill="currentColor" />
+        </svg>
+        <svg className="absolute right-[8%] top-[10%] h-16 w-16 text-teal-700/10" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round">
+          <path d="M32 6a26 26 0 0126 26M32 58A26 26 0 016 32M22 22a14 14 0 0120 0M42 42a14 14 0 01-20 0" />
+        </svg>
+      </div>
+
+      <div className="relative pb-[9%] pr-[12%] pt-2">
+        {/* Laptop */}
+        <div className="relative">
+          <div className="rounded-t-[1.1rem] bg-slate-900 p-[1.6%] pb-[2.2%] shadow-[0_30px_60px_-20px_rgba(16,42,67,0.45)] ring-1 ring-slate-700">
+            <div className="mb-[1%] flex justify-center" aria-hidden="true"><span className="h-1.5 w-1.5 rounded-full bg-slate-600" /></div>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[0.35rem] bg-white">
+              <img
+                src="/landing/hero-dashboard.jpg"
+                alt="ResQGrid control room: the DEOC dashboard with the published Cyclone Daya drill alert, five measures (villages acknowledged, open SOS requests, median time to assign, shelters verified, requests resolved), the map and the live SOS queue with a critical medical request and an evacuation request."
+                width={1600} height={1000} decoding="async" fetchPriority="high"
+                className="block h-full w-full object-cover object-top"
+              />
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-white/15" />
+            </div>
+          </div>
+          <div aria-hidden="true" className="relative -mx-[6%] h-3 rounded-b-2xl bg-gradient-to-b from-slate-200 to-slate-400 shadow-[0_18px_30px_-12px_rgba(16,42,67,0.5)] sm:h-4">
+            <span className="absolute left-1/2 top-0 h-1.5 w-[16%] -translate-x-1/2 rounded-b-md bg-slate-400/80" />
           </div>
         </div>
-        <dl className="mt-3 grid grid-cols-2 gap-2">
-          {stats.map((s) => (
-            <div key={s.label} className="flex items-center gap-2 rounded-xl border border-slate-100 bg-white p-2">
-              <span className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${s.tone}`}><LIcon name={s.icon} className="h-4 w-4" /></span>
-              <div className="min-w-0">
-                <dd className="text-base font-bold leading-tight text-slate-900">{s.value}</dd>
-                <dt className="text-xs leading-tight text-slate-600">{s.label}</dt>
-              </div>
+
+        {/* Phone, overlapping the laptop on the right */}
+        <div className="absolute bottom-0 right-0 w-[27%] min-w-[96px]">
+          <div className="relative rounded-[1.6rem] bg-slate-900 p-[4.5%] shadow-[0_28px_50px_-14px_rgba(16,42,67,0.55)] ring-1 ring-slate-700">
+            <span aria-hidden="true" className="absolute left-1/2 top-[2.2%] z-10 h-[2.2%] w-[28%] -translate-x-1/2 rounded-full bg-slate-900" />
+            <div className="relative aspect-[390/844] overflow-hidden rounded-[1.25rem] bg-white">
+              <img
+                src="/landing/hero-citizen-home.jpg"
+                alt="ResQGrid citizen app home on a phone: the Cyclone Daya drill alert with the I have received this button, household guidance with Listen, the SOS Need help button and the Home, Guidance, Shelters and My requests tabs."
+                width={640} height={1385} decoding="async"
+                className="block h-full w-full object-cover object-top"
+              />
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-white/15" />
             </div>
-          ))}
-        </dl>
+          </div>
+        </div>
       </div>
-      <figcaption className="mt-3 text-center text-xs text-slate-600">
-        Illustration with sample numbers. Map simplified, not to scale. No real cyclone is shown.
+
+      <figcaption className="relative mt-5 text-center text-xs text-slate-600">
+        Real screens from the ResQGrid prototype: the DEOC dashboard and the citizen app. Demo data from a simulated drill.
       </figcaption>
     </figure>
   );
@@ -153,7 +174,7 @@ function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(20,184,166,0.14),transparent_55%)]" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:pt-16">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.2fr)] lg:pt-16">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-teal-800">
             <LIcon name="layers" className="h-4 w-4" /> Odisha disaster response platform
