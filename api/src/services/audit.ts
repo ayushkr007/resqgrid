@@ -36,3 +36,11 @@ export function writeAudit(
   );
   return id;
 }
+
+/** How an audit row's actor is shown to staff. Citizens are always masked. */
+export function auditActorName(r: { actor_kind: string; user_name: string | null; citizen_phone: string | null }, mask: (p: string) => string): string {
+  if (r.actor_kind === 'staff') return r.user_name ?? 'Staff';
+  if (r.actor_kind === 'citizen') return `Citizen ${r.citizen_phone ? mask(r.citizen_phone) : ''}`.trim();
+  if (r.actor_kind === 'guest') return 'Guest (no verified number)';
+  return 'System';
+}

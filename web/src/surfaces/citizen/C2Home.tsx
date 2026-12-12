@@ -13,6 +13,9 @@ import { orderGuidance } from '../../lib/guidance';
 import { browserStore, getAck, saveAck } from '../../lib/storage';
 import { pickName, useLang } from '../../lib/useLang';
 import { newUuid } from '../../state/session';
+import { PendingSyncBadge } from '../../components/PendingSyncBadge';
+import { enqueue, retryItem } from '../../offline/sync';
+import { useOutboxItem } from '../../offline/useLive';
 import { GuidanceCard } from './GuidanceCard';
 import { useActiveAlert, useResident } from './resident';
 
@@ -24,15 +27,19 @@ function AlertCard({ alert, villageId }: { alert: AlertDTO; villageId: string })
   const [ack, setAck] = useState(() => getAck(store, alert.id));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Phase 3: the acknowledgement goes through the offline outbox, so it works without network.
+  // "Received ✓" only once the server has it; until then it shows Pending Sync.
+  const item = useOutboxItem(ack?.clientId);
+  const waiting = item?.status === 'pending' || item?.status === 'syncing';
+  const failed = item?.status === 'failed';
 
   async function acknowledge() {
     setBusy(true);
     setError(null);
     const clientId = ack?.clientId ?? newUuid();
     try {
-      // A duplicate answer means the server already has it: treat as success.
-      await request('createAck', { body: { clientId, alertId: alert.id, villageId, source: 'citizen' } });
       const at = Date.now();
+      await enqueue('ack.confirm', { clientId, alertId: alert.id, villageId, source: 'citizen' }, clientId);
       saveAck(store, alert.id, at, clientId);
       setAck({ at, clientId });
     } catch (e) {
@@ -56,9 +63,21 @@ function AlertCard({ alert, villageId }: { alert: AlertDTO; villageId: string })
         </p>
       </div>
       <div className="bg-[#A51F1F] p-3">
-        {ack ? (
+        {ack && waiting ? (
+          <div role="status" className="flex min-h-touch flex-col items-center justify-center rounded-xl bg-[#FDEBD3] px-4 py-2 text-center text-[#8A3B05]">
+            <PendingSyncBadge />
+            <span className="mt-1 text-xs">{t('pendingSync.hint')}</span>
+          </div>
+        ) : ack && failed ? (
+          <div role="alert" className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-[#9B1C1C]">
+            <p>{t('home.alert.ackFailed')}</p>
+            <button type="button" onClick={() => void retryItem(ack.clientId)} className="mt-1 inline-flex min-h-touch items-center gap-1.5 underline">
+              <Icon name="sync" className="h-4 w-4" />{t('common.retry')}
+            </button>
+          </div>
+        ) : ack ? (
           <p role="status" className="flex min-h-touch items-center justify-center gap-2 rounded-xl bg-[#DDF3E4] px-4 text-base font-bold text-[#14652F]">
-            {t('home.alert.acked', { time: formatTime(ack.at, lang) })}
+            {t('home.alert.acked', { time: formatTime(item?.doneAt ?? ack.at, lang) })}
           </p>
         ) : (
           <button type="button" onClick={acknowledge} disabled={busy} className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-xl bg-white px-4 text-lg font-bold text-red disabled:opacity-70">

@@ -1,13 +1,13 @@
 import { randomInt, randomUUID } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import {
-  AuthError, RateLimitError, ValidationError,
+  AuthError, ConflictError, ForbiddenError, RateLimitError, ValidationError,
   type HouseholdProfile, type Lang,
 } from '@resqgrid/contracts';
 import type { AppContext } from '../../http/register';
-import type { CitizenActor, GuestActor } from '../../http/actor';
+import type { CitizenActor, GuestActor, StaffActor } from '../../http/actor';
 import { mapCitizen, normalizePhone, type CitizenRow } from '../../db/mappers';
-import { villageExists } from '../../services/jurisdiction';
+import { isWithin, staffArea, villageExists } from '../../services/jurisdiction';
 import { signCitizen, signGuest } from '../../services/tokens';
 import { smsSender } from '../../services/sms';
 import { writeAudit } from '../../services/audit';
@@ -144,3 +144,32 @@ export function updateMe(
   return mapCitizen(loadCitizen(ctx, actor.sub));
 }
 
+
+/**
+ * F1 "Register a resident" for someone without a smartphone. The volunteer vouches for the
+ * resident; no OTP now, and the resident can log in later with OTP on any phone.
+ */
+export function assistedSignup(
+  ctx: AppContext,
+  actor: StaffActor,
+  body: { phone: string; name: string; villageId: string; lang: Lang; profile: HouseholdProfile },
+) {
+  const { db } = ctx;
+  if (!villageExists(db, body.villageId)) throw new ValidationError('Unknown village', { villageId: 'Unknown village' });
+  if (!isWithin(db, staffArea(actor), { type: 'village', id: body.villageId })) {
+    throw new ForbiddenError('You can only register residents of your own village');
+  }
+  const phone = normalizePhone(body.phone);
+  if (db.prepare('SELECT 1 FROM citizens WHERE phone = ?').get(phone)) {
+    throw new ConflictError('This number is already registered');
+  }
+  const now = Date.now();
+  const id = `cit-${randomUUID()}`;
+  db.transaction(() => {
+    db.prepare(`INSERT INTO citizens (id, phone, name, village_id, lang, profile_json, created_via, verified_by_user_id, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, 'assisted', ?, ?)`)
+      .run(id, phone, body.name, body.villageId, body.lang, JSON.stringify(body.profile), actor.sub, now);
+    writeAudit(db, actor, 'citizen.assisted_signup', 'citizen', id, undefined, { villageId: body.villageId }, now);
+  })();
+  return mapCitizen(loadCitizen(ctx, id));
+}

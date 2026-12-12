@@ -3,6 +3,7 @@ import type { AppContext } from '../../http/register';
 import type { StaffActor } from '../../http/actor';
 import { ALERT_SELECT, SOS_SELECT, mapSos, maskPhone, type AlertRow, type ShelterRow, type SosRow } from '../../db/mappers';
 import { villageIdsIn } from '../../services/jurisdiction';
+import { auditActorName } from '../../services/audit';
 import { alertDto } from '../alerts/alerts.service';
 import { areaForStaff, coverageFor } from '../acknowledgements/ack.service';
 
@@ -65,11 +66,7 @@ export function getDashboard(ctx: AppContext, actor: StaffActor, jurisdictionId:
       user_name: string | null; citizen_phone: string | null;
     }[];
 
-  const actorName = (a: (typeof activity)[number]) =>
-    a.actor_kind === 'staff' ? (a.user_name ?? 'Staff')
-      : a.actor_kind === 'citizen' ? `Citizen ${a.citizen_phone ? maskPhone(a.citizen_phone) : ''}`.trim()
-        : a.actor_kind === 'guest' ? 'Guest (no verified number)'
-          : 'System';
+  const actorName = (a: (typeof activity)[number]) => auditActorName(a, maskPhone);
 
   let activeAlert: DashboardRes['activeAlert'] = null;
   if (alertRow) {

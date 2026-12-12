@@ -1,14 +1,19 @@
-import { Link } from 'react-router';
+import { useMemo } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { DashboardRes } from '@resqgrid/contracts';
 import { request } from '../../api/client';
 import { errorMessage, useApi } from '../../api/useApi';
 import { Icon, type IconName } from '../../components/Icon';
+import { MapView } from '../../components/MapView';
 import { StatusChip } from '../../components/StatusChip';
 import { btn, Card, ErrorBox, Loading, SavedCopyNote } from '../../components/ui';
 import { formatDateTime, formatTimeSec, relativeTime } from '../../lib/format';
 import { pickName, useLang } from '../../lib/useLang';
 import { useSession } from '../../state/session';
+import { activityLabelKey } from './activityLabels';
+import { SosQueue } from './SosQueue';
+import { canTriage } from './triage';
 
 const POLL_MS = 5000;
 
@@ -41,7 +46,7 @@ function Kpis({ k }: { k: DashboardRes['kpis'] }) {
   );
 }
 
-/** A2 — DEOC dashboard. Phase 2: alert summary, KPIs, unacknowledged villages, activity. Map and queue in Phase 3. */
+/** A2 — DEOC dashboard: alert summary, KPIs, map, live SOS queue, unacknowledged villages, activity. */
 export default function A2Dashboard() {
   const { t } = useTranslation();
   const lang = useLang();
@@ -54,6 +59,12 @@ export default function A2Dashboard() {
   });
   const d = dash.data;
   const now = Date.now();
+  const navigate = useNavigate();
+  const mapLabels = useMemo(() => ({
+    shelterStatus: (st: string) => t(`status.shelter.${st}`),
+    sosPriority: (pr: string) => t(`triage.priority.${pr}`),
+    ack: (a: string) => t(`status.ack.${a}`),
+  }), [t]);
 
   return (
     <div className="space-y-5">
@@ -63,6 +74,9 @@ export default function A2Dashboard() {
           <p className="text-sm text-muted">{staff ? `${t(`user.role.${staff.role}`)} · ${staff.jurisdiction.name}` : ''}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2" aria-live="polite">
+          {canTriage(staff?.role) && (
+            <Link to="/control/sos/new" className={btn.secondary}><Icon name="phone" />{t('dashboard.phoneRequest')}</Link>
+          )}
           {dash.fromCache && dash.error ? <SavedCopyNote at={dash.updatedAt} /> : dash.updatedAt && (
             <p className="text-xs font-semibold text-muted">{t('common.updated', { time: formatTimeSec(dash.updatedAt, lang) })}</p>
           )}
@@ -76,7 +90,7 @@ export default function A2Dashboard() {
         <>
           <section aria-labelledby="active-alert" className={`flex flex-wrap items-center gap-3 rounded-2xl border p-4 ${d.activeAlert ? 'border-red bg-[#FFF5F5]' : 'border-line bg-white'}`}>
             <Icon name="megaphone" className={`h-6 w-6 shrink-0 ${d.activeAlert ? 'text-red' : 'text-muted'}`} />
-            <div className="min-w-0 flex-1">
+            <div className="min-w-[11rem] flex-1">
               <h2 id="active-alert" className="text-xs font-bold uppercase tracking-wide text-muted">{t('dashboard.activeAlert')}</h2>
               {d.activeAlert ? (
                 <>
@@ -103,8 +117,17 @@ export default function A2Dashboard() {
           <Kpis k={d.kpis} />
 
           <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <Card className="flex min-h-[220px] items-center justify-center border-dashed text-center text-sm text-muted">{t('dashboard.map')}</Card>
-            <Card className="flex min-h-[220px] items-center justify-center border-dashed text-center text-sm text-muted">{t('dashboard.queue')}</Card>
+            <Card aria-labelledby="map-title" className="min-w-0">
+              <h2 id="map-title" className="mb-2 text-lg font-bold">{t('map.title')}</h2>
+              <MapView
+                villages={d.map.villages}
+                shelters={d.map.shelters}
+                sos={d.map.sos}
+                onSosClick={(id) => navigate(`/control/sos/${id}`)}
+                labels={mapLabels}
+              />
+            </Card>
+            <SosQueue items={d.queue} now={now} />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
@@ -134,7 +157,7 @@ export default function A2Dashboard() {
                     <li key={a.id} className="flex gap-3 text-sm">
                       <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-navy" aria-hidden="true" />
                       <span className="min-w-0 flex-1">
-                        <span className="font-semibold">{a.actorName}</span> · <code className="text-xs">{a.action}</code>
+                        <span className="font-semibold">{a.actorName}</span> · {t(activityLabelKey(a.action))}
                         <span className="block text-xs text-muted">{relativeTime(a.createdAt, now, lang)}</span>
                       </span>
                     </li>

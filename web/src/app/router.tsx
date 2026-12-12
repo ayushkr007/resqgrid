@@ -9,8 +9,14 @@ import { RequireControl, RequireField, RequireResident, RootRedirect } from './g
 import { C1Language, C1Otp, C1Phone, C1Village } from '../surfaces/citizen/C1Setup';
 import C2Home from '../surfaces/citizen/C2Home';
 import C3Guidance from '../surfaces/citizen/C3Guidance';
+import C5Sos from '../surfaces/citizen/C5Sos';
+import C6MyRequests from '../surfaces/citizen/C6MyRequests';
+import F1FieldHome from '../surfaces/field/F1FieldHome';
+import F1RegisterResident from '../surfaces/field/F1RegisterResident';
+import F2TaskDetail from '../surfaces/field/F2TaskDetail';
 import A2Dashboard from '../surfaces/control/A2Dashboard';
 import A3AlertComposer from '../surfaces/control/A3AlertComposer';
+import A4SosTriage, { PhoneRequest } from '../surfaces/control/A4SosTriage';
 
 function NotFound() {
   const { t } = useTranslation();
@@ -35,15 +41,15 @@ export const router = createBrowserRouter([
       { path: '/setup/phone', element: <C1Phone /> },
       { path: '/setup/otp', element: <C1Otp /> },
       { path: '/setup/village', element: <C1Village /> },
-      // Guests open /sos straight from setup; Phase 3 gives the SOS screen its own citizen-or-guest guard.
-      { path: '/sos', element: p('screens.sos', 'Phase 3') },
+      // Guests open /sos straight from setup; C5 itself sends anyone without a village to setup.
+      { path: '/sos', element: <C5Sos /> },
       {
         element: <RequireResident />,
         children: [
           { path: '/home', element: <C2Home /> },
           { path: '/guidance', element: <C3Guidance /> },
           { path: '/shelters', element: p('screens.shelters', 'Phase 4') },
-          { path: '/my-requests', element: p('screens.myRequests', 'Phase 3') },
+          { path: '/my-requests', element: <C6MyRequests /> },
         ],
       },
     ],
@@ -56,10 +62,11 @@ export const router = createBrowserRouter([
       {
         element: <FieldLayout />,
         children: [
-          { path: '/field', element: p('screens.fieldHome', 'Phase 3') },
-          { path: '/field/task/:id', element: p('screens.taskDetail', 'Phase 3') },
+          { path: '/field', element: <F1FieldHome /> },
+          { path: '/field/sos', element: <C5Sos /> },
+          { path: '/field/task/:id', element: <F2TaskDetail /> },
           { path: '/field/shelter', element: p('screens.shelterUpdate', 'Phase 4') },
-          { path: '/field/register-resident', element: p('screens.registerResident', 'Phase 3') },
+          { path: '/field/register-resident', element: <F1RegisterResident /> },
         ],
       },
     ],
@@ -77,7 +84,8 @@ export const router = createBrowserRouter([
           { path: '/control/alerts', element: <A3AlertComposer /> },
           { path: '/control/alerts/new', element: <A3AlertComposer /> },
           { path: '/control/alerts/:id', element: <A3AlertComposer /> },
-          { path: '/control/sos/:id', element: p('screens.sosTriage', 'Phase 3') },
+          { path: '/control/sos/new', element: <PhoneRequest /> },
+          { path: '/control/sos/:id', element: <A4SosTriage /> },
           { path: '/control/shelters', element: p('screens.sheltersAdmin', 'Phase 4') },
           { path: '/control/village/:id', element: p('screens.villageTimeline', 'Phase 4') },
         ],

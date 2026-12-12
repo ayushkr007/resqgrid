@@ -76,7 +76,45 @@
     "hint": "Saved on this phone. Will be sent when the network returns."
   },
   "sos": {
-    "button": "SOS — Need help"
+    "button": "SOS — Need help",
+    "title": "Send SOS",
+    "subtitle": "Choose the help you need. It is saved on this phone first and sent as soon as there is network.",
+    "volunteerTitle": "Request help for a resident",
+    "volunteerSubtitle": "For someone without a phone. Saved on your phone first, sent when there is network.",
+    "typeLabel": "What help is needed?",
+    "chooseType": "Choose the type of help first.",
+    "type": {
+      "evacuation": "Evacuation",
+      "medical": "Medical",
+      "food_water": "Food & water",
+      "trapped": "Trapped",
+      "other": "Other"
+    },
+    "people": "How many people?",
+    "fewer": "One fewer",
+    "more": "One more",
+    "vulnerable": "Vulnerable people present",
+    "vulnerableHint": "Pre-filled from your household. Change if needed.",
+    "location": {
+      "locating": "Finding your location…",
+      "gps": "Using your GPS location",
+      "village": "Using village location: {{village}}",
+      "villageUnknown": "Using your village location"
+    },
+    "note": "Anything else? (optional)",
+    "notePlaceholder": "For example: grandmother cannot walk",
+    "callback": "Resident's mobile number (optional)",
+    "callbackHint": "So the control room can call them back.",
+    "callbackInvalid": "Enter a 10-digit mobile number starting with 6, 7, 8 or 9.",
+    "forVillage": "Village: {{village}}",
+    "send": "Send SOS",
+    "sending": "Saving…",
+    "saveFailed": "Could not save the request on this phone. Try again.",
+    "sms": "Send by SMS instead",
+    "smsHint": "Uses normal SMS. Works without mobile data.",
+    "smsNone": "No control-room number set (demo)",
+    "needVillage": "Choose your village first.",
+    "goSetup": "Set up the app"
   },
   "placeholder": {
     "phase": "This screen is built in {{phase}}.",
@@ -303,7 +341,31 @@
       "empty": "No activity yet."
     },
     "map": "Map of villages, shelters and SOS arrives in Phase 3.",
-    "queue": "Live SOS queue arrives in Phase 3."
+    "queue": "Live SOS queue arrives in Phase 3.",
+    "phoneRequest": "Log a phone request",
+    "action": {
+      "sos_create": "SOS received",
+      "sos_verify": "Verified",
+      "sos_duplicate": "Marked as duplicate",
+      "sos_assign": "Assigned to a volunteer",
+      "sos_escalate": "Escalated (routed, not dispatched)",
+      "task_accepted": "Volunteer accepted",
+      "task_on_the_way": "Volunteer on the way",
+      "task_reached": "Volunteer reached",
+      "task_resolved": "Resolved by volunteer",
+      "task_needs_help": "Volunteer needs more help",
+      "task_escalated": "Task escalated",
+      "alert_create": "Alert drafted",
+      "alert_update": "Alert draft edited",
+      "alert_approve": "Alert approved",
+      "alert_publish": "Alert published",
+      "alert_cancel": "Alert cancelled",
+      "ack_confirm": "Warning acknowledged",
+      "citizen_login": "Citizen logged in",
+      "citizen_assisted": "Resident registered by volunteer",
+      "shelter_update": "Shelter updated",
+      "other": "Other update"
+    }
   },
   "composer": {
     "titleNew": "New alert",
@@ -359,5 +421,230 @@
     },
     "phase": "Phase",
     "profile": "Who it is for"
+  },
+  "queue": {
+    "title": "Live SOS queue",
+    "empty": "No open SOS requests.",
+    "open": "Open",
+    "people": "{{n}} people",
+    "waiting": "Waiting {{time}}",
+    "count": "{{n}} open"
+  },
+  "map": {
+    "title": "Map",
+    "legend": "Legend",
+    "villageAck": "Village: volunteer confirmed",
+    "villageCitizens": "Village: citizens only",
+    "villagePending": "Village: no response",
+    "shelter": "Shelter (colour = status)",
+    "sos": "Open SOS (bigger = more urgent)",
+    "tilesOffline": "Map tiles need internet. Markers are still shown.",
+    "empty": "Nothing to show on the map yet.",
+    "label": "Map of villages, shelters and open SOS requests"
+  },
+  "triage": {
+    "title": "SOS request",
+    "back": "Back to dashboard",
+    "notFound": "This request was not found in your area.",
+    "details": "Request details",
+    "type": "Type of help",
+    "people": "People",
+    "peopleValue": "{{n}} people",
+    "vulnerable": "Vulnerable people",
+    "none": "None reported",
+    "source": "Sent by",
+    "callback": "Call back",
+    "noNumber": "No verified number",
+    "received": "Received",
+    "waiting": "Waiting",
+    "note": "Note",
+    "location": "Location",
+    "noGps": "No GPS: village location shown.",
+    "status": "Status",
+    "priorityLabel": "Priority",
+    "sourceLabel": {
+      "citizen_app": "App",
+      "citizen_guest": "Guest — no verified number",
+      "volunteer_assisted": "Volunteer for resident",
+      "phone_logged": "Phone call logged"
+    },
+    "typeLabel": {
+      "evacuation": "Evacuation",
+      "medical": "Medical",
+      "food_water": "Food & water",
+      "trapped": "Trapped",
+      "other": "Other"
+    },
+    "priority": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "actions": {
+      "title": "Actions",
+      "readOnly": "Collector view: read-only. DEOC and Block officers act on requests.",
+      "none": "No further actions for this status.",
+      "verify": "Verify",
+      "verifyDone": "Verified.",
+      "duplicate": "Mark as duplicate",
+      "duplicatePick": "Original request",
+      "duplicateChoose": "Choose the original request",
+      "duplicateNone": "No other open request in this village.",
+      "duplicateDone": "Marked as duplicate.",
+      "assignTitle": "Assign a volunteer",
+      "assign": "Assign",
+      "verifyAssign": "Verify and assign",
+      "assignDone": "Assigned to {{name}}.",
+      "volunteersEmpty": "No volunteers in this area.",
+      "openTasks": "{{n}} open tasks",
+      "pickVolunteer": "Choose a volunteer first.",
+      "escalate": "Escalate",
+      "escalateTitle": "Escalate this request",
+      "escalateTo": "Route to",
+      "toCollector": "Collector",
+      "toSeoc": "SEOC",
+      "reason": "Reason",
+      "reasonHint": "At least 3 characters.",
+      "reasonInvalid": "Write a reason of at least 3 characters.",
+      "escalateConfirm": "Record escalation",
+      "routedSeoc": "Request routed to SEOC — this records the request; it does not dispatch forces.",
+      "routedCollector": "Escalated to Collector — this records the request; it does not dispatch forces.",
+      "working": "Saving…"
+    },
+    "history": {
+      "title": "History",
+      "empty": "No history yet.",
+      "task": "Volunteer task",
+      "taskNone": "No volunteer assigned yet.",
+      "assignedTo": "Assigned to {{name}}"
+    },
+    "phone": {
+      "title": "Log a phone request",
+      "subtitle": "Record a request that came in by phone or SMS.",
+      "village": "Village",
+      "villagePick": "Choose a village",
+      "villageRequired": "Choose a village.",
+      "caller": "Caller's mobile number (optional)",
+      "callerHint": "10 digits, starting with 6, 7, 8 or 9.",
+      "callerInvalid": "Enter a 10-digit mobile number starting with 6, 7, 8 or 9.",
+      "type": "Type of help",
+      "typeRequired": "Choose the type of help.",
+      "people": "Number of people",
+      "peopleInvalid": "Enter 1 to 200 people.",
+      "vulnerable": "Vulnerable people present",
+      "note": "Note (optional)",
+      "noteTooLong": "Keep the note under 500 characters.",
+      "submit": "Save request",
+      "submitting": "Saving…"
+    }
+  },
+  "requests": {
+    "title": "My requests",
+    "subtitle": "Every help request from this phone and what is happening with it.",
+    "empty": "No requests yet.",
+    "emptyCta": "Send SOS",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} people",
+    "created": "Sent {{time}}",
+    "assignedTo": "Volunteer: {{name}}",
+    "timelineShow": "Show progress",
+    "timelineHide": "Hide progress",
+    "tl": {
+      "saved": "Saved on this phone",
+      "received": "Received by the control room",
+      "verified": "Verified",
+      "assigned": "Volunteer assigned",
+      "assignedTo": "Assigned to {{name}}",
+      "in_progress": "Help is on the way",
+      "resolved": "Resolved",
+      "escalated": "Escalated by the control room",
+      "duplicate": "Linked to another request"
+    },
+    "syncing": "Sending…",
+    "failed": "Could not send",
+    "retry": "Retry",
+    "resolved": "Help reached you. Stay safe.",
+    "updated": "Updated {{time}}"
+  },
+  "offline": {
+    "needsLogin": "Your login has expired. Your saved requests are kept and will be sent after you log in again.",
+    "login": "Log in again",
+    "waiting_one": "Offline · {{count}} waiting",
+    "waiting_other": "Offline · {{count}} waiting"
+  },
+  "field": {
+    "ack": {
+      "title": "Confirm the warning for {{village}}",
+      "body": "Tap after you have told the village about this warning.",
+      "button": "Confirm for village",
+      "done": "Confirmed for the village · {{time}}",
+      "noAlert": "No active warning for your village."
+    },
+    "tasks": {
+      "title": "My tasks",
+      "empty": "No tasks assigned to you yet.",
+      "open": "Open task"
+    },
+    "priority": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "requestHelp": "Request help for someone",
+    "registerResident": "Register a resident",
+    "sentTitle": "Requests you sent for residents",
+    "sent": "Sent to the control room",
+    "shelterManager": {
+      "title": "Shelter manager",
+      "body": "Updating shelter occupancy and supplies arrives in Phase 4.",
+      "open": "Open shelter screen"
+    },
+    "register": {
+      "title": "Register a resident",
+      "subtitle": "For people without a smartphone. They can later log in with OTP on any phone using this number.",
+      "phone": "Mobile number (resident or family member)",
+      "name": "Name",
+      "nameRequired": "Enter the name.",
+      "village": "Village: {{village}}",
+      "household": "Household",
+      "save": "Register resident",
+      "saving": "Saving…",
+      "done": "Registered {{name}} ({{phone}}).",
+      "another": "Register another",
+      "duplicate": "This number is already registered. The resident can log in with OTP.",
+      "offline": "Registering needs network. Try again when you are online."
+    },
+    "task": {
+      "back": "My tasks",
+      "assignedBy": "Assigned by {{name}}",
+      "created": "Created {{time}}",
+      "call": "Call {{phone}}",
+      "maps": "Open in Maps",
+      "actions": "Update status",
+      "action": {
+        "accepted": "Accept task",
+        "on_the_way": "On the way",
+        "reached": "Reached",
+        "resolved": "Mark resolved",
+        "needs_help": "Need more help",
+        "escalated": "Escalate"
+      },
+      "note": "Outcome note",
+      "noteOptional": "Note (optional)",
+      "notePlaceholder": "What happened? For example: took 2 people to the shelter",
+      "noteRequired": "Write what happened before marking it resolved.",
+      "save": "Save",
+      "waiting": "Saved on this phone: {{status}}",
+      "done": "This task is resolved.",
+      "notFound": "Task not found.",
+      "times": {
+        "created": "Assigned",
+        "accepted": "Accepted",
+        "reached": "Reached",
+        "resolved": "Resolved"
+      }
+    }
   }
 }

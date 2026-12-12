@@ -16,6 +16,10 @@ import { registerAlertRoutes } from './modules/alerts/alerts.routes';
 import { registerAckRoutes } from './modules/acknowledgements/ack.routes';
 import { registerDashboardRoutes } from './modules/dashboard/dashboard.routes';
 import { registerShelterRoutes } from './modules/shelters/shelters.routes';
+import { registerSosRoutes } from './modules/sos/sos.routes';
+import { registerTaskRoutes } from './modules/tasks/tasks.routes';
+import { registerSyncRoutes } from './modules/sync/sync.routes';
+import { registerAuditRoutes } from './modules/audit/audit.routes';
 
 export function createLogger(cfg: Config): Logger {
   return pino({ level: cfg.NODE_ENV === 'test' ? 'silent' : cfg.LOG_LEVEL });
@@ -51,7 +55,11 @@ export function createApp(deps: { db: DB; cfg: Config; log?: Logger }): Express 
   registerAckRoutes(v1, ctx);
   registerDashboardRoutes(v1, ctx);
   registerShelterRoutes(v1, ctx);
-  // Phase 3+: sos (register /sos/mine before /sos/:id), tasks, sync; Phase 4: shelter updates, timeline, sitrep, audit.
+  registerSosRoutes(v1, ctx);
+  registerTaskRoutes(v1, ctx);
+  registerSyncRoutes(v1, ctx);
+  registerAuditRoutes(v1, ctx);
+  // Phase 4: timeline, sitrep.
 
   app.use(API_PREFIX, v1);
   app.use(notFound);

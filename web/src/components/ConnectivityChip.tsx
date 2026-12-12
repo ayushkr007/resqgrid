@@ -14,7 +14,9 @@ export function ConnectivityChip({ tone = 'dark' }: { tone?: 'dark' | 'light' })
 
   const state = !online ? 'offline' : pendingCount > 0 ? 'syncing' : 'online';
   const label =
-    state === 'offline' ? t('net.offline') : state === 'syncing' ? t('net.syncing', { count: pendingCount }) : t('net.online');
+    state === 'offline'
+      ? pendingCount > 0 ? t('offline.waiting', { count: pendingCount }) : t('net.offline')
+      : state === 'syncing' ? t('net.syncing', { count: pendingCount }) : t('net.online');
   const style = {
     online: 'bg-[#DDF3E4] text-[#14652F]',
     syncing: 'bg-[#FFF1C2] text-[#7A4F00]',
