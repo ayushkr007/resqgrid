@@ -19,7 +19,7 @@ export function LanguageToggle({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
       {options.map((o) => {
         const active = lang === o.value;
         const look = active
-          ? 'bg-yellow text-navy'
+          ? 'bg-navy text-white'
           : tone === 'dark' ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-bg';
         return (
           <button

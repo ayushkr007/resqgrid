@@ -5,7 +5,7 @@ import { IndianMobile, type CitizenDTO, type HouseholdProfile } from '@resqgrid/
 import { isApiError, request } from '../../api/client';
 import { errorMessage, useApi } from '../../api/useApi';
 import { Icon } from '../../components/Icon';
-import { btn, FieldError, inputCls } from '../../components/ui';
+import { btn, Card, FieldError, IconTile, inputCls, PageHeader } from '../../components/ui';
 import { pickName, useLang } from '../../lib/useLang';
 import { useNetwork } from '../../state/network';
 import { useSession } from '../../state/session';
@@ -62,9 +62,9 @@ export default function F1RegisterResident() {
   if (done) {
     return (
       <div className="space-y-3">
-        <p role="status" className="flex items-start gap-2 rounded-2xl bg-[#DDF3E4] p-4 font-semibold text-[#14652F]">
-          <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0" />
-          <span className="min-w-0 flex-1">{t('field.register.done', { name: done.name ?? '', phone: done.phoneMasked })}</span>
+        <p role="status" className="flex flex-col items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-6 text-center font-semibold text-emerald-800 shadow-sm">
+          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white"><Icon name="check" className="h-6 w-6" /></span>
+          <span className="min-w-0 break-words leading-relaxed">{t('field.register.done', { name: done.name ?? '', phone: done.phoneMasked })}</span>
         </p>
         <button type="button" onClick={again} className={`${btn.primary} w-full`}>
           <Icon name="userPlus" />{t('field.register.another')}
@@ -76,15 +76,18 @@ export default function F1RegisterResident() {
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4">
-      <header>
-        <h1 className="text-2xl font-bold">{t('field.register.title')}</h1>
-        <p className="mt-1 text-sm text-muted">{t('field.register.subtitle')}</p>
-      </header>
+      <div className="flex items-start gap-3">
+        <IconTile name="userPlus" className="mt-1" />
+        <div className="min-w-0 flex-1">
+          <PageHeader title={t('field.register.title')} subtitle={t('field.register.subtitle')} />
+        </div>
+      </div>
 
+      <Card as="div" className="space-y-4">
       <div>
-        <label htmlFor="r-phone" className="block text-sm font-semibold">{t('field.register.phone')}</label>
+        <label htmlFor="r-phone" className="block text-sm font-semibold text-slate-900">{t('field.register.phone')}</label>
         <div className="mt-1 flex items-stretch">
-          <span className="inline-flex items-center rounded-l-lg border border-r-0 border-line bg-bg px-3 text-base text-muted">+91</span>
+          <span className="inline-flex items-center rounded-l-xl border border-r-0 border-slate-300 bg-slate-50 px-3 text-base font-semibold text-slate-600">+91</span>
           <input
             id="r-phone" type="tel" inputMode="numeric" autoComplete="off" maxLength={11} value={phone}
             onChange={(e) => { setPhone(e.target.value.replace(/[^\d ]/g, '')); setErrors((x) => ({ ...x, phone: undefined })); }}
@@ -96,7 +99,7 @@ export default function F1RegisterResident() {
       </div>
 
       <div>
-        <label htmlFor="r-name" className="block text-sm font-semibold">{t('field.register.name')}</label>
+        <label htmlFor="r-name" className="block text-sm font-semibold text-slate-900">{t('field.register.name')}</label>
         <input
           id="r-name" type="text" autoComplete="off" maxLength={80} value={name}
           onChange={(e) => { setName(e.target.value); setErrors((x) => ({ ...x, name: undefined })); }}
@@ -105,24 +108,28 @@ export default function F1RegisterResident() {
         <FieldError id="r-name-error" message={errors.name} />
       </div>
 
-      <p className="rounded-xl bg-[#E3E8F2] px-3 py-2 text-sm font-semibold text-[#23304F]">
-        {t('field.register.village', { village: village ? pickName(lang, village) : staff?.jurisdiction.name ?? '' })}
+      <p className="flex items-start gap-2 rounded-xl bg-teal-50 px-3 py-2.5 text-sm font-semibold text-teal-900 ring-1 ring-inset ring-teal-200">
+        <Icon name="pin" className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+        <span className="min-w-0 flex-1 break-words">{t('field.register.village', { village: village ? pickName(lang, village) : staff?.jurisdiction.name ?? '' })}</span>
       </p>
+      </Card>
 
+      <Card as="div">
       <fieldset>
-        <legend className="text-sm font-semibold">{t('field.register.household')}</legend>
-        <div className="mt-2 space-y-2">
+        <legend className="text-xs font-bold uppercase tracking-[0.14em] [&:lang(or)]:tracking-normal text-teal-700">{t('field.register.household')}</legend>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {HOUSEHOLD_KEYS.map((k) => (
-            <label key={k} className="flex min-h-touch items-center gap-3 rounded-xl border border-line bg-white px-3">
-              <input type="checkbox" className="h-5 w-5 accent-[#0B1530]" checked={profile[k]} onChange={(e) => setProfile((p) => ({ ...p, [k]: e.target.checked }))} />
-              <span>{t(`profile.${k}`)}</span>
+            <label key={k} className="flex min-h-touch cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 transition-colors hover:border-teal-600 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal-600">
+              <input type="checkbox" className="h-5 w-5 shrink-0 accent-teal-700" checked={profile[k]} onChange={(e) => setProfile((p) => ({ ...p, [k]: e.target.checked }))} />
+              <span className="min-w-0 flex-1 break-words text-slate-900">{t(`profile.${k}`)}</span>
             </label>
           ))}
         </div>
       </fieldset>
+      </Card>
 
-      {errors.form && <p role="alert" className="rounded-xl bg-[#FBDADA] px-3 py-2 text-sm font-semibold text-[#9B1C1C]">{errors.form}</p>}
-      <button type="submit" disabled={busy || !villageId} className={`${btn.primary} min-h-[56px] w-full`}>
+      {errors.form && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{errors.form}</p>}
+      <button type="submit" disabled={busy || !villageId} className={`${btn.primary} ${btn.lg} w-full`}>
         <Icon name="userPlus" />{busy ? t('field.register.saving') : t('field.register.save')}
       </button>
     </form>

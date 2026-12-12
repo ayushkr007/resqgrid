@@ -22,13 +22,13 @@ export function BottomNav({ items }: { items: NavItem[] }) {
               end={item.end}
               className={({ isActive }) =>
                 `flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 text-xs font-semibold leading-tight ${
-                  isActive ? 'text-navy' : 'text-muted'
+                  isActive ? 'text-navy-2' : 'text-muted'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  <span className={`rounded-full px-4 py-0.5 ${isActive ? 'bg-yellow' : ''}`}>
+                  <span className={`rounded-full px-4 py-0.5 ${isActive ? 'bg-teal-100' : ''}`}>
                     <Icon name={item.icon} />
                   </span>
                   <span className="text-center">{t(item.labelKey)}</span>

@@ -13,7 +13,7 @@ One installable app with three surfaces:
 
 Stack (slide 7, unchanged): React + Vite, Tailwind CSS, Node.js + Express, SQLite, PWA + Service Workers, IndexedDB, Leaflet.
 
-> **Status:** Phases 0–6 done (12 Dec 2026): 326 automated tests, test matrix PASS 40 / 0 FAIL, UI audit 0 issues, offline SOS checked on a real phone. **Feature freeze is on.** Phase 7 (demo and pitch) is in progress.
+> **Status:** Phases 0–7 done (13 Dec 2026): 326 automated tests, test matrix PASS 40 / 0 FAIL, demo checks 46/46, UI audit 0 issues, offline SOS checked on a real phone. Public landing page at `/` (visitors) and `/about`; one design system and the tornado logo across all 15 screens (docs/DECISIONS.md D20–D24).
 
 ## Plans
 

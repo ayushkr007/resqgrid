@@ -7,14 +7,14 @@ export type StatusKind = 'sos' | 'task' | 'shelter' | 'alert' | 'ack' | 'sync';
 
 /** Dark text on a light tint; every pair passes 4.5:1 contrast. One look per meaning, used app-wide. */
 export const TONES = {
-  neutral: 'bg-[#E3E8F2] text-[#23304F]',
-  info: 'bg-[#DCEBFF] text-[#1E40AF]',
-  assigned: 'bg-[#E6E1FF] text-[#4C1D95]',
-  progress: 'bg-[#FFF1C2] text-[#7A4F00]',
-  pending: 'bg-[#FDEBD3] text-[#8A3B05]',
-  good: 'bg-[#DDF3E4] text-[#14652F]',
-  danger: 'bg-[#FBDADA] text-[#9B1C1C]',
-  muted: 'bg-[#EEF0F4] text-[#4A5675]',
+  neutral: 'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200',
+  info: 'bg-sky-50 text-sky-800 ring-1 ring-inset ring-sky-200',
+  assigned: 'bg-violet-50 text-violet-800 ring-1 ring-inset ring-violet-200',
+  progress: 'bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-200',
+  pending: 'bg-orange-50 text-orange-800 ring-1 ring-inset ring-orange-200',
+  good: 'bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-200',
+  danger: 'bg-red-50 text-red-700 ring-1 ring-inset ring-red-200',
+  muted: 'bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200',
 } as const;
 export type Tone = keyof typeof TONES;
 

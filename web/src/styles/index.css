@@ -6,8 +6,11 @@
   html { -webkit-text-size-adjust: 100%; }
   body { @apply bg-bg text-ink font-sans antialiased; }
   html[lang='or'] body { @apply font-odia; }
-  :focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px; }
+  :focus-visible { outline: 3px solid #067A68; outline-offset: 2px; }
 }
+
+/* Odia script: wide letter-spacing (used on small uppercase labels) pulls joined letters apart. */
+html[lang='or'] [class*='tracking-'] { letter-spacing: normal; }
 
 /* SITREP print (A6): only the report is printed, on one A4 portrait page with 15 mm margins.
    Everything that is not the report (or an ancestor of it) is removed from layout, so hidden

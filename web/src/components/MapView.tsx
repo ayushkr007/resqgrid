@@ -34,7 +34,7 @@ function textEl(text: string, sub?: string): HTMLElement {
 
 function shelterIcon(status: ShelterStatus): L.DivIcon {
   const el = document.createElement('div');
-  el.style.cssText = `width:16px;height:16px;border-radius:3px;background:${SHELTER_COLOUR[status]};border:2px solid #fff;box-shadow:0 0 0 1px #0B1530`;
+  el.style.cssText = `width:16px;height:16px;border-radius:3px;background:${SHELTER_COLOUR[status]};border:2px solid #fff;box-shadow:0 0 0 1px #102A43,0 1px 3px rgba(16,42,67,.35)`;
   return L.divIcon({ html: el, className: 'rqg-shelter-marker', iconSize: [16, 16], iconAnchor: [8, 8] });
 }
 
@@ -96,7 +96,7 @@ export function MapView({ villages = [], shelters = [], sos = [], focus, onSosCl
     const points: L.LatLngExpression[] = [];
 
     for (const v of villages) {
-      const m = L.circleMarker([v.lat, v.lng], { radius: 9, color: '#0B1530', weight: 1.5, fillColor: ACK_COLOUR[v.ack], fillOpacity: 0.9 });
+      const m = L.circleMarker([v.lat, v.lng], { radius: 9, color: '#102A43', weight: 1.5, fillColor: ACK_COLOUR[v.ack], fillOpacity: 0.9 });
       m.bindTooltip(textEl(v.label, labels?.ack(v.ack)));
       layer.addLayer(m);
       points.push([v.lat, v.lng]);
@@ -108,7 +108,7 @@ export function MapView({ villages = [], shelters = [], sos = [], focus, onSosCl
       points.push([s.lat, s.lng]);
     }
     for (const o of sos) {
-      const m = L.circleMarker([o.lat, o.lng], { radius: SOS_RADIUS[o.priority], color: '#FFFFFF', weight: 2, fillColor: '#C62828', fillOpacity: 0.95 });
+      const m = L.circleMarker([o.lat, o.lng], { radius: SOS_RADIUS[o.priority], color: '#FFFFFF', weight: 2, fillColor: '#DC2626', fillOpacity: 0.95 });
       m.bindTooltip(textEl(o.label, labels?.sosPriority(o.priority)));
       m.on('click', () => clickRef.current?.(o.id));
       layer.addLayer(m);
@@ -136,28 +136,28 @@ export function MapView({ villages = [], shelters = [], sos = [], focus, onSosCl
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded-xl border border-line">
-        <div ref={host} className={`${heightClass} w-full bg-[#E8EEF5]`} role="region" aria-label={t('map.label')} />
+      <div className="relative overflow-hidden rounded-xl border border-slate-200 shadow-[inset_0_0_0_1px_rgba(16,42,67,0.03)]">
+        <div ref={host} className={`${heightClass} w-full bg-slate-200`} role="region" aria-label={t('map.label')} />
         {tilesFailed && (
-          <p role="status" className="absolute inset-x-2 top-2 z-[500] rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-[#23304F] shadow">
+          <p role="status" className="absolute inset-x-2 top-2 z-[500] rounded-xl border border-slate-200 bg-white/95 px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm">
             {t('map.tilesOffline')}
           </p>
         )}
         {empty && (
-          <p className="pointer-events-none absolute inset-x-0 bottom-3 z-[500] text-center text-sm font-semibold text-muted">{t('map.empty')}</p>
+          <p className="pointer-events-none absolute inset-x-0 bottom-3 z-[500] text-center"><span className="inline-block rounded-full bg-white/95 px-3 py-1 text-sm font-semibold text-slate-700 shadow-sm">{t('map.empty')}</span></p>
         )}
       </div>
       {showLegend && (
-        <ul aria-label={t('map.legend')} className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-          {legend.includes('villages') && <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border border-navy" style={{ background: ACK_COLOUR.acknowledged }} aria-hidden="true" />{t('map.villageAck')}</li>}
-          {legend.includes('villages') && <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border border-navy" style={{ background: ACK_COLOUR.citizens_only }} aria-hidden="true" />{t('map.villageCitizens')}</li>}
-          {legend.includes('villages') && <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border border-navy" style={{ background: ACK_COLOUR.pending }} aria-hidden="true" />{t('map.villagePending')}</li>}
-          {legend.includes('shelters') && <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-navy" style={{ background: SHELTER_COLOUR.ready }} aria-hidden="true" />{t('map.shelter')}</li>}
-          {legend.includes('sos') && <li className="flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded-full border-2 border-white bg-red shadow-[0_0_0_1px_#0B1530]" aria-hidden="true" />{t('map.sos')}</li>}
+        <ul aria-label={t('map.legend')} className="mt-3 flex flex-wrap gap-1.5 text-xs font-medium text-slate-700">
+          {legend.includes('villages') && <li className="flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 ring-1 ring-inset ring-slate-200"><span className="h-3 w-3 rounded-full border border-slate-900" style={{ background: ACK_COLOUR.acknowledged }} aria-hidden="true" />{t('map.villageAck')}</li>}
+          {legend.includes('villages') && <li className="flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 ring-1 ring-inset ring-slate-200"><span className="h-3 w-3 rounded-full border border-slate-900" style={{ background: ACK_COLOUR.citizens_only }} aria-hidden="true" />{t('map.villageCitizens')}</li>}
+          {legend.includes('villages') && <li className="flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 ring-1 ring-inset ring-slate-200"><span className="h-3 w-3 rounded-full border border-slate-900" style={{ background: ACK_COLOUR.pending }} aria-hidden="true" />{t('map.villagePending')}</li>}
+          {legend.includes('shelters') && <li className="flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 ring-1 ring-inset ring-slate-200"><span className="h-3 w-3 rounded-sm border border-slate-900" style={{ background: SHELTER_COLOUR.ready }} aria-hidden="true" />{t('map.shelter')}</li>}
+          {legend.includes('sos') && <li className="flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 ring-1 ring-inset ring-slate-200"><span className="h-3.5 w-3.5 rounded-full border-2 border-white bg-red-600 shadow-[0_0_0_1px_#102A43]" aria-hidden="true" />{t('map.sos')}</li>}
           {legend.includes('shelterStatus') && (['ready', 'filling', 'full', 'stale'] as const).map((st) => (
-            <li key={st} className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-navy" style={{ background: SHELTER_COLOUR[st] }} aria-hidden="true" />{labels?.shelterStatus(st) ?? st}</li>
+            <li key={st} className="flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 ring-1 ring-inset ring-slate-200"><span className="h-3 w-3 rounded-sm border border-slate-900" style={{ background: SHELTER_COLOUR[st] }} aria-hidden="true" />{labels?.shelterStatus(st) ?? st}</li>
           ))}
-          {legend.includes('you') && you && <li className="flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded-full border-2 border-white bg-blue shadow-[0_0_0_1px_#0B1530]" aria-hidden="true" />{you.label}</li>}
+          {legend.includes('you') && you && <li className="flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 ring-1 ring-inset ring-slate-200"><span className="h-3.5 w-3.5 rounded-full border-2 border-white bg-blue-700 shadow-[0_0_0_1px_#102A43]" aria-hidden="true" />{you.label}</li>}
         </ul>
       )}
     </div>

@@ -5,7 +5,7 @@ import type { SosType, Vulnerability } from '@resqgrid/contracts';
 import { request } from '../../api/client';
 import { useApi } from '../../api/useApi';
 import { Icon, type IconName } from '../../components/Icon';
-import { btn, FieldError, inputCls } from '../../components/ui';
+import { btn, Card, FieldError, IconTile, inputCls } from '../../components/ui';
 import { db } from '../../offline/db';
 import { enqueue } from '../../offline/sync';
 import {
@@ -18,6 +18,13 @@ import { newUuid, useSession } from '../../state/session';
 const TYPE_ICON: Record<SosType, IconName> = {
   evacuation: 'navigate', medical: 'plus', food_water: 'home', trapped: 'alert', other: 'sos',
 };
+
+/** Small numbered marker in front of each form section (decorative). */
+function StepNo({ n }: { n: number }) {
+  return (
+    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-50 text-xs font-bold text-teal-800 ring-1 ring-inset ring-teal-200" aria-hidden="true">{n}</span>
+  );
+}
 
 type GpsState = { state: 'locating' } | { state: 'gps'; fix: GpsFix } | { state: 'none' };
 
@@ -84,9 +91,12 @@ export default function C5Sos() {
   if (!isVolunteer && !isResident) return <Navigate to="/setup" replace />;
   if (!villageId) {
     return (
-      <div className="space-y-3 rounded-2xl border border-line bg-white p-4">
-        <p className="font-semibold">{t('sos.needVillage')}</p>
-        <Link to="/setup/village" className={btn.primary}>{t('sos.goSetup')}</Link>
+      <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="flex items-start gap-3">
+          <IconTile name="pin" tone="amber" />
+          <p className="min-w-0 flex-1 self-center break-words font-semibold text-slate-900">{t('sos.needVillage')}</p>
+        </div>
+        <Link to="/setup/village" className={`${btn.primary} w-full`}>{t('sos.goSetup')}</Link>
       </div>
     );
   }
@@ -126,15 +136,21 @@ export default function C5Sos() {
         : villageName ? t('sos.location.village', { village: villageName }) : t('sos.location.villageUnknown');
 
   return (
-    <div className="space-y-5 pb-4">
-      <header>
-        <h1 className="text-2xl font-bold">{isVolunteer ? t('sos.volunteerTitle') : t('sos.title')}</h1>
-        <p className="mt-1 text-sm text-muted">{isVolunteer ? t('sos.volunteerSubtitle') : t('sos.subtitle')}</p>
+    <div className="space-y-4 pb-4">
+      <header className="flex items-start gap-3">
+        <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red text-white shadow-sm" aria-hidden="true">
+          <Icon name="sos" className="h-6 w-6" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h1 className="break-words text-2xl font-bold leading-tight tracking-tight text-slate-900">{isVolunteer ? t('sos.volunteerTitle') : t('sos.title')}</h1>
+          <p className="mt-1 break-words text-sm text-slate-600">{isVolunteer ? t('sos.volunteerSubtitle') : t('sos.subtitle')}</p>
+        </div>
       </header>
 
+      <Card as="div">
       <fieldset>
-        <legend className="text-base font-bold">{t('sos.typeLabel')}</legend>
-        <div className="mt-2 grid grid-cols-2 gap-2" role="radiogroup" aria-describedby={errors.type ? 'type-error' : undefined}>
+        <legend className="flex items-center gap-2 text-base font-bold text-slate-900"><StepNo n={1} /><span className="min-w-0 break-words">{t('sos.typeLabel')}</span></legend>
+        <div className="mt-3 grid grid-cols-2 gap-2" role="radiogroup" aria-describedby={errors.type ? 'type-error' : undefined}>
           {SOS_TYPES.map((type) => {
             const on = form.type === type;
             return (
@@ -144,111 +160,118 @@ export default function C5Sos() {
                 role="radio"
                 aria-checked={on}
                 onClick={() => set('type', type)}
-                className={`flex min-h-[64px] items-center gap-2 rounded-xl border-2 px-3 text-left text-base font-semibold ${
-                  on ? 'border-red bg-[#FBDADA] text-[#7F1D1D]' : 'border-line bg-white text-ink'
-                } ${type === 'other' ? 'col-span-2' : ''}`}
+                className={`relative flex gap-2 rounded-xl border-2 p-3 text-left text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 ${
+                  on ? 'border-red bg-red-50 text-red-900' : 'border-slate-200 bg-white text-slate-900 hover:border-red-300 hover:bg-red-50/40'
+                } ${type === 'other' ? 'col-span-2 min-h-[64px] flex-row items-center gap-3' : 'min-h-[96px] flex-col items-start justify-center'}`}
               >
-                <Icon name={TYPE_ICON[type]} className="h-6 w-6 shrink-0" />
-                <span className="min-w-0">{t(`sos.type.${type}`)}</span>
-                {on && <Icon name="check" className="ml-auto h-5 w-5 shrink-0" />}
+                <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${on ? 'bg-red text-white' : 'bg-red-50 text-red-700'}`}>
+                  <Icon name={TYPE_ICON[type]} className="h-5 w-5" />
+                </span>
+                <span className="min-w-0 max-w-full break-words pr-1 leading-snug">{t(`sos.type.${type}`)}</span>
+                {on && <Icon name="check" className="absolute right-2.5 top-2.5 h-5 w-5 text-red-700" />}
               </button>
             );
           })}
         </div>
         <FieldError id="type-error" message={errors.type ? t('sos.chooseType') : undefined} />
       </fieldset>
+      </Card>
 
-      <div>
-        <p id="people-label" className="text-base font-bold">{t('sos.people')}</p>
-        <div className="mt-2 flex items-center gap-3" role="group" aria-labelledby="people-label">
+      <Card as="div">
+        <p id="people-label" className="flex items-center gap-2 text-base font-bold text-slate-900"><StepNo n={2} /><span className="min-w-0 break-words">{t('sos.people')}</span></p>
+        <div className="mt-3 flex items-center justify-center gap-3" role="group" aria-labelledby="people-label">
           <button type="button" aria-label={t('sos.fewer')} onClick={() => set('peopleCount', clampPeople(form.peopleCount - 1))} disabled={form.peopleCount <= 1}
-            className="flex h-14 w-14 items-center justify-center rounded-full border border-line bg-white text-2xl font-bold disabled:opacity-40">−</button>
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-slate-300 bg-white text-2xl font-bold text-slate-900 shadow-sm transition-colors hover:border-teal-600 hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 disabled:opacity-40">−</button>
           <input
             type="number" inputMode="numeric" min={1} max={200} aria-labelledby="people-label"
             value={form.peopleCount}
             onChange={(e) => set('peopleCount', clampPeople(Number(e.target.value)))}
-            className="h-14 w-20 rounded-xl border border-line bg-white text-center text-2xl font-bold"
+            className="h-14 w-24 rounded-2xl border border-slate-300 bg-slate-50 text-center text-2xl font-bold text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
           />
           <button type="button" aria-label={t('sos.more')} onClick={() => set('peopleCount', clampPeople(form.peopleCount + 1))} disabled={form.peopleCount >= 200}
-            className="flex h-14 w-14 items-center justify-center rounded-full border border-line bg-white text-2xl font-bold disabled:opacity-40">+</button>
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-slate-300 bg-white text-2xl font-bold text-slate-900 shadow-sm transition-colors hover:border-teal-600 hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 disabled:opacity-40">+</button>
         </div>
-      </div>
+      </Card>
 
+      <Card as="div">
       <fieldset>
-        <legend className="text-base font-bold">{t('sos.vulnerable')}</legend>
-        {session.actorKind === 'citizen' && <p className="text-xs text-muted">{t('sos.vulnerableHint')}</p>}
-        <div className="mt-2 space-y-2">
+        <legend className="flex items-center gap-2 text-base font-bold text-slate-900"><StepNo n={3} /><span className="min-w-0 break-words">{t('sos.vulnerable')}</span></legend>
+        {session.actorKind === 'citizen' && <p className="mt-1 break-words text-xs text-slate-600">{t('sos.vulnerableHint')}</p>}
+        <div className="mt-3 grid gap-2">
           {VULNERABILITY_KEYS.map((k) => (
-            <label key={k} className="flex min-h-touch items-center gap-3 rounded-xl border border-line bg-white px-3">
+            <label key={k} className="flex min-h-touch cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 transition-colors hover:border-teal-600 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50">
               <input
-                type="checkbox" className="h-5 w-5 accent-[#0B1530]"
+                type="checkbox" className="h-5 w-5 shrink-0 accent-teal-700"
                 checked={form.vulnerability[k]}
                 onChange={(e) => set('vulnerability', { ...form.vulnerability, [k]: e.target.checked } as Vulnerability)}
               />
-              <span className="text-base">{t(`profile.${k}`)}</span>
+              <span className="min-w-0 break-words text-base font-semibold text-slate-900">{t(`profile.${k}`)}</span>
             </label>
           ))}
         </div>
       </fieldset>
+      </Card>
 
-      <p className="flex items-center gap-2 rounded-xl bg-[#E3E8F2] px-3 py-2 text-sm font-semibold text-[#23304F]" role="status">
-        <Icon name="pin" className="h-4 w-4 shrink-0" />
-        {location}
+      <p className="flex items-center gap-2.5 rounded-2xl border border-teal-200 bg-teal-50 px-3 py-2.5 text-sm font-semibold text-slate-800" role="status">
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-teal-700" aria-hidden="true">
+          <Icon name="pin" className="h-4 w-4" />
+        </span>
+        <span className="min-w-0 break-words">{location}</span>
       </p>
 
       {isVolunteer && (
-        <div>
-          <p className="text-sm text-muted">{t('sos.forVillage', { village: villageName || villageId })}</p>
+        <Card as="div">
+          <p className="text-sm text-slate-600">{t('sos.forVillage', { village: villageName || villageId })}</p>
           <label htmlFor="callback" className="mt-2 block text-sm font-semibold">{t('sos.callback')}</label>
           <div className="mt-1 flex items-stretch">
-            <span className="inline-flex items-center rounded-l-lg border border-r-0 border-line bg-bg px-3 text-base text-muted">+91</span>
+            <span className="inline-flex items-center rounded-l-xl border border-r-0 border-slate-300 bg-slate-50 px-3 text-base font-semibold text-slate-700">+91</span>
             <input
               id="callback" type="tel" inputMode="numeric" autoComplete="off" maxLength={11}
               value={form.callbackPhone}
               onChange={(e) => set('callbackPhone', e.target.value.replace(/[^\d ]/g, ''))}
               aria-describedby="callback-hint callback-error"
-              className={`${inputCls} mt-0 rounded-l-none`}
+              className={`${inputCls} mt-0 min-w-0 rounded-l-none`}
             />
           </div>
-          <p id="callback-hint" className="mt-1 text-xs text-muted">{t('sos.callbackHint')}</p>
+          <p id="callback-hint" className="mt-1 text-xs text-slate-600">{t('sos.callbackHint')}</p>
           <FieldError id="callback-error" message={errors.callbackPhone ? t('sos.callbackInvalid') : undefined} />
-        </div>
+        </Card>
       )}
 
-      <div>
-        <label htmlFor="note" className="block text-sm font-semibold">{t('sos.note')}</label>
+      <Card as="div">
+        <label htmlFor="note" className="block text-sm font-semibold text-slate-900">{t('sos.note')}</label>
         <textarea
           id="note" rows={2} maxLength={500} value={form.note} placeholder={t('sos.notePlaceholder')}
           onChange={(e) => set('note', e.target.value)}
-          className="mt-1 block w-full rounded-lg border border-line bg-white px-3 py-2 text-base focus:border-blue"
+          className={`${inputCls} py-2 leading-relaxed`}
         />
-      </div>
+      </Card>
 
-      {saveError && <p role="alert" className="rounded-xl bg-[#FBDADA] px-3 py-2 text-sm font-semibold text-[#9B1C1C]">{saveError}</p>}
+      {saveError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{saveError}</p>}
 
       <button
         type="button" onClick={send} disabled={saving}
         aria-describedby={!form.type ? 'send-hint' : undefined}
-        className="flex min-h-[64px] w-full items-center justify-center gap-3 rounded-2xl bg-red px-4 text-xl font-bold text-white shadow-lg disabled:opacity-60"
+        className={`${btn.sos} min-h-[64px] w-full rounded-2xl text-xl`}
       >
         <Icon name="sos" className="h-7 w-7" />
         {saving ? t('sos.sending') : t('sos.send')}
       </button>
-      {!form.type && <p id="send-hint" className="-mt-3 text-center text-sm text-muted">{t('sos.chooseType')}</p>}
+      {!form.type && <p id="send-hint" className="-mt-2 text-center text-sm text-slate-600">{t('sos.chooseType')}</p>}
 
-      <div className="rounded-xl border border-line bg-white p-3 text-center">
+      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-3 text-center">
         {sms ? (
-          <a href={sms} className="inline-flex min-h-touch items-center gap-2 font-semibold text-blue underline">
+          <a href={sms} className={btn.text}>
             <Icon name="phone" className="h-4 w-4" />
             {t('sos.sms')}
           </a>
         ) : (
-          <span aria-disabled="true" className="inline-flex min-h-touch items-center gap-2 font-semibold text-muted line-through decoration-1">
+          <span aria-disabled="true" className="inline-flex min-h-touch items-center gap-2 font-semibold text-slate-600 line-through decoration-1">
             <Icon name="phone" className="h-4 w-4" />
             {t('sos.sms')}
           </span>
         )}
-        <p className="text-xs text-muted">{sms ? t('sos.smsHint') : t('sos.smsNone')}</p>
+        <p className="break-words text-xs text-slate-600">{sms ? t('sos.smsHint') : t('sos.smsNone')}</p>
       </div>
     </div>
   );

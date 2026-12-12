@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { btn } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { useNetwork } from '../state/network';
 import { useSession } from '../state/session';
@@ -15,12 +16,12 @@ export function NeedsLoginBanner() {
   if (!needsLogin) return null;
   const to = actorKind === 'staff' ? '/control/login' : '/setup/phone';
   return (
-    <div role="alert" className="rounded-xl border-2 border-amber bg-[#FDEBD3] p-3 text-sm text-[#8A3B05]">
+    <div role="alert" className="rounded-xl border-2 border-amber bg-orange-50 p-3 text-sm text-orange-800">
       <p className="flex items-start gap-2 font-semibold">
         <Icon name="key" className="mt-0.5 h-4 w-4 shrink-0" />
         {t('offline.needsLogin')}
       </p>
-      <Link to={to} className="mt-2 inline-flex min-h-touch items-center rounded-xl bg-navy px-4 font-semibold text-white">
+      <Link to={to} className={`${btn.primary} mt-2`}>
         {t('offline.login')}
       </Link>
     </div>

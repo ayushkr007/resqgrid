@@ -18,9 +18,9 @@ export function ConnectivityChip({ tone = 'dark' }: { tone?: 'dark' | 'light' })
       ? pendingCount > 0 ? t('offline.waiting', { count: pendingCount }) : t('net.offline')
       : state === 'syncing' ? t('net.syncing', { count: pendingCount }) : t('net.online');
   const style = {
-    online: 'bg-[#DDF3E4] text-[#14652F]',
-    syncing: 'bg-[#FFF1C2] text-[#7A4F00]',
-    offline: 'bg-[#E3E8F2] text-[#23304F]',
+    online: 'bg-emerald-50 text-emerald-800',
+    syncing: 'bg-amber-50 text-amber-800',
+    offline: 'bg-slate-100 text-slate-700',
   }[state];
   const icon = state === 'offline' ? 'wifiOff' : state === 'syncing' ? 'sync' : 'wifi';
 
@@ -31,12 +31,12 @@ export function ConnectivityChip({ tone = 'dark' }: { tone?: 'dark' | 'light' })
         <span className="truncate">{label}</span>
       </span>
       {lastSyncedAt !== null ? (
-        <span className={`mt-0.5 text-xs ${tone === 'dark' ? 'text-[#B8C2DA]' : 'text-muted'}`}>
+        <span className={`mt-0.5 text-xs ${tone === 'dark' ? 'text-slate-300' : 'text-muted'}`}>
           {t('net.lastSynced', { time: hhmm(lastSyncedAt) })}
         </span>
       ) : online && offlineReady ? (
         // Tells the user (and the demo presenter) it is now safe to lose the network.
-        <span className={`mt-0.5 text-xs ${tone === 'dark' ? 'text-[#B8C2DA]' : 'text-muted'}`}>
+        <span className={`mt-0.5 text-xs ${tone === 'dark' ? 'text-slate-300' : 'text-muted'}`}>
           ✓ {t('net.offlineReady')}
         </span>
       ) : null}

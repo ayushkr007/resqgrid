@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { BottomNav, type NavItem } from '../components/BottomNav';
 import { DrillBanner } from '../components/DrillBanner';
 import { Icon } from '../components/Icon';
+import { btn } from '../components/ui';
 import { TopBar } from './TopBar';
 
 const NAV: NavItem[] = [
@@ -29,7 +30,7 @@ export function CitizenLayout() {
         <div className="sticky bottom-[56px] z-10 bg-gradient-to-t from-bg via-bg/95 to-transparent px-4 pb-2 pt-3">
           <Link
             to="/sos"
-            className="flex min-h-[64px] w-full items-center justify-center gap-3 rounded-2xl bg-red px-4 text-xl font-bold text-white shadow-lg"
+            className={`${btn.sos} min-h-[64px] w-full rounded-2xl text-xl`}
           >
             <Icon name="sos" className="h-7 w-7" />
             {t('sos.button')}

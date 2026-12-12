@@ -143,13 +143,13 @@
     "villageTimeline": "Village timeline & SITREP"
   },
   "login": {
-    "title": "Staff login",
+    "title": "Authorised staff sign in",
     "subtitle": "Control room and field teams",
     "identifier": "Account ID",
     "identifierHint": "For example deoc@demo",
     "password": "Password",
-    "submit": "Log in",
-    "submitting": "Logging in…",
+    "submit": "Sign in to portal",
+    "submitting": "Signing in…",
     "quickSwitch": "Demo quick switch",
     "quickSwitchHint": "Demo mode only. One tap logs in as this account.",
     "citizenLink": "Are you a resident? Open the citizen app",
@@ -157,11 +157,11 @@
       "required": "Enter your account ID and password.",
       "failed": "Login failed. Check your details and try again."
     },
-    "panelTitle": "Control room and field staff sign-in",
+    "panelTitle": "Control Room & Field Staff Authentication",
     "panelPoints": {
-      "role": "Your role and area come from your account.",
-      "route": "Officers open the control room; volunteers and shelter managers open the field app.",
-      "audit": "Every action is recorded in the audit log."
+      "access": "Authorised access only",
+      "role": "Role and area come from your account",
+      "audit": "Every action is recorded in the audit log"
     },
     "cardIntro": "Sign in with the account your district gave you.",
     "showPassword": "Show password",
@@ -169,8 +169,14 @@
     "sessionExpired": "Your session has ended. Sign in again to continue.",
     "forgot": "Forgot your password? Ask the administrator who created your account to reset it.",
     "demoTitle": "Demo mode: quick switch",
-    "demoBadge": "Demo only",
-    "demoNote": "Each button signs in as a demo account. What you can see still depends on that account's role and area."
+    "demoNote": "Each button signs in as a demo account. What you can see still depends on that account's role and area.",
+    "restricted": "Access restricted to DEOC, Block officers, Collectors and field responders.",
+    "lead": "One sign-in for the district control room and field teams. What you see depends on your account's role and area.",
+    "cardHeading": "Sign in to continue",
+    "aboutLink": "About ResQGrid",
+    "demoEyebrow": "Demo mode",
+    "startHere": "Start here",
+    "open": "Open"
   },
   "user": {
     "signedInAs": "Signed in as",
@@ -460,7 +466,11 @@
       "saveBlocked": "Review or remove the AI drafts before saving.",
       "approveBlocked": "AI drafts still need review. The Collector cannot approve until every draft is reviewed.",
       "emptyCard": "The {{lang}} card of this draft is empty. Write it or remove the row before marking it reviewed."
-    }
+    },
+    "expand": "Show {{name}}",
+    "collapse": "Hide {{name}}",
+    "configuration": "Alert configuration",
+    "actions": "Actions"
   },
   "queue": {
     "title": "Live SOS queue",
@@ -828,7 +838,8 @@
       "block": "Block",
       "gp": "GP",
       "village": "Village"
-    }
+    },
+    "villagesTitle": "Villages"
   },
   "sitrep": {
     "title": "Situation report (SITREP)",
@@ -850,6 +861,16 @@
       "role": "Role",
       "actions": "Actions"
     },
-    "footer": "Prototype — not an official document. All data is from a simulated drill."
+    "footer": "Prototype — not an official document. All data is from a simulated drill.",
+    "docType": "Situation report (SITREP)",
+    "classification": "Simulated drill — exercise use only",
+    "geoArea": "Geographical area",
+    "reportPeriod": "Reporting period",
+    "generatedAt": "Generated at",
+    "summary": "Summary",
+    "pendingActions": "Pending actions",
+    "preparedBy": "Prepared with ResQGrid from the audit log of this area",
+    "endOfReport": "End of report",
+    "section": "Section {{n}}"
   }
 }

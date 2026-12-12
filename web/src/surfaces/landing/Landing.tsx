@@ -1,5 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
+import { BrandName } from '../../components/LogoMark';
+import { btn } from '../../components/ui';
 import { CoastArt, LIcon, LogoMark, OdishaRiskMap, type LIconName } from './LandingArt';
 
 /**
@@ -9,16 +11,16 @@ import { CoastArt, LIcon, LogoMark, OdishaRiskMap, type LIconName } from './Land
  */
 
 const NAV = [
-  { href: '#features', label: 'Product' },
+  { href: '#preview', label: 'Product' },
   { href: '#how-it-works', label: 'How It Works' },
   { href: '#roles', label: 'Roles' },
-  { href: '#offline', label: 'Offline-first' },
+  { href: '#features', label: 'Solutions' },
+  { href: '#resources', label: 'Resources' },
 ];
 
-const btnPrimary =
-  'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 font-semibold text-white shadow-sm transition-colors hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700';
-const btnSecondary =
-  'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 font-semibold text-slate-900 shadow-sm transition-colors hover:border-teal-600 hover:text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700';
+// Buttons: the product-wide system from components/ui (primary, secondary, text).
+const btnPrimary = btn.primary;
+const btnSecondary = btn.secondary;
 
 function Eyebrow({ children, tone = 'teal' }: { children: ReactNode; tone?: 'teal' | 'light' }) {
   return (
@@ -53,8 +55,8 @@ function Header() {
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
         <a href="#top" className="flex min-h-[44px] items-center gap-2 font-bold text-slate-900" aria-label="ResQGrid, back to top">
-          <LogoMark className="h-8 w-8" />
-          <span className="text-lg tracking-tight">ResQGrid</span>
+          <LogoMark className="h-9 w-9" />
+          <BrandName className="text-base" />
         </a>
         <nav aria-label="Page sections" className="hidden items-center gap-1 md:flex">
           {NAV.map((n) => (
@@ -64,10 +66,10 @@ function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/control/login" className="hidden min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 sm:inline-flex">
-            Staff sign in
+          <Link to="/control/login" className={`${btn.text} hidden px-3 sm:inline-flex`}>
+            Sign In
           </Link>
-          <a href="#roles" className="hidden min-h-[44px] items-center gap-1.5 rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800 sm:inline-flex">
+          <a href="#roles" className={`${btn.primary} hidden min-h-[44px] px-4 text-sm sm:inline-flex`}>
             Get Started <LIcon name="arrowRight" className="h-4 w-4" />
           </a>
           <button
@@ -89,7 +91,7 @@ function Header() {
               {n.label}
             </a>
           ))}
-          <Link to="/control/login" className="flex min-h-[48px] items-center text-base font-semibold text-teal-800">Staff sign in</Link>
+          <Link to="/control/login" className="flex min-h-[48px] items-center text-base font-semibold text-teal-800">Sign In</Link>
         </nav>
       ) : null}
     </header>
@@ -280,9 +282,9 @@ function Challenge() {
 function Features() {
   const features: { icon: LIconName; title: string; points: string[]; tone: 'teal' | 'orange' | 'red' }[] = [
     { icon: 'bell', tone: 'orange', title: 'Early Warning and Alerts', points: ['Create alerts; the Collector approves before publishing', 'Safety guidance in Odia and English, read aloud', 'Reaches citizens in the target villages', 'Village-level acknowledgement tracking'] },
-    { icon: 'sos', tone: 'red', title: 'Offline-first SOS', points: ['Citizens send emergency requests', 'Saved on the phone when offline', 'Sent automatically when the network returns', 'Status tracked until help arrives'] },
+    { icon: 'sos', tone: 'red', title: 'SOS and Offline-first Requests', points: ['Citizens send emergency requests', 'Saved on the phone when offline', 'Sent automatically when the network returns', 'Status tracked until help arrives'] },
     { icon: 'home', tone: 'teal', title: 'Shelter Management', points: ['Find the nearest shelter', 'Capacity and current occupancy', 'Ready, Filling, Full or Stale status', 'Facilities and supply levels'] },
-    { icon: 'box', tone: 'teal', title: 'Supplies and Needs', points: ['Water, food and medical stock per shelter', 'Shelters list what they need', 'Low and out-of-stock items stand out', 'Helps officers decide where to send relief'] },
+    { icon: 'box', tone: 'teal', title: 'Resource Tracking', points: ['Water, food and medical stock per shelter', 'Shelters list what they need', 'Low and out-of-stock items stand out', 'Helps officers decide where to send relief'] },
     { icon: 'users', tone: 'teal', title: 'Multi-Agency Coordination', points: ['DEOC, volunteers and field teams on one platform', 'Verify and assign each request', 'Track field progress step by step', 'Escalate requests that are not moving'] },
     { icon: 'chart', tone: 'teal', title: 'Live Situation Dashboard', points: ['Map of villages, shelters and SOS', 'Incoming SOS queue by urgency', 'Shelter availability at a glance', 'Acknowledgement and resolution measures'] },
   ];
@@ -409,24 +411,27 @@ function Roles() {
 function Preview() {
   const benefits = ['Live map of villages, shelters and SOS', 'Real-time SOS and response tracking', 'Shelter, supply and field-team management'];
   return (
-    <section aria-labelledby="lp-preview" className="mt-24 bg-gradient-to-b from-white via-teal-50/60 to-white py-16">
+    <section id="preview" aria-labelledby="lp-preview" className="mt-24 scroll-mt-20 bg-gradient-to-b from-white via-teal-50/60 to-white py-16">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <figure>
-          <div className="overflow-hidden rounded-2xl border border-slate-300 bg-slate-900 shadow-2xl shadow-slate-900/20">
-            <div className="flex items-center gap-2 px-4 py-2.5" aria-hidden="true">
-              <span className="h-3 w-3 rounded-full bg-red-400" /><span className="h-3 w-3 rounded-full bg-amber-300" /><span className="h-3 w-3 rounded-full bg-emerald-400" />
-              <span className="ml-3 truncate rounded-md bg-slate-800 px-3 py-1 text-xs text-slate-300">ResQGrid · Control room · Dashboard</span>
+          {/* Laptop mockup: screen in a dark bezel, then the base. */}
+          <div className="mx-auto max-w-[680px]">
+            <div className="rounded-t-2xl border border-slate-300 bg-slate-900 p-2.5 pb-3 shadow-2xl shadow-slate-900/20 sm:p-3">
+              <div className="mb-2 flex items-center justify-center" aria-hidden="true"><span className="h-1.5 w-1.5 rounded-full bg-slate-600" /></div>
+              <div className="aspect-[1400/1000] overflow-hidden rounded-md bg-white">
+                <img
+                  src="/landing/control-dashboard.jpg"
+                  alt="The ResQGrid control-room dashboard: an active simulated cyclone alert, five measures (villages acknowledged, open SOS, median time to assign, shelters verified, requests resolved), a map of villages and shelters, and the live SOS queue."
+                  className="h-full w-full object-cover object-top"
+                  loading="lazy" decoding="async" width={1400} height={1729}
+                />
+              </div>
             </div>
-            <div className="aspect-[1400/1000] bg-white">
-              <img
-                src="/landing/control-dashboard.jpg"
-                alt="The ResQGrid control-room dashboard: an active simulated cyclone alert, five measures (villages acknowledged, open SOS, median time to assign, shelters verified, requests resolved), a map of villages and shelters, and the live SOS queue."
-                className="h-full w-full object-cover object-top"
-                loading="lazy" decoding="async" width={1400} height={1388}
-              />
+            <div aria-hidden="true" className="relative mx-[-4%] h-4 rounded-b-xl bg-gradient-to-b from-slate-300 to-slate-400 shadow-lg">
+              <span className="absolute left-1/2 top-0 h-1.5 w-24 -translate-x-1/2 rounded-b-md bg-slate-500/60" />
             </div>
           </div>
-          <figcaption className="mt-3 text-center text-xs text-slate-600">Real screen from the ResQGrid prototype, showing demo data from a simulated drill.</figcaption>
+          <figcaption className="mt-4 text-center text-xs text-slate-600">Real screen from the ResQGrid prototype, showing demo data from a simulated drill.</figcaption>
         </figure>
         <div>
           <Eyebrow>Product preview</Eyebrow>
@@ -466,7 +471,7 @@ function Offline() {
     { icon: 'clipboard', label: 'Cached guidance and shelters' },
   ];
   return (
-    <section id="offline" aria-labelledby="lp-offline" className="scroll-mt-16 bg-[#0B3B3C] py-20 text-white">
+    <section id="offline" aria-labelledby="lp-offline" className="scroll-mt-16 bg-slate-900 py-20 text-white">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-3xl">
           <Eyebrow tone="light">Offline-first by design</Eyebrow>
@@ -479,7 +484,7 @@ function Offline() {
           <ol className="relative ml-5 space-y-5 border-l-2 border-teal-400/40 pl-8">
             {steps.map((s, i) => (
               <li key={s} className="relative">
-                <span className={`absolute -left-[3.05rem] flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold ring-4 ring-[#0B3B3C] ${i === 2 ? 'bg-amber-300 text-amber-950' : i === 3 ? 'bg-emerald-300 text-emerald-950' : 'bg-teal-300 text-teal-950'}`}>{i + 1}</span>
+                <span className={`absolute -left-[3.05rem] flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold ring-4 ring-slate-900 ${i === 2 ? 'bg-amber-300 text-amber-950' : i === 3 ? 'bg-emerald-300 text-emerald-950' : 'bg-teal-300 text-teal-950'}`}>{i + 1}</span>
                 <p className="pt-1.5 text-base text-white">{s}</p>
               </li>
             ))}
@@ -494,7 +499,7 @@ function Offline() {
             <span aria-hidden="true" className="mt-32 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-300 text-teal-950"><LIcon name="arrowRight" className="h-5 w-5" /></span>
             <figure className="w-[44%] max-w-[210px]">
               <div className="overflow-hidden rounded-[1.6rem] border-[6px] border-slate-900 bg-slate-900 shadow-2xl">
-                <img src="/landing/phone-resolved.jpg" alt="Back online: the same request shows every step, received, verified, assigned, help on the way and resolved, with times." className="block h-auto w-full" loading="lazy" decoding="async" width={540} height={1110} />
+                <img src="/landing/phone-resolved.jpg" alt="Back online: the same request shows every step, received, verified, assigned, help on the way and resolved, with times." className="block h-auto w-full" loading="lazy" decoding="async" width={540} height={1153} />
               </div>
               <figcaption className="mt-2 text-center text-xs text-teal-100">Back online: tracked to Resolved</figcaption>
             </figure>
@@ -522,7 +527,7 @@ function Impact() {
     { icon: 'users', big: 'Every phone', label: 'People Reachable', body: 'Works on basic Android phones, with volunteer sign-up for people without one.' },
     { icon: 'home', big: 'Every shelter', label: 'Shelters Digitised', body: 'Occupancy, supplies and last-checked time in one place.' },
     { icon: 'sync', big: 'One queue', label: 'Faster Coordination', body: 'From SOS to resolution, with time-to-assign measured as it happens.' },
-    { icon: 'shield', big: 'Every household', label: 'Stronger Community Preparedness', body: 'Odia guidance tailored to elderly people, fisherfolk and families.' },
+    { icon: 'shield', big: 'Every household', label: 'Community Preparedness', body: 'Odia guidance tailored to elderly people, fisherfolk and families.' },
   ];
   return (
     <section aria-labelledby="lp-impact" className="mx-auto mt-24 max-w-6xl px-4 sm:px-6">
@@ -567,11 +572,11 @@ function FinalCta() {
             <p className="mt-3 text-teal-50">Explore ResQGrid, understand how it works, and access the tools designed for your role.</p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <a href="#roles" className="inline-flex min-h-[48px] whitespace-nowrap items-center justify-center gap-2 rounded-xl bg-white px-6 font-semibold text-teal-900 hover:bg-teal-50">
+            <a href="#roles" className={`${btn.secondary} whitespace-nowrap border-white px-6 text-teal-900`}>
               Get Started <LIcon name="arrowRight" className="h-5 w-5" />
             </a>
-            <Link to="/control/login" className="inline-flex min-h-[48px] whitespace-nowrap items-center justify-center gap-2 rounded-xl border border-white/70 px-6 font-semibold text-white hover:bg-white/10">
-              Open the Control Room
+            <Link to="/control/login" className="inline-flex min-h-touch select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/70 px-6 text-base font-semibold leading-tight text-white transition-[background-color,border-color,transform] duration-150 hover:-translate-y-px hover:border-white hover:bg-white/10 active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-800">
+              <LIcon name="play" className="h-4 w-4" /> Try the Live Demo
             </Link>
           </div>
         </div>
@@ -586,9 +591,9 @@ function Footer() {
   const link = 'inline-flex min-h-[44px] items-center text-sm text-slate-600 hover:text-teal-800';
   return (
     <footer className="mt-24 border-t border-slate-200 bg-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,1fr))]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:grid-cols-2 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
         <div>
-          <p className="flex items-center gap-2 text-lg font-bold text-slate-900"><LogoMark className="h-8 w-8" /> ResQGrid</p>
+          <p className="flex items-center gap-2"><LogoMark className="h-9 w-9" /> <BrandName className="text-base" /></p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-600">
             Offline-first cyclone preparedness and community response for coastal Odisha. Built by The Mavericks (ITER) for Innovate Odisha 3.0, theme Toofan-Ready Odisha.
           </p>
@@ -602,6 +607,14 @@ function Footer() {
             <li><a href="#offline" className={link}>Offline-first</a></li>
           </ul>
         </nav>
+        <nav id="resources" aria-label="Resources" className="scroll-mt-20">
+          <p className="text-sm font-semibold text-slate-900">Resources</p>
+          <ul className="mt-2">
+            <li><a href="#offline" className={link}>Offline-first design</a></li>
+            <li><a href="#how-it-works" className={link}>Response workflow</a></li>
+            <li><a href="#disclaimer" className={link}>Safety disclaimer</a></li>
+          </ul>
+        </nav>
         <nav aria-label="Open the app">
           <p className="text-sm font-semibold text-slate-900">Open the app</p>
           <ul className="mt-2">
@@ -613,7 +626,7 @@ function Footer() {
       </div>
       <div className="border-t border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-6xl space-y-2 px-4 py-6 text-xs leading-relaxed text-slate-600 sm:px-6">
-          <p>
+          <p id="disclaimer">
             <strong className="text-slate-800">Disclaimer:</strong> ResQGrid supports disaster-response coordination. It does not replace official warnings or emergency services. This is a prototype: every alert in it is a simulated drill, it is not connected to IMD, OSDMA or any government system, and its data is fictional. In an emergency, follow official instructions and call 112.
           </p>
           <p>© 2026 The Mavericks, ITER. Prototype for Innovate Odisha 3.0.</p>

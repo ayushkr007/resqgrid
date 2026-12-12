@@ -5,7 +5,7 @@ import { HouseholdProfile as HouseholdSchema, type HouseholdProfile, type Lang, 
 import { isApiError, request } from '../../api/client';
 import { errorMessage } from '../../api/useApi';
 import { Icon } from '../../components/Icon';
-import { btn, Card, ErrorBox, inputCls } from '../../components/ui';
+import { btn, Card, ErrorBox, IconTile, inputCls } from '../../components/ui';
 import { applyOtpInput, formatMobile, isIndianMobile, OTP_LENGTH, parsePastedOtp } from '../../lib/otp';
 import { useLang } from '../../lib/useLang';
 import { useSetup } from '../../state/setup';
@@ -35,14 +35,14 @@ export function C1Language() {
             type="button"
             lang={o.lang}
             onClick={() => choose(o.lang)}
-            className="flex min-h-[88px] items-center gap-4 rounded-2xl border-2 border-line bg-white px-5 text-left hover:border-navy focus-visible:border-navy"
+            className="group flex min-h-[88px] items-center gap-4 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left shadow-sm transition-[border-color,box-shadow] hover:border-teal-600 hover:shadow-md focus-visible:border-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
           >
-            <Icon name="globe" className="h-7 w-7 shrink-0 text-navy" />
-            <span>
-              <span className={`block text-2xl font-bold ${o.odia ? 'font-odia' : ''}`}>{o.label}</span>
-              <span className="block text-sm text-muted">{t(o.hintKey)}</span>
+            <IconTile name="globe" className="h-12 w-12" />
+            <span className="min-w-0 flex-1">
+              <span className={`block break-words text-2xl font-bold text-slate-900 ${o.odia ? 'font-odia' : ''}`}>{o.label}</span>
+              <span className="block break-words text-sm text-slate-600">{t(o.hintKey)}</span>
             </span>
-            <Icon name="chevronRight" className="ml-auto h-6 w-6 text-muted" />
+            <Icon name="chevronRight" className="h-6 w-6 shrink-0 text-slate-500 transition-colors group-hover:text-teal-700" />
           </button>
         ))}
       </div>
@@ -86,11 +86,12 @@ export function C1Phone() {
 
   return (
     <SetupShell step={2} title={t('setup.phone.title')} subtitle={t('setup.phone.subtitle')}>
+      <Card as="div">
       <form onSubmit={onSubmit} noValidate className="space-y-4">
         <div>
-          <label htmlFor="phone" className="block text-sm font-semibold">{t('setup.phone.label')}</label>
-          <div className="mt-1 flex items-stretch overflow-hidden rounded-lg border border-line bg-white focus-within:border-blue">
-            <span className="flex items-center border-r border-line bg-bg px-3 font-semibold text-muted" aria-hidden="true">+91</span>
+          <label htmlFor="phone" className="block text-sm font-semibold text-slate-900">{t('setup.phone.label')}</label>
+          <div className="mt-1.5 flex items-stretch overflow-hidden rounded-xl border border-slate-300 bg-white transition-colors focus-within:border-teal-600 focus-within:ring-2 focus-within:ring-teal-600/20">
+            <span className="flex items-center gap-1.5 border-r border-slate-200 bg-slate-50 px-3 text-lg font-semibold text-slate-700" aria-hidden="true"><Icon name="phone" className="h-4 w-4 text-teal-700" />+91</span>
             <input
               id="phone"
               name="phone"
@@ -102,16 +103,17 @@ export function C1Phone() {
               onChange={(e) => setLocal(e.target.value.replace(/\D/g, '').slice(0, 10))}
               aria-invalid={!!error}
               aria-describedby="phone-hint"
-              className="min-h-touch w-full min-w-0 px-3 text-lg tracking-wider outline-none"
+              className="min-h-[56px] w-full min-w-0 bg-white px-3 text-xl font-semibold tracking-wider text-slate-900 outline-none"
             />
           </div>
-          <p id="phone-hint" className="mt-1 text-xs text-muted">{t('setup.phone.hint')}</p>
+          <p id="phone-hint" className="mt-1.5 text-xs text-slate-600">{t('setup.phone.hint')}</p>
         </div>
         {error && <ErrorBox message={error} />}
         <button type="submit" disabled={busy} className={`${btn.primary} w-full`}>
           {busy ? t('setup.phone.sending') : t('setup.phone.send')}
         </button>
       </form>
+      </Card>
     </SetupShell>
   );
 }
@@ -217,14 +219,18 @@ export function C1Otp() {
   return (
     <SetupShell step={3} title={t('setup.otp.title')} subtitle={t('setup.otp.sentTo', { phone: formatMobile(setup.phone) })}>
       {setup.demoOtp && (
-        <div role="note" className="rounded-xl border-2 border-navy bg-yellow px-4 py-3 text-navy">
-          <p className="text-lg font-bold tracking-wide">{t('setup.otp.demoBanner', { code: setup.demoOtp })}</p>
-          <p className="text-xs font-semibold">{t('setup.otp.demoNote')}</p>
+        <div role="note" className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-slate-900">
+          <IconTile name="key" tone="amber" className="bg-white" />
+          <div className="min-w-0">
+            <p className="break-words text-lg font-bold tracking-wide">{t('setup.otp.demoBanner', { code: setup.demoOtp })}</p>
+            <p className="break-words text-xs font-semibold text-amber-900">{t('setup.otp.demoNote')}</p>
+          </div>
         </div>
       )}
+      <Card as="div">
       <form onSubmit={verify} noValidate className="space-y-4">
         <fieldset>
-          <legend className="text-sm font-semibold">{t('setup.otp.label')}</legend>
+          <legend className="text-sm font-semibold text-slate-900">{t('setup.otp.label')}</legend>
           <div className="mt-2 grid grid-cols-6 gap-2">
             {boxes.map((d, i) => (
               <input
@@ -241,13 +247,14 @@ export function C1Otp() {
                 aria-label={t('setup.otp.box', { n: i + 1 })}
                 aria-invalid={!!error}
                 disabled={expired}
-                className="h-14 w-full min-w-0 rounded-lg border-2 border-line bg-white text-center text-2xl font-bold focus:border-navy disabled:bg-bg"
+                className="h-14 w-full min-w-0 rounded-xl border border-slate-300 bg-white text-center text-2xl font-bold text-slate-900 transition-colors focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20 disabled:bg-slate-50"
               />
             ))}
           </div>
         </fieldset>
-        <p className="text-sm text-muted" aria-live="polite">
-          {expired ? <span className="font-semibold text-[#9B1C1C]">{t('setup.otp.expired')}</span> : t('setup.otp.expiresIn', { time: mmss((setup.expiresAt ?? now) - now) })}
+        <p className="flex items-center gap-1.5 text-sm text-slate-600" aria-live="polite">
+          <Icon name="clock" className="h-4 w-4 shrink-0 text-slate-500" />
+          {expired ? <span className="font-semibold text-red-700">{t('setup.otp.expired')}</span> : t('setup.otp.expiresIn', { time: mmss((setup.expiresAt ?? now) - now) })}
         </p>
         {error && <ErrorBox message={error} />}
         <button type="submit" disabled={busy || expired} className={`${btn.primary} w-full`}>
@@ -262,6 +269,7 @@ export function C1Otp() {
           </button>
         </div>
       </form>
+      </Card>
     </SetupShell>
   );
 }
@@ -281,17 +289,17 @@ function InstallHint() {
   }, []);
   if (typeof window !== 'undefined' && window.matchMedia?.('(display-mode: standalone)').matches) return null;
   return (
-    <Card className="flex items-start gap-3 bg-[#F7F9FC]">
-      <Icon name="download" className="mt-0.5 h-6 w-6 shrink-0 text-navy" />
+    <Card className="flex items-start gap-3 bg-slate-50 shadow-none">
+      <IconTile name="download" />
       <div className="min-w-0 flex-1">
-        <h2 className="font-bold">{t('setup.install.title')}</h2>
-        <p className="text-sm text-muted">{t('setup.install.body')}</p>
+        <h2 className="break-words font-bold text-slate-900">{t('setup.install.title')}</h2>
+        <p className="break-words text-sm text-slate-600">{t('setup.install.body')}</p>
         {evt ? (
           <button type="button" onClick={() => { void evt.prompt(); setEvt(null); }} className={`${btn.accent} mt-2`}>
             {t('setup.install.button')}
           </button>
         ) : (
-          <p className="mt-1 text-xs text-muted">{t('setup.install.manual')}</p>
+          <p className="mt-1 break-words text-xs text-slate-600">{t('setup.install.manual')}</p>
         )}
       </div>
     </Card>
@@ -338,28 +346,35 @@ export function C1Village() {
   return (
     <SetupShell step={4} title={t('setup.village.title')} subtitle={t('setup.village.subtitle')}>
       <form onSubmit={save} noValidate className="space-y-5">
-        <VillagePicker value={village} onChange={(v) => { setVillage(v); setVillageError(undefined); }} error={villageError} />
-        <div>
-          <label htmlFor="cit-name" className="block text-sm font-semibold">{t('setup.village.nameLabel')}</label>
-          <input id="cit-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" className={inputCls} />
-        </div>
+        <Card as="div" className="space-y-5">
+          <VillagePicker value={village} onChange={(v) => { setVillage(v); setVillageError(undefined); }} error={villageError} />
+          <div>
+            <label htmlFor="cit-name" className="block text-sm font-semibold text-slate-900">{t('setup.village.nameLabel')}</label>
+            <input id="cit-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" className={inputCls} />
+          </div>
+        </Card>
+        <Card as="div">
         <fieldset>
-          <legend className="text-sm font-semibold">{t('setup.village.householdTitle')}</legend>
-          <p className="text-xs text-muted">{t('setup.village.householdHint')}</p>
-          <div className="mt-2 grid gap-2">
+          <legend className="flex items-center gap-2 text-base font-bold text-slate-900">
+            <Icon name="user" className="h-5 w-5 shrink-0 text-teal-700" />
+            {t('setup.village.householdTitle')}
+          </legend>
+          <p className="mt-1 break-words text-xs text-slate-600">{t('setup.village.householdHint')}</p>
+          <div className="mt-3 grid gap-2">
             {HOUSEHOLD_KEYS.map((k) => (
-              <label key={k} className="flex min-h-touch cursor-pointer items-center gap-3 rounded-xl border border-line bg-white px-3">
+              <label key={k} className="flex min-h-touch cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 transition-colors hover:border-teal-600 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50">
                 <input
                   type="checkbox"
                   checked={profile[k]}
                   onChange={(e) => setProfile((p) => ({ ...p, [k]: e.target.checked }))}
-                  className="h-5 w-5 accent-[#0B1530]"
+                  className="h-5 w-5 shrink-0 accent-teal-700"
                 />
-                <span className="font-semibold">{t(`profile.${k}`)}</span>
+                <span className="min-w-0 break-words font-semibold text-slate-900">{t(`profile.${k}`)}</span>
               </label>
             ))}
           </div>
         </fieldset>
+        </Card>
         {error && <ErrorBox message={error} />}
         <button type="submit" disabled={busy} className={`${btn.primary} w-full`}>
           {busy ? t('setup.village.saving') : t('setup.village.save')}

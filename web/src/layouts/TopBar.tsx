@@ -1,19 +1,20 @@
 import { useTranslation } from 'react-i18next';
 import { ConnectivityChip } from '../components/ConnectivityChip';
 import { LanguageToggle } from '../components/LanguageToggle';
+import { BrandName, LogoMark } from '../components/LogoMark';
 
-/** Phone top bar: logo, connectivity chip, language toggle. */
+/** Phone top bar (landing-page style): white bar, teal logo, connectivity chip, language toggle. */
 export function TopBar() {
   const { t } = useTranslation();
   return (
-    <header className="sticky top-0 z-20 bg-navy text-white">
+    <header className="sticky top-0 z-20 border-b border-line bg-white/95 text-ink backdrop-blur">
       <div className="flex items-center gap-2 px-3 py-2">
-        <img src="/icons/icon.svg" alt={t('app.name')} className="h-8 w-8 shrink-0" />
+        <LogoMark className="h-9 w-9" />
         {/* On narrow phones (<420 px) the logo alone identifies the app, so the chip and toggle fit. */}
-        <span className="hidden font-display text-xl leading-none tracking-wide min-[420px]:inline">{t('app.name')}</span>
+        <BrandName className="hidden text-base min-[420px]:inline" />
         <div className="ml-auto flex min-w-0 items-center gap-2">
-          <ConnectivityChip />
-          <LanguageToggle />
+          <ConnectivityChip tone="light" />
+          <LanguageToggle tone="light" />
         </div>
       </div>
     </header>

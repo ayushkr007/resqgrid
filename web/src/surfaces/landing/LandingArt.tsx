@@ -45,21 +45,7 @@ export function LIcon({ name, className = 'h-5 w-5', label }: { name: LIconName;
   );
 }
 
-/** The ResQGrid mark: the app's shield with a red cross (same shape as the app icon). */
-export function LogoMark({ className = 'h-9 w-9' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="lp-logo" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#14B8A6" />
-          <stop offset="1" stopColor="#0F766E" />
-        </linearGradient>
-      </defs>
-      <path d="M16 2l12 4.5v9c0 7.2-5.1 12.6-12 14.5C9.1 28.1 4 22.7 4 15.5v-9z" fill="url(#lp-logo)" />
-      <path d="M14 9h4v5h5v4h-5v5h-4v-5H9v-4h5z" fill="#fff" />
-    </svg>
-  );
-}
+export { LogoMark } from '../../components/LogoMark';
 
 // ---- Stylised map of Odisha (approximate outline, for illustration only) -------------------
 // Points are [longitude, latitude], traced roughly clockwise from the north-west border.
