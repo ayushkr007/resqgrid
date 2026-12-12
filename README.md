@@ -44,8 +44,11 @@ From Phase 1 onward:
 ```bash
 npm run seed       # fresh demo database
 npm run dev:api    # terminal 1 → http://localhost:4000/api/v1/health
-npm run dev:web    # terminal 2 → http://localhost:5173
+VITE_HTTPS=false VITE_DEMO_MODE=true npm run dev:web    # terminal 2 → http://localhost:5173/control/login
 ```
+
+`VITE_HTTPS=false` serves plain http on the laptop (localhost counts as secure, so no certificate warning).
+Leave it out when testing on the phone: the app then uses HTTPS from `.certs/` (see docs/PHONE-HTTPS.md).
 
 ### Phase 0 phone check
 

@@ -6,10 +6,12 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 // HTTPS turns on automatically when tools/https-check/make-certs.sh has created ../.certs/.
 // The phone needs a secure origin for the Service Worker, install prompt and GPS.
+// On the laptop, VITE_HTTPS=false serves plain http://localhost:5173 instead: browsers treat
+// localhost as secure, and it avoids the certificate warning on a Mac that doesn't trust the CA.
 const certDir = fileURLToPath(new URL('../.certs/', import.meta.url));
 const certFile = `${certDir}server.crt`;
 const keyFile = `${certDir}server.key`;
-const https = existsSync(certFile) && existsSync(keyFile)
+const https = process.env.VITE_HTTPS !== 'false' && existsSync(certFile) && existsSync(keyFile)
   ? { cert: readFileSync(certFile), key: readFileSync(keyFile) }
   : undefined;
 
