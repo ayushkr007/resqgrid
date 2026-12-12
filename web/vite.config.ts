@@ -21,7 +21,9 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'prompt',
+      // autoUpdate + skipWaiting/clientsClaim: a new worker replaces any older one at once (e.g. the
+      // Phase 0 check page's worker on the same address), so offline reload never hits a stale worker.
+      registerType: 'autoUpdate',
       injectRegister: false,
       devOptions: { enabled: false },
       includeAssets: ['favicon.svg', 'icons/icon.svg', 'icons/icon-maskable.svg'],
@@ -41,6 +43,9 @@ export default defineConfig({
         ],
       },
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         globPatterns: ['**/*.{js,css,html,svg,woff2}'],

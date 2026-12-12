@@ -19,7 +19,8 @@
     "offline": "ଅଫଲାଇନ — ସଞ୍ଚିତ ତଥ୍ୟ ଦେଖାଉଛି",
     "syncing_one": "{{count}}ଟି ପଠାଯାଉଛି…",
     "syncing_other": "{{count}}ଟି ପଠାଯାଉଛି…",
-    "lastSynced": "ଶେଷ ଥର {{time}}ରେ ପଠାଗଲା"
+    "lastSynced": "ଶେଷ ଥର {{time}}ରେ ପଠାଗଲା",
+    "offlineReady": "ଅଫଲାଇନରେ କାମ କରିବାକୁ ପ୍ରସ୍ତୁତ"
   },
   "nav": {
     "main": "ମୁଖ୍ୟ ମେନୁ",

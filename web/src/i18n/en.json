@@ -16,7 +16,8 @@
     "offline": "Offline — showing saved info",
     "syncing_one": "Syncing {{count}} item…",
     "syncing_other": "Syncing {{count}} items…",
-    "lastSynced": "last synced {{time}}"
+    "lastSynced": "last synced {{time}}",
+    "offlineReady": "Ready to work offline"
   },
   "nav": {
     "main": "Main navigation",
