@@ -12,6 +12,9 @@ web/dev-dist/
 .env.*
 !.env.example
 
+# local HTTPS certificates and CA private key — never commit
+.certs/
+
 # local database
 api/data/
 *.db

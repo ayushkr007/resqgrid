@@ -10,7 +10,19 @@ npm run https-check
 
 It prints a `Phone:` address such as `http://172.24.14.41:5173`. Use **port 5173** for everything — the real app uses the same port, so this setup only has to be done once.
 
-## Option A (primary): Chrome flag on the demo phone
+## Option 0 (recommended): local HTTPS certificate — no USB, no internet
+
+The laptop serves real HTTPS with a certificate made by `openssl` (already on macOS/Linux). The phone trusts it after a one-time install.
+
+1. On the laptop: `bash tools/https-check/make-certs.sh` (re-run whenever the laptop's Wi-Fi IP changes; the phone keeps the same certificate).
+2. `npm run https-check` — it prints two phone addresses.
+3. On the phone, open **step 1**: `http://<laptop-ip>:5174` → **Download certificate**.
+4. Install it: **Settings → Security and privacy → More security settings → Install from device storage → CA certificate** → choose `resqgrid-ca.crt`. (Menu names vary by brand; search Settings for "CA certificate". Android may ask for a screen lock.)
+5. Fully close Chrome, reopen, and open **step 2**: `https://<laptop-ip>:5173`. The check page must show **Ready**.
+
+Safety: the certificate is limited to localhost and private Wi-Fi addresses (10.x, 172.16–31.x, 192.168.x) and expires in 30 days. Remove it after the hackathon (Settings → … → User certificates). The CA private key stays in `.certs/` on the laptop and is never committed or served.
+
+## Option A: Chrome flag on the demo phone
 
 Works on local Wi-Fi with no internet. Only the phone where the flag is set can use it.
 
