@@ -1,0 +1,96 @@
+# ResQGrid v1
+
+Offline-first cyclone preparedness and community response PWA for coastal Odisha.
+Built by **The Mavericks** (ITER) for **Innovate Odisha 3.0 — Toofan-Ready Odisha**.
+
+One installable app with three surfaces:
+
+| Surface | Who | Device | Login |
+| --- | --- | --- | --- |
+| Citizen | Residents, fisherfolk, farmers, families | Own phone | Mobile number + OTP, or guest SOS without login |
+| Field | Volunteer / VDMC, shelter manager | Phone | Staff account |
+| Control room | DEOC / Block officer, Collector | Laptop | Staff account |
+
+Stack (slide 7, unchanged): React + Vite, Tailwind CSS, Node.js + Express, SQLite, PWA + Service Workers, IndexedDB, Leaflet.
+
+> **Status:** Phase 0 (kickoff) done. Code lands phase by phase — see "Build phases" below.
+
+## Plans
+
+- Final implementation plan (contracts, schema, routes, roadmap): https://claude.ai/artifact/AJ7fgJXSDhwsvVYXMG5mjF
+- Frontend design (all 15 screens): https://claude.ai/artifact/SKRWTABpAezra7BVcph2fp
+- Team decisions: [docs/DECISIONS.md](docs/DECISIONS.md)
+- Phone HTTPS setup: [docs/PHONE-HTTPS.md](docs/PHONE-HTTPS.md)
+
+## Requirements
+
+- **Node.js 22 or newer** (`node -v`). Node 20 and older are not supported.
+- npm 10+, git
+- macOS / Linux / Windows. On Windows, run the API and web app in two terminals.
+- One Android phone with Chrome for the demo, on the same Wi-Fi as the laptop.
+
+## Setup
+
+```bash
+git clone https://github.com/ayushkr007/resqgrid.git
+cd resqgrid
+cp api/.env.example api/.env       # then set JWT_SECRET (command is inside the file)
+cp web/.env.example web/.env
+npm install
+```
+
+From Phase 1 onward:
+
+```bash
+npm run seed       # fresh demo database
+npm run dev:api    # terminal 1 → http://localhost:4000/api/v1/health
+npm run dev:web    # terminal 2 → http://localhost:5173
+```
+
+### Phase 0 phone check
+
+```bash
+npm run https-check
+```
+
+Open the printed `Phone:` address on the demo phone after following [docs/PHONE-HTTPS.md](docs/PHONE-HTTPS.md). The page must show **"Ready: this phone can run ResQGrid offline"**, and must still open in airplane mode.
+
+## Repository layout
+
+```text
+resqgrid/
+├─ packages/contracts/   shared enums, Zod DTOs, routes, status machines (Lead)
+├─ api/                  Express + SQLite API (Backend)
+├─ web/                  React + Vite + Tailwind PWA (Frontend A: citizen + field, Frontend B: control room)
+├─ docs/                 decisions and setup guides
+└─ tools/https-check/    Phase 0 phone readiness page
+```
+
+Full target structure: plan doc section 17.
+
+## Build phases (24 hours)
+
+| Phase | Hours | Goal | Checkpoint |
+| --- | --- | --- | --- |
+| 0. Kickoff | H0–H1 | Decisions, repo, phone on HTTPS | — |
+| 1. Foundation | H1–H3 | Contracts, schema, mocks, app shell | IC-0 |
+| 2. Login and alerts | H3–H7 | Staff + citizen login, alert to phone, acknowledgement | IC-1, IC-2 |
+| 3. Core SOS loop | H7–H12 | Offline SOS through to Resolved | IC-3 |
+| 4. Rest + remaining screens | H12–H17 | All 15 screens live | — |
+| 5. P1 features | H17–H19 | AI guidance draft, Odia audio | IC-4, feature freeze |
+| 6. Hardening | H19–H21 | Tests T01–T35, Odia review | — |
+| 7. Demo and pitch | H21–H24 | Rehearsal, backup video, submission | Submit |
+
+## Team workflow
+
+- `main` is protected by habit: no direct commits after IC-1. Everything goes through a pull request.
+- Short-lived branches, one per piece of work:
+  `feat/contracts-v1`, `feat/api-auth-geo`, `feat/api-alerts-sos`, `feat/web-shell-citizen`, `feat/web-control-field`, `fix/<what>`.
+- Merge order: contracts first, then API and web branches in parallel, integration fixes after each checkpoint.
+- **Any change to `packages/contracts` needs one frontend and one backend approval.**
+- Messages in the team channel use three types only: `CONTRACT-CHANGE`, `BLOCKED`, `CHECKPOINT`.
+- Never commit `.env`, the database file, or real phone numbers.
+
+## Safety disclaimer
+
+All alerts in ResQGrid v1 are **simulated** and every screen shows a SIMULATED DRILL banner. This is a hackathon prototype. It is not connected to IMD, SEOC, OSDMA or any government system and does not issue official warnings or dispatch response forces. Demo data is fictional.

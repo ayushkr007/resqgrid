@@ -1,0 +1,7 @@
+{
+  "name": "@resqgrid/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "React + Vite + Tailwind PWA. Filled in Phase 1."
+}

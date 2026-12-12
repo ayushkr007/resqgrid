@@ -1,0 +1,7 @@
+{
+  "name": "@resqgrid/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Single source of truth: enums, Zod DTOs, routes, status machines. Filled in Phase 1."
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1530">
+  <title>ResQGrid phone check</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root { --navy: #0B1530; --yellow: #FFC72C; --red: #C62828; --green: #1B7F3B; --amber: #B45309; --bg: #F2F4F8; --ink: #0B1530; --muted: #4A5675; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Oriya", sans-serif; background: var(--bg); color: var(--ink); }
+    header { background: var(--navy); color: #fff; padding: 16px; }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 4px 0 0; color: #B8C2DA; font-size: 14px; }
+    .drill { background: var(--yellow); color: var(--navy); font-weight: 700; font-size: 13px; padding: 6px 16px; }
+    main { padding: 16px; max-width: 560px; margin: 0 auto; }
+    .summary { padding: 14px 16px; border-radius: 12px; font-weight: 700; margin-bottom: 16px; color: #fff; }
+    .summary.ok { background: var(--green); }
+    .summary.bad { background: var(--red); }
+    .summary.wait { background: var(--muted); }
+    ul { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 12px; overflow: hidden; }
+    li { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #D9DEE8; font-size: 15px; }
+    li:last-child { border-bottom: 0; }
+    .tag { font-weight: 700; white-space: nowrap; }
+    .pass { color: var(--green); } .fail { color: var(--red); } .warn { color: var(--amber); }
+    .detail { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+    button { min-height: 48px; width: 100%; margin-top: 12px; border: 0; border-radius: 12px; background: var(--navy); color: #fff; font-size: 16px; font-weight: 600; }
+    .odia { font-family: "Noto Sans Oriya", sans-serif; font-size: 18px; }
+    ol { padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ResQGrid — phone check</h1>
+    <p>Phase 0: can this phone run the offline PWA?</p>
+  </header>
+  <div class="drill">SIMULATED DRILL — test page, not a real alert</div>
+  <main>
+    <div id="summary" class="summary wait">Checking…</div>
+    <ul id="checks"></ul>
+    <button id="gps" type="button">Test GPS location</button>
+    <button id="reload" type="button">Reload page (try in airplane mode)</button>
+
+    <h2 style="font-size:16px;margin:24px 0 8px">Odia text check</h2>
+    <p class="odia">ଘୂର୍ଣ୍ଣିବାତ୍ୟା ଚେତାବନୀ — ନିକଟତମ ଆଶ୍ରୟସ୍ଥଳୀକୁ ଯାଆନ୍ତୁ</p>
+    <p style="color:var(--muted);font-size:13px;margin-top:0">Should show Odia letters, not boxes.</p>
+
+    <h2 style="font-size:16px;margin:24px 0 8px">Offline test</h2>
+    <ol>
+      <li style="display:list-item;border:0;padding:0">Open this page once with network.</li>
+      <li style="display:list-item;border:0;padding:0">Turn on airplane mode.</li>
+      <li style="display:list-item;border:0;padding:0">Tap "Reload page". The page must still open and "Network" must say Offline.</li>
+    </ol>
+  </main>
+
+  <script>
+    const list = document.getElementById('checks');
+    const rows = {};
+    function row(id, label) {
+      const li = document.createElement('li');
+      const left = document.createElement('span');
+      left.textContent = label;
+      const detail = document.createElement('span');
+      detail.className = 'detail';
+      left.appendChild(detail);
+      const tag = document.createElement('span');
+      tag.className = 'tag warn';
+      tag.textContent = '…';
+      li.append(left, tag);
+      list.appendChild(li);
+      rows[id] = { tag, detail, state: 'wait' };
+    }
+    function set(id, state, text, detail = '') {
+      const r = rows[id];
+      r.state = state;
+      r.tag.className = 'tag ' + state;
+      r.tag.textContent = text;
+      r.detail.textContent = detail;
+      summarise();
+    }
+    const REQUIRED = ['secure', 'sw', 'idb', 'uuid'];
+    function summarise() {
+      const s = document.getElementById('summary');
+      const states = REQUIRED.map((k) => rows[k].state);
+      if (states.includes('fail')) { s.className = 'summary bad'; s.textContent = 'Not ready: fix the red items (see docs/PHONE-HTTPS.md)'; }
+      else if (states.every((x) => x === 'pass')) { s.className = 'summary ok'; s.textContent = 'Ready: this phone can run ResQGrid offline'; }
+      else { s.className = 'summary wait'; s.textContent = 'Checking…'; }
+    }
+
+    row('secure', 'Secure origin (HTTPS or flag)');
+    row('sw', 'Service Worker (offline cache)');
+    row('idb', 'IndexedDB (SOS outbox)');
+    row('uuid', 'crypto.randomUUID (device ID)');
+    row('net', 'Network');
+    row('install', 'Install to home screen');
+    row('geo', 'GPS location');
+
+    // 1. secure context
+    set('secure', window.isSecureContext ? 'pass' : 'fail', window.isSecureContext ? 'Yes' : 'No', location.origin);
+
+    // 2. service worker
+    if (!('serviceWorker' in navigator)) {
+      set('sw', 'fail', 'Missing', 'Needs a secure origin');
+    } else {
+      navigator.serviceWorker.register('sw.js')
+        .then(() => navigator.serviceWorker.ready)
+        .then(() => set('sw', 'pass', navigator.serviceWorker.controller ? 'Active' : 'Installed', navigator.serviceWorker.controller ? 'Page is served from cache when offline' : 'Reload once to activate'))
+        .catch((e) => set('sw', 'fail', 'Failed', String(e && e.message || e)));
+    }
+
+    // 3. IndexedDB round trip
+    try {
+      const open = indexedDB.open('resqgrid-check', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('t');
+      open.onerror = () => set('idb', 'fail', 'Failed', String(open.error));
+      open.onsuccess = () => {
+        const db = open.result;
+        const tx = db.transaction('t', 'readwrite');
+        tx.objectStore('t').put({ at: Date.now() }, 'probe');
+        tx.oncomplete = () => set('idb', 'pass', 'Works');
+        tx.onerror = () => set('idb', 'fail', 'Failed', String(tx.error));
+      };
+    } catch (e) { set('idb', 'fail', 'Failed', String(e)); }
+
+    // 4. randomUUID (secure context only)
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') set('uuid', 'pass', 'Works', crypto.randomUUID());
+    else set('uuid', 'fail', 'Missing', 'Needs a secure origin');
+
+    // 5. network
+    const net = () => set('net', navigator.onLine ? 'pass' : 'warn', navigator.onLine ? 'Online' : 'Offline', navigator.onLine ? '' : 'Offline is expected during the airplane-mode test');
+    net(); addEventListener('online', net); addEventListener('offline', net);
+
+    // 6. install prompt
+    set('install', 'warn', 'Waiting', 'Chrome offers install after a few seconds on a secure origin');
+    addEventListener('beforeinstallprompt', () => set('install', 'pass', 'Available'));
+    if (matchMedia('(display-mode: standalone)').matches) set('install', 'pass', 'Installed');
+
+    // 7. GPS on demand (needs a user tap)
+    set('geo', 'warn', 'Tap test', '');
+    document.getElementById('gps').onclick = () => {
+      if (!('geolocation' in navigator)) { set('geo', 'fail', 'Missing'); return; }
+      set('geo', 'warn', 'Asking…');
+      navigator.geolocation.getCurrentPosition(
+        (p) => set('geo', 'pass', 'Works', p.coords.latitude.toFixed(4) + ', ' + p.coords.longitude.toFixed(4) + ' (±' + Math.round(p.coords.accuracy) + ' m)'),
+        (e) => set('geo', 'fail', 'Blocked', e.message),
+        { enableHighAccuracy: true, timeout: 15000 },
+      );
+    };
+    document.getElementById('reload').onclick = () => location.reload();
+  </script>
+</body>
+</html>
