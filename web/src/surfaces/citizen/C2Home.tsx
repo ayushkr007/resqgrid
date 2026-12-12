@@ -153,6 +153,7 @@ function ShelterCard({ villageId }: { villageId: string }) {
           <Icon name="navigate" />
           {t('home.shelter.directions')}
         </a>
+        <Link to="/shelters" className={`${btn.link} mt-1`}>{t('sheltersList.seeAll')}</Link>
       </div>
     );
   }

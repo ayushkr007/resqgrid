@@ -11,6 +11,7 @@ web/dev-dist/
 .env
 .env.*
 !.env.example
+!web/.env.production
 
 # local HTTPS certificates and CA private key — never commit
 .certs/

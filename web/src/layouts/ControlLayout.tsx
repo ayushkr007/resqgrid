@@ -1,5 +1,4 @@
 import { Outlet } from 'react-router';
-import { SEED } from '@resqgrid/contracts';
 import { ConnectivityChip } from '../components/ConnectivityChip';
 import { DrillBanner } from '../components/DrillBanner';
 import { LanguageToggle } from '../components/LanguageToggle';
@@ -11,7 +10,7 @@ const NAV: NavItem[] = [
   { to: '/control', labelKey: 'nav.dashboard', icon: 'dashboard', end: true },
   { to: '/control/alerts', labelKey: 'nav.newAlert', icon: 'megaphone' },
   { to: '/control/shelters', labelKey: 'nav.sheltersAcks', icon: 'shelter' },
-  { to: `/control/village/${SEED.villageA}`, labelKey: 'nav.timeline', icon: 'clock' },
+  { to: '/control/village', labelKey: 'nav.timeline', icon: 'clock' },
 ];
 
 /** Laptop control room: navy sidebar + content. Sidebar stacks above content under 768 px. */

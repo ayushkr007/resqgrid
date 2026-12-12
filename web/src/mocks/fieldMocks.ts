@@ -4,6 +4,7 @@
  */
 import { canTaskTransition, type MySosDTO, type RouteKey, type SyncItem, type TaskDTO } from '@resqgrid/contracts';
 import { fixtures } from '@resqgrid/contracts/fixtures';
+import { applyShelterUpdate } from './shelterMocks';
 
 type Override = (req: Request) => Promise<unknown> | unknown;
 
@@ -48,6 +49,11 @@ export const fieldOverrides: Partial<Record<RouteKey, Override>> = {
         return typeof r === 'string'
           ? { clientId: item.clientId, status: 'rejected', error: { code: 'CONFLICT', message: r } }
           : { clientId: item.clientId, status: 'accepted', serverId: r.id };
+      }
+      if (item.kind === 'shelter.update') {
+        const r = applyShelterUpdate(item.payload);
+        if (!r.ok) return { clientId: item.clientId, status: 'rejected', error: { code: 'CONFLICT', message: r.message } };
+        return { clientId: item.clientId, status: r.duplicate ? 'duplicate' : 'accepted', serverId: item.payload.shelterId };
       }
       return { clientId: item.clientId, status: 'accepted', serverId: `mock-${seq++}` };
     });

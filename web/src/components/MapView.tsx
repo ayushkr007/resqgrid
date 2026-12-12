@@ -49,10 +49,14 @@ interface Props {
   heightClass?: string;
   showLegend?: boolean;
   labels?: { shelterStatus: (s: ShelterStatus) => string; sosPriority: (p: SosPriority) => string; ack: (a: AckCoverageStatus) => string };
+  /** Optional "You are here" point (citizen GPS), drawn as a blue dot and included when fitting. */
+  you?: { lat: number; lng: number; label: string };
+  /** Which legend rows to show (default: villages, shelter, SOS). */
+  legend?: readonly ('villages' | 'shelters' | 'shelterStatus' | 'sos' | 'you')[];
 }
 
 /** Leaflet map (no react-leaflet). Safe under StrictMode double-mount; markers redraw on data change without resetting the view. */
-export function MapView({ villages = [], shelters = [], sos = [], focus, onSosClick, heightClass = 'h-[300px] md:h-[420px]', showLegend = true, labels }: Props) {
+export function MapView({ villages = [], shelters = [], sos = [], focus, onSosClick, heightClass = 'h-[300px] md:h-[420px]', showLegend = true, labels, you, legend = ['villages', 'shelters', 'sos'] }: Props) {
   const { t } = useTranslation();
   const host = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -111,6 +115,13 @@ export function MapView({ villages = [], shelters = [], sos = [], focus, onSosCl
       points.push([o.lat, o.lng]);
     }
 
+    if (you) {
+      const m = L.circleMarker([you.lat, you.lng], { radius: 8, color: '#FFFFFF', weight: 3, fillColor: '#1D4ED8', fillOpacity: 1 });
+      m.bindTooltip(textEl(you.label));
+      layer.addLayer(m);
+      points.push([you.lat, you.lng]);
+    }
+
     if (focus) {
       map.setView([focus.lat, focus.lng], focus.zoom ?? 14);
     } else if (!fittedRef.current && points.length > 0) {
@@ -119,7 +130,7 @@ export function MapView({ villages = [], shelters = [], sos = [], focus, onSosCl
       else map.fitBounds(L.latLngBounds(points), { padding: [32, 32], maxZoom: 15 });
       fittedRef.current = true;
     }
-  }, [villages, shelters, sos, focus?.lat, focus?.lng, focus?.zoom, labels]);
+  }, [villages, shelters, sos, focus?.lat, focus?.lng, focus?.zoom, labels, you?.lat, you?.lng, you?.label]);
 
   const empty = villages.length + shelters.length + sos.length === 0;
 
@@ -138,11 +149,15 @@ export function MapView({ villages = [], shelters = [], sos = [], focus, onSosCl
       </div>
       {showLegend && (
         <ul aria-label={t('map.legend')} className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-          <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border border-navy" style={{ background: ACK_COLOUR.acknowledged }} aria-hidden="true" />{t('map.villageAck')}</li>
-          <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border border-navy" style={{ background: ACK_COLOUR.citizens_only }} aria-hidden="true" />{t('map.villageCitizens')}</li>
-          <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border border-navy" style={{ background: ACK_COLOUR.pending }} aria-hidden="true" />{t('map.villagePending')}</li>
-          <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-navy" style={{ background: SHELTER_COLOUR.ready }} aria-hidden="true" />{t('map.shelter')}</li>
-          <li className="flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded-full border-2 border-white bg-red shadow-[0_0_0_1px_#0B1530]" aria-hidden="true" />{t('map.sos')}</li>
+          {legend.includes('villages') && <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border border-navy" style={{ background: ACK_COLOUR.acknowledged }} aria-hidden="true" />{t('map.villageAck')}</li>}
+          {legend.includes('villages') && <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border border-navy" style={{ background: ACK_COLOUR.citizens_only }} aria-hidden="true" />{t('map.villageCitizens')}</li>}
+          {legend.includes('villages') && <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border border-navy" style={{ background: ACK_COLOUR.pending }} aria-hidden="true" />{t('map.villagePending')}</li>}
+          {legend.includes('shelters') && <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-navy" style={{ background: SHELTER_COLOUR.ready }} aria-hidden="true" />{t('map.shelter')}</li>}
+          {legend.includes('sos') && <li className="flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded-full border-2 border-white bg-red shadow-[0_0_0_1px_#0B1530]" aria-hidden="true" />{t('map.sos')}</li>}
+          {legend.includes('shelterStatus') && (['ready', 'filling', 'full', 'stale'] as const).map((st) => (
+            <li key={st} className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-navy" style={{ background: SHELTER_COLOUR[st] }} aria-hidden="true" />{labels?.shelterStatus(st) ?? st}</li>
+          ))}
+          {legend.includes('you') && you && <li className="flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded-full border-2 border-white bg-blue shadow-[0_0_0_1px_#0B1530]" aria-hidden="true" />{you.label}</li>}
         </ul>
       )}
     </div>

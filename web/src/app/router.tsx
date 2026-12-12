@@ -9,14 +9,18 @@ import { RequireControl, RequireField, RequireResident, RootRedirect } from './g
 import { C1Language, C1Otp, C1Phone, C1Village } from '../surfaces/citizen/C1Setup';
 import C2Home from '../surfaces/citizen/C2Home';
 import C3Guidance from '../surfaces/citizen/C3Guidance';
+import C4Shelters from '../surfaces/citizen/C4Shelters';
 import C5Sos from '../surfaces/citizen/C5Sos';
 import C6MyRequests from '../surfaces/citizen/C6MyRequests';
 import F1FieldHome from '../surfaces/field/F1FieldHome';
 import F1RegisterResident from '../surfaces/field/F1RegisterResident';
 import F2TaskDetail from '../surfaces/field/F2TaskDetail';
+import F3ShelterUpdate from '../surfaces/field/F3ShelterUpdate';
 import A2Dashboard from '../surfaces/control/A2Dashboard';
 import A3AlertComposer from '../surfaces/control/A3AlertComposer';
 import A4SosTriage, { PhoneRequest } from '../surfaces/control/A4SosTriage';
+import A5Shelters from '../surfaces/control/A5Shelters';
+import A6Timeline, { VillagePicker } from '../surfaces/control/A6Timeline';
 
 function NotFound() {
   const { t } = useTranslation();
@@ -48,7 +52,7 @@ export const router = createBrowserRouter([
         children: [
           { path: '/home', element: <C2Home /> },
           { path: '/guidance', element: <C3Guidance /> },
-          { path: '/shelters', element: p('screens.shelters', 'Phase 4') },
+          { path: '/shelters', element: <C4Shelters /> },
           { path: '/my-requests', element: <C6MyRequests /> },
         ],
       },
@@ -65,7 +69,7 @@ export const router = createBrowserRouter([
           { path: '/field', element: <F1FieldHome /> },
           { path: '/field/sos', element: <C5Sos /> },
           { path: '/field/task/:id', element: <F2TaskDetail /> },
-          { path: '/field/shelter', element: p('screens.shelterUpdate', 'Phase 4') },
+          { path: '/field/shelter', element: <F3ShelterUpdate /> },
           { path: '/field/register-resident', element: <F1RegisterResident /> },
         ],
       },
@@ -86,8 +90,9 @@ export const router = createBrowserRouter([
           { path: '/control/alerts/:id', element: <A3AlertComposer /> },
           { path: '/control/sos/new', element: <PhoneRequest /> },
           { path: '/control/sos/:id', element: <A4SosTriage /> },
-          { path: '/control/shelters', element: p('screens.sheltersAdmin', 'Phase 4') },
-          { path: '/control/village/:id', element: p('screens.villageTimeline', 'Phase 4') },
+          { path: '/control/shelters', element: <A5Shelters /> },
+          { path: '/control/village', element: <VillagePicker /> },
+          { path: '/control/village/:id', element: <A6Timeline /> },
         ],
       },
     ],

@@ -5,6 +5,8 @@ import { isLive } from '../api/live-switch';
 import { apiBase } from '../api/url';
 import { triageOverrides } from './triageMocks';
 import { fieldOverrides } from './fieldMocks';
+import { shelterOverrides } from './shelterMocks';
+import { reportOverrides } from './reportMocks';
 
 const METHOD = { GET: http.get, POST: http.post, PUT: http.put } as const;
 const MIN = 60_000;
@@ -65,7 +67,7 @@ export function buildHandlers(): HttpHandler[] {
     const route = routes[key];
     return METHOD[route.method](`${apiBase()}${route.path}`, async ({ request }) => {
       await new Promise((r) => setTimeout(r, 250)); // feel of a real network
-      const override = overrides[key] ?? triageOverrides[key] ?? fieldOverrides[key];
+      const override = shelterOverrides[key] ?? overrides[key] ?? triageOverrides[key] ?? fieldOverrides[key] ?? reportOverrides[key];
       return HttpResponse.json(ok(override ? await override(request) : fixtures[key]));
     });
   });

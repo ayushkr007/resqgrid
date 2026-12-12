@@ -20,6 +20,7 @@ import { registerSosRoutes } from './modules/sos/sos.routes';
 import { registerTaskRoutes } from './modules/tasks/tasks.routes';
 import { registerSyncRoutes } from './modules/sync/sync.routes';
 import { registerAuditRoutes } from './modules/audit/audit.routes';
+import { registerReportRoutes } from './modules/reports/reports.routes';
 
 export function createLogger(cfg: Config): Logger {
   return pino({ level: cfg.NODE_ENV === 'test' ? 'silent' : cfg.LOG_LEVEL });
@@ -59,7 +60,7 @@ export function createApp(deps: { db: DB; cfg: Config; log?: Logger }): Express 
   registerTaskRoutes(v1, ctx);
   registerSyncRoutes(v1, ctx);
   registerAuditRoutes(v1, ctx);
-  // Phase 4: timeline, sitrep.
+  registerReportRoutes(v1, ctx);
 
   app.use(API_PREFIX, v1);
   app.use(notFound);

@@ -599,7 +599,7 @@
     "sent": "Sent to the control room",
     "shelterManager": {
       "title": "Shelter manager",
-      "body": "Updating shelter occupancy and supplies arrives in Phase 4.",
+      "body": "Update people count, supplies and readiness. Saving marks the shelter as verified.",
       "open": "Open shelter screen"
     },
     "register": {
@@ -647,5 +647,166 @@
         "resolved": "Resolved"
       }
     }
+  },
+  "shelter": {
+    "title": "Update shelter",
+    "subtitle": "Count people and check supplies. Saving marks the shelter as verified now.",
+    "notFound": "No shelter is linked to your account. Ask the control room.",
+    "lastVerified": "Last verified {{ago}}",
+    "notVerified": "Not verified recently",
+    "occupancy": "People in the shelter",
+    "ofCapacity": "{{n}} of {{cap}}",
+    "count": "Number of people",
+    "minus": "Remove one person",
+    "plus": "Add one person",
+    "minus10": "Remove ten people",
+    "plus10": "Add ten people",
+    "over": "More than the capacity of {{cap}}. Check the count.",
+    "negative": "Cannot be less than 0.",
+    "supplies": "Supplies",
+    "supply": {
+      "food": "Food",
+      "water": "Drinking water",
+      "med": "Medicines",
+      "power": "Power / lighting",
+      "toilets": "Toilets"
+    },
+    "level": {
+      "ok": "OK",
+      "low": "Low",
+      "out": "Out"
+    },
+    "readiness": "Readiness checklist",
+    "ready": {
+      "doors": "Doors and windows secured",
+      "generator": "Generator works",
+      "firstAid": "First-aid kit ready"
+    },
+    "need": "Request supplies (optional)",
+    "needItem": "What is needed",
+    "needItemPlaceholder": "e.g. water packets",
+    "needQty": "How many",
+    "note": "Note (optional)",
+    "notePlaceholder": "For example: two people need a doctor",
+    "save": "Save and mark verified now",
+    "waiting": "Saved on this phone. It will be sent when there is network.",
+    "saved": "Saved. Verified {{time}}.",
+    "openNeeds": "Open supply requests",
+    "noNeeds": "No open supply requests.",
+    "needLine": "{{item}} × {{qty}}"
+  },
+  "sheltersList": {
+    "title": "Shelters",
+    "subtitle": "Nearest first. The shelter manager updates the status.",
+    "youAreHere": "You are here",
+    "usingGps": "Distances from your location",
+    "usingVillage": "Distances from {{village}}",
+    "away": "{{d}} away",
+    "people": "{{n}} of {{cap}} people",
+    "verified": "Verified {{ago}}",
+    "notVerified": "Not verified recently",
+    "directions": "Directions",
+    "facilities": "Facilities",
+    "facility": {
+      "water": "Drinking water",
+      "toilet": "Toilets",
+      "medical": "Medical",
+      "power": "Power"
+    },
+    "supplyLow": "{{item}}: low",
+    "supplyOut": "{{item}}: out",
+    "none": "No shelters listed for your village yet.",
+    "seeAll": "See all shelters"
+  },
+  "sheltersAdmin": {
+    "sheltersTitle": "Shelters",
+    "legend": "Amber rows: not verified in the last 2 hours. Red rows: never verified.",
+    "noShelters": "No shelters in your area.",
+    "noReport": "No report yet",
+    "suppliesOk": "All OK",
+    "supply": {
+      "food": "Food",
+      "water": "Water",
+      "med": "Medicines",
+      "power": "Power",
+      "toilets": "Toilets"
+    },
+    "level": {
+      "ok": "OK",
+      "low": "Low",
+      "out": "Out"
+    },
+    "neverVerified": "Never verified",
+    "noManager": "No manager",
+    "ask": "Ask manager to update",
+    "notSent": "Reminder not sent — notifications come later. Please call the manager.",
+    "col": {
+      "shelter": "Shelter",
+      "occupancy": "People / capacity",
+      "status": "Status",
+      "supplies": "Supplies",
+      "needs": "Open needs",
+      "verified": "Last verified",
+      "manager": "Manager"
+    },
+    "ackTitle": "Acknowledgement tracker",
+    "forAlert": "For the active alert: {{title}}",
+    "onlyPending": "Show only villages with no response",
+    "noTargets": "This alert targets no villages in your area.",
+    "block": "Block",
+    "xOfY": "{{x}} of {{y}} acknowledged",
+    "volYes": "Volunteer confirmed",
+    "volNo": "No volunteer confirmation",
+    "scrollHint": "Scroll sideways to see all columns →"
+  },
+  "timeline": {
+    "pickerTitle": "Village timeline & SITREP",
+    "pickerHint": "Choose a village to see everything that happened there.",
+    "allVillages": "All villages",
+    "title": "Timeline — {{village}}",
+    "events": "What happened",
+    "window": "Time window",
+    "preset": {
+      "2h": "Last 2 h",
+      "6h": "Last 6 h",
+      "24h": "Last 24 h",
+      "custom": "Custom"
+    },
+    "from": "From",
+    "to": "To",
+    "windowError": {
+      "invalid": "Enter both dates.",
+      "order": "\"To\" must be after \"From\".",
+      "tooLong": "Choose a window of 7 days or less."
+    },
+    "empty": "Nothing happened in this village in the chosen time.",
+    "areaType": {
+      "district": "District",
+      "block": "Block",
+      "gp": "GP",
+      "village": "Village"
+    }
+  },
+  "sitrep": {
+    "title": "Situation report (SITREP)",
+    "hint": "Pick an area and a time window, then generate a one-page report you can print or save as PDF.",
+    "area": "Area",
+    "window": "Time window",
+    "generate": "Generate SITREP",
+    "generating": "Generating…",
+    "print": "Print / Save as PDF",
+    "reportTitle": "SITUATION REPORT — SIMULATED DRILL",
+    "generated": "Generated",
+    "verified": "Verified facts",
+    "unverified": "Unverified reports",
+    "pending": "Pending",
+    "officers": "Responsible officers",
+    "none": "None in this window.",
+    "col": {
+      "name": "Name",
+      "role": "Role",
+      "actions": "Actions"
+    },
+    "footer": "Prototype — not an official document. All data is from a simulated drill."
   }
 }
