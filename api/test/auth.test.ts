@@ -17,7 +17,7 @@ const ctx: AppContext = { db: testDb(), cfg, log: pino({ level: 'silent' }) };
 // A small app with real contract routes and stub handlers, to exercise auth + roles + validation.
 const app = express();
 app.use(express.json());
-app.use(authenticate(cfg));
+app.use(authenticate(cfg, ctx.db));
 const v1 = Router();
 register(v1, ctx, 'mySos', () => []); // auth: device
 register(v1, ctx, 'citizenMe', () => fixtures.citizenMe); // auth: citizen

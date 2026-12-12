@@ -13,7 +13,7 @@ export function Sidebar({ items, footer }: { items: NavItem[]; footer?: ReactNod
         <img src="/icons/icon.svg" alt="" className="h-8 w-8" />
         <div>
           <p className="font-display text-xl leading-none tracking-wide">{t('app.name')}</p>
-          <p className="text-[11px] text-[#B8C2DA]">{t('app.tagline')}</p>
+          <p className="text-xs text-[#B8C2DA]">{t('app.tagline')}</p>
         </div>
       </div>
       <nav aria-label={t('nav.main')} className="px-2">

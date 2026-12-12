@@ -158,7 +158,7 @@ export default function A1Login() {
                     <Icon name="user" className="h-5 w-5 text-muted" />
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold">{t(`user.role.${a.role}`)}</span>
-                      <span className="block truncate text-xs text-muted">{a.label} · {a.identifier}</span>
+                      <span className="block break-words text-xs text-muted">{a.label} · {a.identifier}</span>
                     </span>
                     {busy === a.identifier && <span className="text-xs text-muted">{t('login.submitting')}</span>}
                   </button>

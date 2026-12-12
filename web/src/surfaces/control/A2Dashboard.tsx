@@ -107,7 +107,7 @@ export default function A2Dashboard() {
             {d.activeAlert ? (
               <div className="flex items-center gap-2">
                 <StatusChip kind="alert" status={d.activeAlert.status} />
-                <Link to={`/control/alerts/${d.activeAlert.id}`} className={btn.secondary}><Icon name="chevronRight" /></Link>
+                <Link to={`/control/alerts/${d.activeAlert.id}`} className={btn.secondary} aria-label={lang === 'or' ? d.activeAlert.titleOr : d.activeAlert.title}><Icon name="chevronRight" /></Link>
               </div>
             ) : (
               <Link to="/control/alerts/new" className={btn.accent}><Icon name="plus" />{t('dashboard.create')}</Link>

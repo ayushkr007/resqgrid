@@ -27,7 +27,7 @@ export function UserChip({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
       <div className="flex items-start gap-2">
         <Icon name="user" className={`mt-0.5 h-5 w-5 shrink-0 ${muted}`} />
         <div className="min-w-0">
-          <p className={`text-[11px] ${muted}`}>{t('user.signedInAs')}</p>
+          <p className={`text-xs ${muted}`}>{t('user.signedInAs')}</p>
           <p className="break-words text-sm font-semibold leading-snug">
             {t(`user.role.${staff.role}`)} · {staff.jurisdiction.name}
           </p>

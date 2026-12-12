@@ -16,7 +16,7 @@ export function DrillBanner() {
       <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
       <p className="text-[13px] font-bold leading-snug">
         {primary}
-        <span className="block text-[11px] font-semibold opacity-80">{secondary}</span>
+        <span className="block text-xs font-semibold opacity-80">{secondary}</span>
       </p>
     </div>
   );

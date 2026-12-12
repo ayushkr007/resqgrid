@@ -184,7 +184,7 @@ export default function C2Home() {
       {isGuest && (
         <p className="flex flex-wrap items-center gap-x-2 rounded-xl bg-[#E3E8F2] px-3 py-2 text-sm text-[#23304F]">
           {t('home.guestNote')}
-          <Link to="/setup/phone" className="inline-flex min-h-touch items-center font-semibold underline">{t('home.login')}</Link>
+          <Link to="/setup/phone" className="inline-flex min-h-touch min-w-touch items-center justify-center font-semibold underline">{t('home.login')}</Link>
         </p>
       )}
       {alert.fromCache && alert.error && <SavedCopyNote at={alert.updatedAt} />}

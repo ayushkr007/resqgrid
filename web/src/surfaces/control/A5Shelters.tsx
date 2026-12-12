@@ -211,7 +211,7 @@ function AckTracker({ tree, jurisdictionId }: { tree: GeoTree; jurisdictionId: s
                 <ul className="divide-y divide-line">
                   {g.villages.map(({ village, entry }) => (
                     <li key={village.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2.5">
-                      <Link to={`/control/village/${village.id}`} className="min-w-[9rem] flex-1 font-semibold underline-offset-2 hover:underline">{pickName(lang, village)}</Link>
+                      <Link to={`/control/village/${village.id}`} className="inline-flex min-h-touch min-w-[9rem] flex-1 items-center font-semibold underline-offset-2 hover:underline">{pickName(lang, village)}</Link>
                       <StatusChip kind="ack" status={entry.status} />
                       <span className="text-sm">{t('dashboard.unack.citizens', { n: entry.citizenCount })}</span>
                       <span className="text-sm">{entry.volunteerConfirmed ? t('sheltersAdmin.volYes') : t('sheltersAdmin.volNo')}</span>

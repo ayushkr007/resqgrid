@@ -21,7 +21,7 @@ export function BottomNav({ items }: { items: NavItem[] }) {
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-semibold leading-tight ${
+                `flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 text-xs font-semibold leading-tight ${
                   isActive ? 'text-navy' : 'text-muted'
                 }`
               }

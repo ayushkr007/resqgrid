@@ -31,12 +31,12 @@ export function ConnectivityChip({ tone = 'dark' }: { tone?: 'dark' | 'light' })
         <span className="truncate">{label}</span>
       </span>
       {lastSyncedAt !== null ? (
-        <span className={`mt-0.5 text-[11px] ${tone === 'dark' ? 'text-[#B8C2DA]' : 'text-muted'}`}>
+        <span className={`mt-0.5 text-xs ${tone === 'dark' ? 'text-[#B8C2DA]' : 'text-muted'}`}>
           {t('net.lastSynced', { time: hhmm(lastSyncedAt) })}
         </span>
       ) : online && offlineReady ? (
         // Tells the user (and the demo presenter) it is now safe to lose the network.
-        <span className={`mt-0.5 text-[11px] ${tone === 'dark' ? 'text-[#B8C2DA]' : 'text-muted'}`}>
+        <span className={`mt-0.5 text-xs ${tone === 'dark' ? 'text-[#B8C2DA]' : 'text-muted'}`}>
           ✓ {t('net.offlineReady')}
         </span>
       ) : null}

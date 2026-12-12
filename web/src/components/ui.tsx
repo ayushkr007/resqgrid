@@ -9,7 +9,7 @@ export const btn = {
   secondary: 'inline-flex min-h-touch items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 text-base font-semibold text-ink hover:border-navy disabled:opacity-60',
   accent: 'inline-flex min-h-touch items-center justify-center gap-2 rounded-xl bg-yellow px-4 text-base font-semibold text-navy disabled:opacity-60',
   danger: 'inline-flex min-h-touch items-center justify-center gap-2 rounded-xl bg-red px-4 text-base font-bold text-white disabled:opacity-60',
-  link: 'inline-flex min-h-touch items-center gap-1 text-sm font-semibold text-blue underline',
+  link: 'inline-flex min-h-touch min-w-touch items-center gap-1 text-sm font-semibold text-blue underline',
 };
 
 export const inputCls = 'mt-1 block min-h-touch w-full rounded-lg border border-line bg-white px-3 text-base focus:border-blue';

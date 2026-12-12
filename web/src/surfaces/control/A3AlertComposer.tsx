@@ -283,7 +283,7 @@ function History({ currentId, refreshKey }: { currentId?: string; refreshKey: nu
           <li key={a.id}>
             <Link to={`/control/alerts/${a.id}`} aria-current={a.id === currentId ? 'page' : undefined} className={`flex min-h-touch flex-wrap items-center gap-2 py-2 ${a.id === currentId ? 'font-bold' : ''}`}>
               <span className="min-w-0 flex-1">
-                <span className="block truncate">{lang === 'or' ? a.titleOr : a.title}</span>
+                <span className="block break-words">{lang === 'or' ? a.titleOr : a.title}</span>
                 <span className="block text-xs text-muted">{formatDateTime(a.issuedAt, lang)}</span>
               </span>
               <StatusChip kind="alert" status={a.status} />
