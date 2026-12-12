@@ -191,6 +191,9 @@ export const fixtures: { [K in RouteKey]: RouteRes<K> } = {
   verifySos: { ...sos, status: 'verified' },
   duplicateSos: { ...sos, id: 'sos-2', clientId: UUID.sosClient2, status: 'duplicate', duplicateOf: sos.id },
   assignSos: task,
+  listVolunteers: [
+    { id: SEED.users.volunteer, name: 'Volunteer (demo)', villageId: SEED.villageA, villageName: 'Arakhakuda', openTasks: 0, distanceM: 120 },
+  ],
   escalateSos: { ...sos, status: 'escalated', escalatedTo: 'collector' },
 
   myTasks: [task],

@@ -79,6 +79,7 @@ export const routes = {
   verifySos: r({ method: 'POST', path: '/sos/:id/verify', auth: 'staff', roles: TRIAGE, params: IdParam, res: d.SosDTO }),
   duplicateSos: r({ method: 'POST', path: '/sos/:id/duplicate', auth: 'staff', roles: TRIAGE, params: IdParam, req: d.MarkDuplicateReq, res: d.SosDTO }),
   assignSos: r({ method: 'POST', path: '/sos/:id/assign', auth: 'staff', roles: TRIAGE, params: IdParam, req: d.AssignSosReq, res: d.TaskDTO }),
+  listVolunteers: r({ method: 'GET', path: '/volunteers', auth: 'staff', roles: TRIAGE, note: 'limited to the user area; nearest first when villageId is given', query: z.object({ villageId: d.Id.optional() }), res: z.array(d.VolunteerDTO) }),
   escalateSos: r({ method: 'POST', path: '/sos/:id/escalate', auth: 'staff', roles: TRIAGE, params: IdParam, req: d.EscalateSosReq, res: d.SosDTO }),
 
   // ── tasks ──

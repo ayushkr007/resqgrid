@@ -8,8 +8,8 @@ import {
 describe('fixtures (IC-0)', () => {
   const keys = Object.keys(routes) as RouteKey[];
 
-  it('has exactly 43 routes, each with a fixture', () => {
-    expect(keys).toHaveLength(43);
+  it('has exactly 44 routes, each with a fixture', () => {
+    expect(keys).toHaveLength(44);
     expect(Object.keys(fixtures).sort()).toEqual([...keys].sort());
   });
 

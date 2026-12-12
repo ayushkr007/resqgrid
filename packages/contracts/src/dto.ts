@@ -239,6 +239,19 @@ export const MySosDTO = z.object({
 export type MySosDTO = z.infer<typeof MySosDTO>;
 
 export const AssignSosReq = z.object({ volunteerUserId: Id, priority: z.enum(SOS_PRIORITY).optional() });
+
+/** A volunteer the control room can assign, with distance hints for A4. */
+export const VolunteerDTO = z.object({
+  id: Id,
+  name: z.string(),
+  villageId: Id,
+  villageName: z.string(),
+  /** Tasks not yet resolved: lets the officer spread the load. */
+  openTasks: z.number().int().nonnegative(),
+  /** Straight-line distance from the requested village in metres, when a villageId was given. */
+  distanceM: z.number().int().nonnegative().nullable(),
+});
+export type VolunteerDTO = z.infer<typeof VolunteerDTO>;
 export const MarkDuplicateReq = z.object({ duplicateOf: Id });
 export const EscalateSosReq = z.object({ reason: z.string().trim().min(3).max(300), to: z.enum(ESCALATE_TO) });
 
