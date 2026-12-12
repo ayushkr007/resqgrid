@@ -5,7 +5,7 @@ import { ControlLayout } from '../layouts/ControlLayout';
 import { FieldLayout } from '../layouts/FieldLayout';
 import A1Login from '../surfaces/control/A1Login';
 import { Placeholder } from '../surfaces/Placeholder';
-import { RequireControl, RequireField, RequireResident, RootRedirect } from './guards';
+import { LandingPage, RequireControl, RequireField, RequireResident, RootRedirect } from './guards';
 import { C1Language, C1Otp, C1Phone, C1Village } from '../surfaces/citizen/C1Setup';
 import C2Home from '../surfaces/citizen/C2Home';
 import C3Guidance from '../surfaces/citizen/C3Guidance';
@@ -36,6 +36,7 @@ const p = (titleKey: string, phase: string) => <Placeholder titleKey={titleKey} 
 
 export const router = createBrowserRouter([
   { path: '/', element: <RootRedirect /> },
+  { path: '/about', element: <LandingPage /> },
 
   // Citizen app (phone, mobile + OTP login or guest)
   {

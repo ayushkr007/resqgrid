@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router';
 import { homePathFor, isControlRole, isFieldRole, useSession } from '../state/session';
 
@@ -25,9 +26,25 @@ export function RequireField() {
   return <Outlet />;
 }
 
-/** Sends everyone to where they belong (plan section 10, item 3). */
+// The public landing page is its own chunk, so the citizen, field and control apps don't load it.
+const Landing = lazy(() => import('../surfaces/landing/Landing'));
+
+/** The public landing page, loaded on demand. */
+export function LandingPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <Landing />
+    </Suspense>
+  );
+}
+
+/**
+ * "/" — anyone with a session goes straight to their app (plan section 10, item 3), so an
+ * installed phone still opens on Home, offline too. Visitors with no session see the landing page.
+ */
 export function RootRedirect() {
   const s = useSession();
+  if (s.actorKind === null) return <LandingPage />;
   return <Navigate to={homePathFor(s)} replace />;
 }
 

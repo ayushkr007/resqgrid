@@ -75,6 +75,7 @@ const otpStep = JSON.stringify({ state: { phone: '9000000002', otpRequestId: 'ot
 
 // ── pages ───────────────────────────────────────────────────────────────────
 const PAGES = [
+  ['none', '/'], ['none', '/about'], ['guest', '/about'],
   ['none', '/control/login'], ['none', '/setup'], ['none', '/setup/phone'], ['none', '/setup/otp', { setup: true }], ['guest', '/setup/village'],
   ['guest', '/home'], ['guest', '/guidance'], ['guest', '/shelters'], ['guest', '/sos'], ['guest', '/my-requests'],
   ['volunteer', '/field'], ['volunteer', `/field/task/${task?.id}`], ['volunteer', '/field/register-resident'], ['volunteer', '/field/sos'],

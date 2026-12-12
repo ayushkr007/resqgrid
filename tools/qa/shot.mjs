@@ -1,6 +1,7 @@
 // QA screenshots at real phone widths via Chrome DevTools Protocol (no dependencies; Node 22+).
 // Usage: node tools/qa/shot.mjs <url> <out.png> [width=360] [height=740] [waitMs=6000]
 //        CLICK="deoc@demo" node tools/qa/shot.mjs …   clicks the first button containing that text, then reports the new path.
+//        SCROLL="#offline" scrolls that element to the top first · DPR=1 renders at normal density (for very tall shots).
 // Prints scrollWidth vs clientWidth: if sw > cw the page overflows sideways at that width.
 // macOS Chrome path below; set CHROME=/path/to/chrome on other systems.
 import { spawn } from 'node:child_process';
@@ -32,10 +33,11 @@ ws.addEventListener('message', (e) => {
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 
 await send('Runtime.enable');
-await send('Emulation.setDeviceMetricsOverride', { width: +w, height: +h, deviceScaleFactor: 2, mobile: true });
+await send('Emulation.setDeviceMetricsOverride', { width: +w, height: +h, deviceScaleFactor: Number(process.env.DPR ?? 2), mobile: true });
 await send('Emulation.setTouchEmulationEnabled', { enabled: true });
 await send('Page.navigate', { url });
 await sleep(+wait); if (process.env.CLICK) { await send("Runtime.evaluate", { expression: `[...document.querySelectorAll("button")].find(b => b.textContent.includes(${JSON.stringify(process.env.CLICK)}))?.click()` }); await sleep(3000); const loc = await send("Runtime.evaluate", { expression: "location.pathname + ' | ' + document.body.innerText.slice(0,160).replace(/\\n/g,' / ')", returnByValue: true }); console.log("after click:", loc.result.result.value); }
+if (process.env.SCROLL) { await send('Runtime.evaluate', { expression: `document.documentElement.style.scrollBehavior='auto';document.querySelector(${JSON.stringify(process.env.SCROLL)})?.scrollIntoView()` }); await sleep(2000); }
 const dims = await send('Runtime.evaluate', { expression: 'JSON.stringify({sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth})', returnByValue: true });
 const shot = await send('Page.captureScreenshot', { format: 'png' });
 writeFileSync(out, Buffer.from(shot.result.data, 'base64'));

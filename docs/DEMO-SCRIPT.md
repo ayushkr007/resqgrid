@@ -16,7 +16,7 @@ Every step below was run automatically on 12 Dec 2026: 46 of 46 checks passed (`
 3. Terminal 2: `cd web && npx vite preview --port 5173` (the built app, HTTPS, for the phone).
 4. Terminal 3: `npm run demo:reset`. It must end with **READY FOR THE DEMO**. Fix anything marked FIX.
 5. **Laptop browser:** open the `https://<laptop-ip>:5173/control/login` address that `demo:reset` printed, or `http://localhost:5182/control/login`. Zoom to 125% so the back row can read it.
-6. **Phone:** Chrome → type the `Phone:` address in full (with `https://`) → log in as **9000000001** (code is on screen). Wait for **"✓ Ready to work offline"** under the green chip. Leave it on **Home**, language **ଓଡ଼ିଆ**.
+6. **Phone:** Chrome → type the `Phone:` address in full (with `https://`). A phone that isn't logged in opens the public landing page first: tap **Access Citizen App** (or open `…/setup` directly) → log in as **9000000001** (code is on screen). Once logged in, the address opens straight on Home. Wait for **"✓ Ready to work offline"** under the green chip. Leave it on **Home**, language **ଓଡ଼ିଆ**.
 7. Open the backup video on the laptop in a second window, paused at the start.
 
 Do **not** run `demo:reset` again after the phone has logged in. If you must, log the phone in again afterwards.
@@ -44,7 +44,7 @@ Close: *"One traceable flow, from warning to acknowledgement, SOS to resolution,
 
 ### If the judges ask about login
 
-On the phone: Chrome menu → **New Incognito tab** → type the same `https://…:5173` address → choose a language. On the sign-in screen, point at **Emergency SOS without login**: anyone can ask for help without an account. Then enter **9000000002** → enter the on-screen code → choose the village. This is a brand-new resident signing up live. Close the Incognito tab to return to the main demo phone. (The citizen app has no Log out button on purpose: a shared family phone stays logged in for offline use.)
+On the phone: Chrome menu → **New Incognito tab** → type the same `https://…:5173` address → the landing page opens → tap **Access Citizen App** → choose a language. On the sign-in screen, point at **Emergency SOS without login**: anyone can ask for help without an account. Then enter **9000000002** → enter the on-screen code → choose the village. This is a brand-new resident signing up live. Close the Incognito tab to return to the main demo phone. (The citizen app has no Log out button on purpose: a shared family phone stays logged in for offline use.)
 
 ---
 

@@ -156,7 +156,21 @@
     "errors": {
       "required": "Enter your account ID and password.",
       "failed": "Login failed. Check your details and try again."
-    }
+    },
+    "panelTitle": "Control room and field staff sign-in",
+    "panelPoints": {
+      "role": "Your role and area come from your account.",
+      "route": "Officers open the control room; volunteers and shelter managers open the field app.",
+      "audit": "Every action is recorded in the audit log."
+    },
+    "cardIntro": "Sign in with the account your district gave you.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "sessionExpired": "Your session has ended. Sign in again to continue.",
+    "forgot": "Forgot your password? Ask the administrator who created your account to reset it.",
+    "demoTitle": "Demo mode: quick switch",
+    "demoBadge": "Demo only",
+    "demoNote": "Each button signs in as a demo account. What you can see still depends on that account's role and area."
   },
   "user": {
     "signedInAs": "Signed in as",
