@@ -1,7 +1,8 @@
-import { Outlet, useLocation } from 'react-router';
+import { Link, Outlet, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { BottomNav, type NavItem } from '../components/BottomNav';
 import { DrillBanner } from '../components/DrillBanner';
+import { Icon } from '../components/Icon';
 import { TopBar } from './TopBar';
 
 const NAV: NavItem[] = [
@@ -24,11 +25,15 @@ export function CitizenLayout() {
         <Outlet />
       </main>
       {pathname === '/home' && (
-        // Phase 3 puts the large red SOS button here, always above the tab bar.
-        <div className="sticky bottom-[56px] px-4 pb-2" data-slot="sos">
-          <p className="rounded-xl border border-dashed border-line bg-white px-4 py-3 text-center text-sm text-muted">
-            {t('placeholder.sosSlot')}
-          </p>
+        // Always above the tab bar, so help is one tap away from anywhere on the home screen.
+        <div className="sticky bottom-[56px] z-10 bg-gradient-to-t from-bg via-bg/95 to-transparent px-4 pb-2 pt-3">
+          <Link
+            to="/sos"
+            className="flex min-h-[64px] w-full items-center justify-center gap-3 rounded-2xl bg-red px-4 text-xl font-bold text-white shadow-lg"
+          >
+            <Icon name="sos" className="h-7 w-7" />
+            {t('sos.button')}
+          </Link>
         </div>
       )}
       {!inSetup && <BottomNav items={NAV} />}

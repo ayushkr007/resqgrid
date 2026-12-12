@@ -19,6 +19,19 @@ const PATHS = {
   swap: 'M7 7h13l-4-4M17 17H4l4 4',
   cloudUp: 'M7 18a5 5 0 01-.6-10A7 7 0 0120 9a4 4 0 01-1 9M12 12v8M9 15l3-3 3 3',
   key: 'M14 7a4 4 0 11-3.9 5H3v4h3v-2h2v2h2.1A4 4 0 0114 7z',
+  speaker: 'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11',
+  check: 'M4 12l5 5L20 6',
+  search: 'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5',
+  pin: 'M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
+  navigate: 'M3 11l18-8-8 18-2-8z',
+  plus: 'M12 5v14M5 12h14',
+  trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  chevronRight: 'M9 5l7 7-7 7',
+  chevronLeft: 'M15 5l-7 7 7 7',
+  phone: 'M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z',
+  download: 'M12 4v12M7 11l5 5 5-5M5 20h14',
+  sos: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v5M12 16h.01',
+  x: 'M6 6l12 12M18 6L6 18',
 } as const;
 
 export type IconName = keyof typeof PATHS;

@@ -1,9 +1,11 @@
 // The only place where snake_case database rows become camelCase contract objects.
 import type { z } from 'zod';
 import {
-  computeShelterStatus, HouseholdProfile, Supplies, Readiness, Facilities,
-  type CitizenDTO, type ShelterDTO, type StaffUser, type VillageDTO, type Role, type JurisdictionType,
-  type Lang, type CitizenCreatedVia,
+  computeShelterStatus, HouseholdProfile, Supplies, Readiness, Facilities, Vulnerability,
+  type AlertDTO, type AlertSeverity, type AlertStatus, type CitizenDTO, type GuidanceDTO, type ShelterDTO,
+  type SosDTO, type StaffUser, type VillageDTO, type Role, type JurisdictionType, type Lang,
+  type CitizenCreatedVia, type Phase, type ProfileKey, type SosPriority, type SosSource, type SosStatus,
+  type SosType, type EscalateTo,
 } from '@resqgrid/contracts';
 
 // ── row shapes ────────────────────────────────────────────────────────────────
@@ -114,5 +116,88 @@ export function mapShelter(r: ShelterRow, needs: ShelterNeedRow[] = [], now = Da
     openNeeds: needs
       .filter((n) => n.status === 'open')
       .map((n) => ({ id: n.id, item: n.item, quantity: n.quantity, status: n.status, createdAt: n.created_at })),
+  };
+}
+
+// ── alerts and guidance ───────────────────────────────────────────────────────
+export interface AlertRow {
+  id: string; source: string; severity: AlertSeverity; title: string; title_or: string; original_text: string;
+  issued_at: number; expires_at: number; status: AlertStatus; created_by: string; created_by_name: string | null;
+  approved_by: string | null; approved_by_name: string | null; approved_at: number | null;
+  published_at: number | null; cancel_reason: string | null; created_at: number;
+}
+
+/** SQL that selects an AlertRow with the creator and approver names. */
+export const ALERT_SELECT = `
+  SELECT a.*, cu.name AS created_by_name, au.name AS approved_by_name
+  FROM alerts a
+  LEFT JOIN users cu ON cu.id = a.created_by
+  LEFT JOIN users au ON au.id = a.approved_by`;
+
+export interface GuidanceRow {
+  id: string; alert_id: string; phase: Phase; profile_key: ProfileKey; lang: Lang; title: string; body: string;
+  audio_url: string | null; ai_drafted: 0 | 1; reviewed_by: string | null; reviewed_by_name: string | null; reviewed_at: number | null;
+}
+
+export const GUIDANCE_SELECT = `
+  SELECT g.*, u.name AS reviewed_by_name
+  FROM guidance_items g LEFT JOIN users u ON u.id = g.reviewed_by`;
+
+export function mapGuidance(r: GuidanceRow): GuidanceDTO {
+  return {
+    id: r.id, alertId: r.alert_id, phase: r.phase, profileKey: r.profile_key, lang: r.lang,
+    title: r.title, body: r.body, audioUrl: r.audio_url, aiDrafted: r.ai_drafted === 1,
+    reviewedBy: r.reviewed_by_name ?? null, reviewedAt: r.reviewed_at,
+  };
+}
+
+export function mapAlert(r: AlertRow, targetVillageIds: string[], guidance: GuidanceRow[]): AlertDTO {
+  return {
+    id: r.id, source: r.source, severity: r.severity, title: r.title, titleOr: r.title_or,
+    originalText: r.original_text, issuedAt: r.issued_at, expiresAt: r.expires_at, status: r.status,
+    demoSimulated: true,
+    createdBy: r.created_by_name ?? r.created_by,
+    approvedBy: r.approved_by_name ?? null,
+    approvedAt: r.approved_at,
+    publishedAt: r.published_at,
+    cancelReason: r.cancel_reason,
+    targetVillageIds,
+    guidance: guidance.map(mapGuidance),
+  };
+}
+
+// ── SOS ───────────────────────────────────────────────────────────────────────
+export interface SosRow {
+  id: string; client_id: string; source: SosSource; village_id: string; village_name: string;
+  citizen_id: string | null; citizen_phone: string | null; callback_phone: string | null;
+  type: SosType; people_count: number; vulnerability_json: string; lat: number | null; lng: number | null;
+  note: string | null; priority: SosPriority; status: SosStatus; duplicate_of: string | null;
+  escalated_to: EscalateTo | null; assignee_id: string | null; assignee_name: string | null;
+  created_at: number; received_at: number; assigned_at: number | null; resolved_at: number | null;
+}
+
+/** SQL that selects an SosRow with village name, citizen phone and the latest task's assignee. */
+export const SOS_SELECT = `
+  SELECT s.*, v.name AS village_name, c.phone AS citizen_phone,
+         (SELECT t.assignee_user_id FROM tasks t WHERE t.sos_id = s.id ORDER BY t.created_at DESC LIMIT 1) AS assignee_id,
+         (SELECT u.name FROM tasks t JOIN users u ON u.id = t.assignee_user_id
+           WHERE t.sos_id = s.id ORDER BY t.created_at DESC LIMIT 1) AS assignee_name
+  FROM sos_requests s
+  JOIN villages v ON v.id = s.village_id
+  LEFT JOIN citizens c ON c.id = s.citizen_id`;
+
+/** For control-room staff. `maskPhoneNumber` masks the call-back number (volunteers not assigned). */
+export function mapSos(r: SosRow, opts: { maskPhoneNumber?: boolean } = {}): SosDTO {
+  const phone = r.callback_phone ?? r.citizen_phone;
+  return {
+    id: r.id, clientId: r.client_id, source: r.source, villageId: r.village_id, villageName: r.village_name,
+    citizenId: r.citizen_id,
+    callbackPhone: phone === null ? null : opts.maskPhoneNumber ? maskPhone(phone) : phone,
+    type: r.type, peopleCount: r.people_count,
+    vulnerability: Vulnerability.parse(JSON.parse(r.vulnerability_json)),
+    lat: r.lat, lng: r.lng, note: r.note, priority: r.priority, status: r.status,
+    duplicateOf: r.duplicate_of, escalatedTo: r.escalated_to,
+    assignedTo: r.assignee_id && r.assignee_name ? { userId: r.assignee_id, name: r.assignee_name } : null,
+    createdAt: r.created_at, receivedAt: r.received_at, assignedAt: r.assigned_at, resolvedAt: r.resolved_at,
   };
 }

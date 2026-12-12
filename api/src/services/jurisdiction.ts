@@ -68,3 +68,21 @@ export function areaName(db: DB, area: AreaRef): string {
   const r = db.prepare(`SELECT name FROM ${table[area.type]} WHERE id = ?`).get(area.id) as { name: string } | undefined;
   return r?.name ?? area.id;
 }
+
+/** The area a staff token covers. */
+export function staffArea(actor: { jType: JurisdictionType; jId: string }): AreaRef {
+  return { type: actor.jType, id: actor.jId };
+}
+
+/** Finds which kind of area an id belongs to (ids are unique across the four tables). */
+export function resolveArea(db: DB, id: string): AreaRef | null {
+  const tables: [JurisdictionType, string][] = [['district', 'districts'], ['block', 'blocks'], ['gp', 'gram_panchayats'], ['village', 'villages']];
+  for (const [type, table] of tables) {
+    if (db.prepare(`SELECT 1 FROM ${table} WHERE id = ?`).get(id)) return { type, id };
+  }
+  return null;
+}
+
+export function villageExists(db: DB, id: string): boolean {
+  return db.prepare('SELECT 1 FROM villages WHERE id = ?').get(id) !== undefined;
+}

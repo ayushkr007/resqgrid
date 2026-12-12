@@ -19,6 +19,11 @@ function fallbackUuid(): string {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
 
+/** A fresh RFC 4122 v4 id (clientId for acknowledgements, SOS and other offline-safe writes). */
+export function newUuid(): string {
+  return typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : fallbackUuid();
+}
+
 let cachedDeviceId: string | null = null;
 
 /** Created once per install and never changed. Ties guest/citizen tokens and offline items to this phone. */
@@ -30,7 +35,7 @@ export function getDeviceId(): string {
   } catch {
     /* storage blocked */
   }
-  const id = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : fallbackUuid();
+  const id = newUuid();
   try {
     localStorage.setItem(DEVICE_KEY, id);
   } catch {

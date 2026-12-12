@@ -5,7 +5,12 @@ import { ControlLayout } from '../layouts/ControlLayout';
 import { FieldLayout } from '../layouts/FieldLayout';
 import A1Login from '../surfaces/control/A1Login';
 import { Placeholder } from '../surfaces/Placeholder';
-import { RequireControl, RequireField, RootRedirect } from './guards';
+import { RequireControl, RequireField, RequireResident, RootRedirect } from './guards';
+import { C1Language, C1Otp, C1Phone, C1Village } from '../surfaces/citizen/C1Setup';
+import C2Home from '../surfaces/citizen/C2Home';
+import C3Guidance from '../surfaces/citizen/C3Guidance';
+import A2Dashboard from '../surfaces/control/A2Dashboard';
+import A3AlertComposer from '../surfaces/control/A3AlertComposer';
 
 function NotFound() {
   const { t } = useTranslation();
@@ -26,15 +31,21 @@ export const router = createBrowserRouter([
   {
     element: <CitizenLayout />,
     children: [
-      { path: '/setup', element: p('screens.setupLanguage', 'Phase 2') },
-      { path: '/setup/phone', element: p('screens.setupPhone', 'Phase 2') },
-      { path: '/setup/otp', element: p('screens.setupOtp', 'Phase 2') },
-      { path: '/setup/village', element: p('screens.setupVillage', 'Phase 2') },
-      { path: '/home', element: p('screens.home', 'Phase 2') },
-      { path: '/guidance', element: p('screens.guidance', 'Phase 2') },
-      { path: '/shelters', element: p('screens.shelters', 'Phase 4') },
+      { path: '/setup', element: <C1Language /> },
+      { path: '/setup/phone', element: <C1Phone /> },
+      { path: '/setup/otp', element: <C1Otp /> },
+      { path: '/setup/village', element: <C1Village /> },
+      // Guests open /sos straight from setup; Phase 3 gives the SOS screen its own citizen-or-guest guard.
       { path: '/sos', element: p('screens.sos', 'Phase 3') },
-      { path: '/my-requests', element: p('screens.myRequests', 'Phase 3') },
+      {
+        element: <RequireResident />,
+        children: [
+          { path: '/home', element: <C2Home /> },
+          { path: '/guidance', element: <C3Guidance /> },
+          { path: '/shelters', element: p('screens.shelters', 'Phase 4') },
+          { path: '/my-requests', element: p('screens.myRequests', 'Phase 3') },
+        ],
+      },
     ],
   },
 
@@ -62,8 +73,10 @@ export const router = createBrowserRouter([
       {
         element: <ControlLayout />,
         children: [
-          { path: '/control', element: p('screens.dashboard', 'Phase 2–3') },
-          { path: '/control/alerts/new', element: p('screens.alertComposer', 'Phase 2') },
+          { path: '/control', element: <A2Dashboard /> },
+          { path: '/control/alerts', element: <A3AlertComposer /> },
+          { path: '/control/alerts/new', element: <A3AlertComposer /> },
+          { path: '/control/alerts/:id', element: <A3AlertComposer /> },
           { path: '/control/sos/:id', element: p('screens.sosTriage', 'Phase 3') },
           { path: '/control/shelters', element: p('screens.sheltersAdmin', 'Phase 4') },
           { path: '/control/village/:id', element: p('screens.villageTimeline', 'Phase 4') },

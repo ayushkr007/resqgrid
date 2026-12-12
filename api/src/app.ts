@@ -9,6 +9,13 @@ import { latestMigration } from './db/migrate';
 import { authenticate } from './middleware/auth';
 import { errorHandler, notFound } from './middleware/error';
 import { register, type AppContext } from './http/register';
+import { registerAuthRoutes } from './modules/auth/auth.routes';
+import { registerCitizenRoutes } from './modules/citizen/citizen.routes';
+import { registerGeoRoutes } from './modules/geo/geo.routes';
+import { registerAlertRoutes } from './modules/alerts/alerts.routes';
+import { registerAckRoutes } from './modules/acknowledgements/ack.routes';
+import { registerDashboardRoutes } from './modules/dashboard/dashboard.routes';
+import { registerShelterRoutes } from './modules/shelters/shelters.routes';
 
 export function createLogger(cfg: Config): Logger {
   return pino({ level: cfg.NODE_ENV === 'test' ? 'silent' : cfg.LOG_LEVEL });
@@ -21,7 +28,8 @@ export function createApp(deps: { db: DB; cfg: Config; log?: Logger }): Express 
 
   const app = express();
   app.disable('x-powered-by');
-  app.set('etag', 'strong'); // dashboard polling gets 304 when nothing changed
+  // GET routes set their own ETag from the data (see register.ts); polls of unchanged data get 304.
+  app.set('etag', false);
   app.use(cors({ origin: deps.cfg.CORS_ORIGIN }));
   app.use(express.json({ limit: '64kb' }));
   if (deps.cfg.NODE_ENV !== 'test') {
@@ -36,7 +44,14 @@ export function createApp(deps: { db: DB; cfg: Config; log?: Logger }): Express 
     return { dbOk: true, lastMigration: latestMigration(c.db), demoMode: c.cfg.DEMO_MODE };
   });
 
-  // Domain modules (auth, citizen, geo, alerts, …) are registered here from Phase 2.
+  registerAuthRoutes(v1, ctx);
+  registerCitizenRoutes(v1, ctx);
+  registerGeoRoutes(v1, ctx);
+  registerAlertRoutes(v1, ctx);
+  registerAckRoutes(v1, ctx);
+  registerDashboardRoutes(v1, ctx);
+  registerShelterRoutes(v1, ctx);
+  // Phase 3+: sos (register /sos/mine before /sos/:id), tasks, sync; Phase 4: shelter updates, timeline, sitrep, audit.
 
   app.use(API_PREFIX, v1);
   app.use(notFound);

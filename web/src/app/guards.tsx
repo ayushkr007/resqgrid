@@ -30,3 +30,12 @@ export function RootRedirect() {
   const s = useSession();
   return <Navigate to={homePathFor(s)} replace />;
 }
+
+/** Citizen screens after setup: a citizen or guest with a village. Otherwise back to setup. */
+export function RequireResident() {
+  const { actorKind, citizen, villageId, expiresAt } = useSession();
+  const village = citizen?.villageId ?? villageId;
+  if ((actorKind !== 'citizen' && actorKind !== 'guest') || expired(expiresAt)) return <Navigate to="/setup" replace />;
+  if (!village) return <Navigate to="/setup/village" replace />;
+  return <Outlet />;
+}

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type { Request, Response, NextFunction, Router } from 'express';
 import type { Logger } from 'pino';
 import { z } from 'zod';
@@ -76,6 +77,13 @@ export function register<K extends RouteKey>(router: Router, ctx: AppContext, ke
           throw new AppError('SERVER', `Response for ${key} does not match the contract`);
         }
         data = checked.data;
+      }
+      // GET responses carry an ETag computed from the data only (meta.ts changes every time), so a
+      // poll with an unchanged result gets 304 Not Modified. Express answers 304 when it matches.
+      if (route.method === 'GET') {
+        const tag = createHash('sha1').update(JSON.stringify(data) ?? 'null').digest('base64url');
+        res.setHeader('ETag', `"${tag}"`);
+        res.setHeader('Cache-Control', 'no-cache');
       }
       res.json(ok(data));
     } catch (e) {

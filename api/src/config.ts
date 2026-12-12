@@ -20,6 +20,12 @@ const Env = z.object({
   OTP_MAX_PER_WINDOW: z.coerce.number().int().positive().default(3),
   OTP_WINDOW_SEC: z.coerce.number().int().positive().default(600),
 
+  /** Abuse guard on the public citizen auth routes (OTP, verify, guest), per client IP. */
+  PUBLIC_AUTH_IP_LIMIT: z.coerce.number().int().positive().default(30),
+  PUBLIC_AUTH_IP_WINDOW_SEC: z.coerce.number().int().positive().default(600),
+  /** Staff login attempts per account identifier per minute. */
+  LOGIN_LIMIT_PER_MIN: z.coerce.number().int().positive().default(10),
+
   CITIZEN_TOKEN_DAYS: z.coerce.number().positive().default(30),
   GUEST_TOKEN_DAYS: z.coerce.number().positive().default(30),
   FIELD_TOKEN_DAYS: z.coerce.number().positive().default(7),

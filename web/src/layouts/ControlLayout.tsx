@@ -9,7 +9,7 @@ import { UserChip } from './UserChip';
 
 const NAV: NavItem[] = [
   { to: '/control', labelKey: 'nav.dashboard', icon: 'dashboard', end: true },
-  { to: '/control/alerts/new', labelKey: 'nav.newAlert', icon: 'megaphone' },
+  { to: '/control/alerts', labelKey: 'nav.newAlert', icon: 'megaphone' },
   { to: '/control/shelters', labelKey: 'nav.sheltersAcks', icon: 'shelter' },
   { to: `/control/village/${SEED.villageA}`, labelKey: 'nav.timeline', icon: 'clock' },
 ];

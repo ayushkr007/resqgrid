@@ -28,7 +28,7 @@
     "shelter": "Shelter",
     "registerResident": "Register resident",
     "dashboard": "Dashboard",
-    "newAlert": "New alert",
+    "newAlert": "Alerts",
     "sheltersAcks": "Shelters & acks",
     "timeline": "Timeline & SITREP"
   },
@@ -138,5 +138,226 @@
   "notFound": {
     "title": "Page not found",
     "back": "Go to start"
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "back": "Back",
+    "close": "Close",
+    "updated": "Updated {{time}}",
+    "savedCopy": "Showing saved info from {{time}}",
+    "offlineError": "Could not reach the server."
+  },
+  "severity": {
+    "advisory": "Advisory",
+    "watch": "Watch",
+    "warning": "Warning",
+    "severe": "Severe warning"
+  },
+  "profile": {
+    "general": "Everyone",
+    "fisherfolk": "Fisherfolk",
+    "farmer": "Farmer / livestock",
+    "elderly": "Elderly person",
+    "disability": "Person with disability",
+    "pregnant": "Pregnant woman",
+    "children": "Small children"
+  },
+  "phase": {
+    "before": "Before",
+    "during": "During",
+    "after": "After"
+  },
+  "setup": {
+    "step": "Step {{n}} of 4",
+    "language": {
+      "title": "Choose your language",
+      "subtitle": "You can change it any time from the top bar.",
+      "orHint": "Odia",
+      "enHint": "ଇଂରାଜୀ"
+    },
+    "phone": {
+      "title": "Your mobile number",
+      "subtitle": "We send a 6-digit code to log you in. Your number lets the control room call you back.",
+      "label": "Mobile number",
+      "hint": "10 digits, starting with 6, 7, 8 or 9",
+      "invalid": "Enter a 10-digit mobile number starting with 6, 7, 8 or 9.",
+      "send": "Send OTP",
+      "sending": "Sending…",
+      "rateLimited": "Too many requests for this number. Try again in {{min}} min."
+    },
+    "otp": {
+      "title": "Enter the code",
+      "sentTo": "Code sent to {{phone}}",
+      "label": "6-digit code",
+      "box": "Digit {{n}} of 6",
+      "demoBanner": "Demo OTP: {{code}}",
+      "demoNote": "Shown only in demo mode. In the pilot the code comes by SMS.",
+      "expiresIn": "Code expires in {{time}}",
+      "expired": "Code expired. Request a new one.",
+      "resend": "Resend code",
+      "resendIn": "Resend in {{s}} s",
+      "verify": "Verify and continue",
+      "verifying": "Checking…",
+      "changeNumber": "Change number",
+      "incomplete": "Enter all 6 digits.",
+      "noRequest": "Start again: enter your mobile number."
+    },
+    "village": {
+      "title": "Your village and household",
+      "subtitle": "This shows the right alerts, shelters and guidance for you.",
+      "search": "Search your village",
+      "searchPlaceholder": "Type a village name",
+      "noResults": "No village found. Try another spelling.",
+      "selected": "Selected",
+      "change": "Change",
+      "nameLabel": "Your name (optional)",
+      "householdTitle": "About my household (optional)",
+      "householdHint": "Tick all that apply. Only the control room sees this.",
+      "save": "Save and continue",
+      "saving": "Saving…",
+      "required": "Choose your village."
+    },
+    "install": {
+      "title": "Install ResQGrid",
+      "body": "Add it to your home screen so it opens fast, even with no network.",
+      "button": "Install app",
+      "manual": "In Chrome: menu ⋮ → Add to Home screen."
+    },
+    "guest": {
+      "button": "Emergency SOS without login",
+      "title": "Emergency SOS",
+      "body": "No login needed. Choose your village so help can reach you.",
+      "go": "Continue to SOS",
+      "going": "Opening…"
+    }
+  },
+  "home": {
+    "alert": {
+      "source": "Source: {{source}}",
+      "issued": "Issued {{time}}",
+      "validUntil": "Valid until {{time}}",
+      "ack": "I have received this",
+      "acking": "Sending…",
+      "acked": "Received ✓ {{time}}",
+      "ackFailed": "Could not send. Try again."
+    },
+    "noAlert": {
+      "title": "No active warnings",
+      "body": "There is no cyclone warning for your village right now.",
+      "checklistTitle": "Be ready",
+      "check1": "Keep documents and medicines in a waterproof bag",
+      "check2": "Save the control room and volunteer numbers",
+      "check3": "Know the way to your nearest cyclone shelter",
+      "check4": "Keep a torch, drinking water and dry food ready"
+    },
+    "whatNow": "What to do now",
+    "seeAll": "See all guidance",
+    "shelter": {
+      "title": "Nearest shelter",
+      "people": "{{n}} of {{cap}} people",
+      "verified": "Verified {{ago}}",
+      "notVerified": "Not verified recently",
+      "directions": "Directions",
+      "away": "{{d}} away",
+      "none": "No shelter listed for your village yet."
+    },
+    "guestNote": "Using ResQGrid without login.",
+    "login": "Log in"
+  },
+  "audio": {
+    "play": "Listen",
+    "soon": "Audio coming soon"
+  },
+  "guidance": {
+    "title": "What to do",
+    "empty": "No guidance yet. It appears here when a warning is published.",
+    "forHousehold": "For your household",
+    "reviewed": "Reviewed by {{name}} · {{time}}",
+    "aiReviewed": "AI-assisted draft, checked by a person"
+  },
+  "dashboard": {
+    "activeAlert": "Active alert",
+    "noAlert": "No active alert.",
+    "create": "Create an alert",
+    "published": "Published {{time}}",
+    "kpi": {
+      "ack": "Villages acknowledged",
+      "ackValue": "{{n}} / {{d}} ({{pct}}%)",
+      "sosOpen": "Open SOS requests",
+      "assign": "Median time to assign",
+      "assignValue": "{{n}} min",
+      "sheltersVerified": "Shelters verified (last 2 h)",
+      "resolved": "Requests resolved",
+      "none": "—"
+    },
+    "unack": {
+      "title": "Villages not yet acknowledged",
+      "empty": "Every village has acknowledged.",
+      "citizens": "{{n}} citizens"
+    },
+    "activity": {
+      "title": "Latest activity",
+      "empty": "No activity yet."
+    },
+    "map": "Map of villages, shelters and SOS arrives in Phase 3.",
+    "queue": "Live SOS queue arrives in Phase 3."
+  },
+  "composer": {
+    "titleNew": "New alert",
+    "titleEdit": "Alert",
+    "simulatedNote": "Every alert is a SIMULATED DRILL. This cannot be turned off.",
+    "details": "Alert details",
+    "source": "Source",
+    "sourceHint": "For example: IMD bulletin number",
+    "severity": "Severity",
+    "titleEn": "Title (English)",
+    "titleOr": "Title (Odia)",
+    "originalText": "Original warning text",
+    "issuedAt": "Issued at",
+    "expiresAt": "Valid until",
+    "targets": "Target area",
+    "targetsHint": "Ticking a block or GP selects every village in it.",
+    "targetsCount": "{{n}} villages selected",
+    "guidance": "Guidance for citizens",
+    "guidanceHint": "Short steps people can follow. Write English and Odia side by side.",
+    "addRow": "Add guidance",
+    "removeRow": "Remove",
+    "english": "English",
+    "odia": "Odia",
+    "rowTitle": "Title",
+    "rowBody": "What to do",
+    "reviewed": "Reviewed",
+    "aiDraft": "AI draft — needs review",
+    "new": "Not saved yet",
+    "saveDraft": "Save draft",
+    "saving": "Saving…",
+    "approve": "Approve",
+    "publish": "Publish",
+    "cancelAlert": "Cancel alert",
+    "cancelReason": "Why is this alert being cancelled?",
+    "confirmCancel": "Cancel alert",
+    "keep": "Keep alert",
+    "onlyCollector": "Only the Collector can approve.",
+    "needsApproval": "Publishing needs the Collector's approval first.",
+    "readOnly": "This alert is {{status}} and can no longer be edited.",
+    "done": {
+      "saved": "Saved as draft.",
+      "approved": "Approved. It can now be published.",
+      "published": "Published to the target villages.",
+      "cancelled": "Alert cancelled."
+    },
+    "history": "Alert history",
+    "historyEmpty": "No alerts yet.",
+    "errors": {
+      "required": "Fill in this field.",
+      "targets": "Choose at least one village.",
+      "expiry": "Must be after the issue time.",
+      "fix": "Please fix the highlighted fields."
+    },
+    "phase": "Phase",
+    "profile": "Who it is for"
   }
 }

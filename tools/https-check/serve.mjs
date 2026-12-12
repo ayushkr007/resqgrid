@@ -49,8 +49,36 @@ const lanIps = Object.values(networkInterfaces())
   .map((a) => a.address);
 
 const haveCerts = existsSync(join(CERTS, 'server.crt')) && existsSync(join(CERTS, 'server.key'));
+// HTTP_ONLY=1: plain HTTP on PORT, and the CA certificate is offered at /ca on the SAME port.
+// Use this when the network only lets one port through (download the certificate first, then
+// restart without HTTP_ONLY for the HTTPS check).
+const httpOnly = process.env.HTTP_ONLY === '1';
 
-if (haveCerts) {
+if (httpOnly && haveCerts) {
+  const caCert = readFileSync(join(CERTS, 'resqgrid-ca.crt'));
+  createHttp((req, res) => {
+    const path = new URL(req.url ?? '/', 'http://x').pathname;
+    if (path === '/resqgrid-ca.crt') {
+      res.writeHead(200, { 'Content-Type': 'application/x-x509-ca-cert', 'Content-Disposition': 'attachment; filename="resqgrid-ca.crt"' });
+      res.end(caCert);
+      return;
+    }
+    if (path === '/ca') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>ResQGrid certificate</title>
+<body style="font-family:system-ui,sans-serif;padding:16px;max-width:520px;margin:auto">
+<h1 style="font-size:20px">ResQGrid demo certificate</h1>
+<p>Install once so this phone trusts the demo laptop's HTTPS. Works only for private Wi-Fi addresses and localhost. Remove after the hackathon.</p>
+<p><a href="/resqgrid-ca.crt" style="display:block;padding:14px;background:#0B1530;color:#fff;border-radius:12px;text-align:center;text-decoration:none;font-weight:600">Download certificate</a></p>
+<p>Then: Settings → search "CA certificate" → install resqgrid-ca.crt.</p></body>`);
+      return;
+    }
+    serveCheckPage(req, res);
+  }).listen(PORT, '0.0.0.0');
+  console.log(`\nResQGrid phone check — plain HTTP on port ${PORT} (certificate download mode)\n`);
+  for (const ip of lanIps) console.log(`  Phone: http://${ip}:${PORT}/ca   ← download and install the certificate`);
+  console.log('\nAfter installing, stop this (Ctrl+C) and run `npm run https-check` for the HTTPS check.\n');
+} else if (haveCerts) {
   createHttps({ cert: readFileSync(join(CERTS, 'server.crt')), key: readFileSync(join(CERTS, 'server.key')) }, serveCheckPage)
     .listen(PORT, '0.0.0.0');
 
