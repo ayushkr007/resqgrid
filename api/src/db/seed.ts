@@ -1,5 +1,4 @@
 // `npm run seed -w api`: wipes the demo database and loads fresh demo data.
-import { existsSync, rmSync } from 'node:fs';
 import { DEMO_STAFF_ACCOUNTS, DEMO_CITIZEN_PHONES } from '@resqgrid/contracts';
 import { config } from '../config';
 import { openDb } from './connection';
@@ -13,12 +12,17 @@ if (cfg.NODE_ENV === 'production') {
 }
 
 const path = cfg.DATABASE_URL;
-if (path !== ':memory:') {
-  for (const f of [path, `${path}-wal`, `${path}-shm`]) if (existsSync(f)) rmSync(f);
-}
-
 const db = openDb(path);
 migrate(db, console.log);
+
+// Empty every table inside the SAME file instead of deleting the file. A running API keeps the
+// file open; if the file were deleted and recreated, the API would go on serving the old data.
+const tables = (db.prepare(
+  "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name <> 'schema_migrations'",
+).all() as { name: string }[]).map((t) => t.name);
+db.pragma('foreign_keys = OFF');
+db.transaction(() => { for (const t of tables) db.prepare(`DELETE FROM "${t}"`).run(); })();
+db.pragma('foreign_keys = ON');
 const summary = seedDemo(db, { bcryptCost: cfg.BCRYPT_COST });
 db.close();
 

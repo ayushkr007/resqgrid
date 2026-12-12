@@ -13,7 +13,7 @@ One installable app with three surfaces:
 
 Stack (slide 7, unchanged): React + Vite, Tailwind CSS, Node.js + Express, SQLite, PWA + Service Workers, IndexedDB, Leaflet.
 
-> **Status:** Phases 0–5 done. IC-4 (full demo, 46 checks) passed on 12 Dec 2026. **Feature freeze is on:** from here only crash fixes, contract-parse fixes, broken demo-flow fixes, copy/typo fixes and CSS fixes that don't change logic.
+> **Status:** Phases 0–6 done (12 Dec 2026): 326 automated tests, test matrix PASS 40 / 0 FAIL, UI audit 0 issues, offline SOS checked on a real phone. **Feature freeze is on.** Phase 7 (demo and pitch) is in progress.
 
 ## Plans
 
@@ -94,6 +94,21 @@ Full target structure: plan doc section 17.
 - Messages in the team channel use three types only: `CONTRACT-CHANGE`, `BLOCKED`, `CHECKPOINT`.
 - Never commit `.env`, the database file, or real phone numbers.
 
+## Demo day
+
+- **Stage script, recovery steps, backup video:** [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md)
+- **Judges' questions:** [docs/JUDGES-QA.md](docs/JUDGES-QA.md)
+- **Deck changes and app screenshots:** [docs/DECK-UPDATES.md](docs/DECK-UPDATES.md), `docs/deck-assets/`
+
+```bash
+npm run demo:reset   # fresh demo data + pre-stage check; must end with READY FOR THE DEMO
+npm run demo:check   # the check only
+```
+
+The reset works while the API is running: it empties the database file in place, so the API sees the fresh data at once.
+
+Phase 6 reports: [TEST-MATRIX](docs/TEST-MATRIX.md) · [SECURITY-REVIEW](docs/SECURITY-REVIEW.md) · [UI-AUDIT](docs/UI-AUDIT.md) · Odia review sheet `docs/odia-review.csv`.
+
 ## Demo checks (run before every rehearsal)
 
 With a fresh seed (`npm run seed`), the API on :4000, and the built app served (`cd web && npm run build && VITE_HTTPS=false npx vite preview --port 5185`):
@@ -105,11 +120,25 @@ BASE=http://localhost:5185 OUT=/tmp node tools/qa/checkpoint-ic4-tail.mjs   # st
 node tools/qa/stale-sw-check.mjs                                             # offline still works over an old service worker
 ```
 
-Each prints PASS/FAIL per check and exits 1 on any failure.
+Each prints PASS/FAIL per check and exits 1 on any failure. They change the demo data, so run `npm run demo:reset` afterwards.
 
 ## AI guidance draft (optional)
 
 Off by default (`AI_PROVIDER=none`): pre-written guidance is used. To turn it on, put `AI_PROVIDER=anthropic` and `AI_API_KEY=<your key>` in `api/.env` (never commit it), restart the API, then check once with `cd api && npx tsx --env-file-if-exists=.env scripts/ai-smoke.ts`. Drafts use `claude-opus-5-5` with server-side refusal fallback; every AI line must be reviewed by a person before the Collector can approve.
+
+## Demo accounts
+
+| Who | Login | Password / code |
+| --- | --- | --- |
+| Collector · Puri | `collector@demo` | `demo123` |
+| DEOC Officer · Puri | `deoc@demo` | `demo123` |
+| Block Officer · Brahmagiri | `block@demo` | `demo123` |
+| Volunteer · Arakhakuda | `volunteer@demo` | `demo123` |
+| Shelter Manager · Arakhakuda | `shelter@demo` | `demo123` |
+| Returning citizen | `9000000001` | OTP shown on screen (demo mode) |
+| New citizen (live sign-up) | `9000000002` | OTP shown on screen (demo mode) |
+
+The control-room login page also has a **Demo quick switch** for these accounts. Demo database only; never use these in a real deployment.
 
 ## Safety disclaimer
 

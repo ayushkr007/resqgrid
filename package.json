@@ -2,7 +2,7 @@
   "name": "resqgrid",
   "version": "0.1.0",
   "private": true,
-  "description": "ResQGrid v1 — offline-first cyclone preparedness and community response PWA (Innovate Odisha 3.0, Toofan-Ready Odisha)",
+  "description": "ResQGrid v1 \u2014 offline-first cyclone preparedness and community response PWA (Innovate Odisha 3.0, Toofan-Ready Odisha)",
   "workspaces": [
     "packages/*",
     "api",
@@ -17,6 +17,8 @@
     "check": "npm run check --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "seed": "npm run seed -w api",
-    "https-check": "node tools/https-check/serve.mjs"
+    "https-check": "node tools/https-check/serve.mjs",
+    "demo:check": "node tools/demo/preflight.mjs",
+    "demo:reset": "node tools/demo/preflight.mjs --reset"
   }
 }

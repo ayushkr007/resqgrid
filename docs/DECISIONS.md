@@ -37,3 +37,5 @@ Decisions are final unless the whole team agrees to change them. Add new ones at
 | D15 | Odia audio | Recorded file if `audioUrl` is set, else the phone's own voice for that language, else "No Odia voice on this phone" | No paid text-to-speech service; works offline with recorded files. |
 | D16 | Map tile preloading | Cut | Risky and not needed for the demo; markers and lists work offline. |
 | D17 | Feature freeze | From IC-4 (12 Dec 2026) | Only crash, contract-parse, demo-flow, copy and CSS fixes after this. |
+| D18 | Demo reset | `npm run seed` empties the database file in place instead of deleting it; `npm run demo:reset` / `demo:check` added | A running API kept the deleted file open and went on serving old data after a reset. Found on 12 Dec 2026 before rehearsal. |
+| D19 | Citizen logout | Not added (feature freeze). For the live sign-up, use a Chrome Incognito tab on the phone | Shared family phones should stay logged in for offline use. |
