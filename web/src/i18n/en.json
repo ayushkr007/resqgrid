@@ -1,0 +1,142 @@
+{
+  "app": {
+    "name": "ResQGrid",
+    "tagline": "Cyclone preparedness and response"
+  },
+  "drill": {
+    "banner": "SIMULATED DRILL — not a real government alert"
+  },
+  "lang": {
+    "label": "Language",
+    "or": "ଓଡ଼ିଆ",
+    "en": "EN"
+  },
+  "net": {
+    "online": "Online",
+    "offline": "Offline — showing saved info",
+    "syncing_one": "Syncing {{count}} item…",
+    "syncing_other": "Syncing {{count}} items…",
+    "lastSynced": "last synced {{time}}"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "home": "Home",
+    "guidance": "Guidance",
+    "shelters": "Shelters",
+    "myRequests": "My requests",
+    "tasks": "Tasks",
+    "shelter": "Shelter",
+    "registerResident": "Register resident",
+    "dashboard": "Dashboard",
+    "newAlert": "New alert",
+    "sheltersAcks": "Shelters & acks",
+    "timeline": "Timeline & SITREP"
+  },
+  "status": {
+    "sos": {
+      "received": "Received",
+      "verified": "Verified",
+      "assigned": "Assigned",
+      "in_progress": "In progress",
+      "resolved": "Resolved",
+      "escalated": "Escalated",
+      "duplicate": "Duplicate"
+    },
+    "task": {
+      "assigned": "Assigned",
+      "accepted": "Accepted",
+      "on_the_way": "On the way",
+      "reached": "Reached",
+      "resolved": "Resolved",
+      "needs_help": "Needs help",
+      "escalated": "Escalated"
+    },
+    "shelter": {
+      "ready": "Ready",
+      "filling": "Filling",
+      "full": "Full",
+      "stale": "Not verified recently"
+    },
+    "alert": {
+      "draft": "Draft",
+      "approved": "Approved",
+      "published": "Published",
+      "cancelled": "Cancelled",
+      "superseded": "Superseded"
+    },
+    "ack": {
+      "acknowledged": "Acknowledged",
+      "citizens_only": "Citizens only",
+      "pending": "No response"
+    },
+    "pending_sync": "Pending Sync"
+  },
+  "pendingSync": {
+    "badge": "Pending Sync",
+    "hint": "Saved on this phone. Will be sent when the network returns."
+  },
+  "sos": {
+    "button": "SOS — Need help"
+  },
+  "placeholder": {
+    "phase": "This screen is built in {{phase}}.",
+    "sosSlot": "SOS button arrives in Phase 3."
+  },
+  "screens": {
+    "setupLanguage": "Choose language",
+    "setupPhone": "Mobile number",
+    "setupOtp": "Enter OTP",
+    "setupVillage": "Village and household",
+    "home": "Home",
+    "guidance": "What to do",
+    "shelters": "Shelters",
+    "sos": "Send SOS",
+    "myRequests": "My requests",
+    "fieldHome": "My tasks",
+    "taskDetail": "Task",
+    "shelterUpdate": "Shelter update",
+    "registerResident": "Register a resident",
+    "controlLogin": "Staff login",
+    "dashboard": "DEOC dashboard",
+    "alertComposer": "New alert",
+    "sosTriage": "SOS triage",
+    "sheltersAdmin": "Shelters & acknowledgements",
+    "villageTimeline": "Village timeline & SITREP"
+  },
+  "login": {
+    "title": "Staff login",
+    "subtitle": "Control room and field teams",
+    "identifier": "Account ID",
+    "identifierHint": "For example deoc@demo",
+    "password": "Password",
+    "submit": "Log in",
+    "submitting": "Logging in…",
+    "quickSwitch": "Demo quick switch",
+    "quickSwitchHint": "Demo mode only. One tap logs in as this account.",
+    "citizenLink": "Are you a resident? Open the citizen app",
+    "errors": {
+      "required": "Enter your account ID and password.",
+      "failed": "Login failed. Check your details and try again."
+    }
+  },
+  "user": {
+    "signedInAs": "Signed in as",
+    "switch": "Switch account",
+    "logout": "Log out",
+    "role": {
+      "collector": "Collector",
+      "deoc_officer": "DEOC Officer",
+      "block_officer": "Block Officer",
+      "volunteer": "Volunteer",
+      "shelter_manager": "Shelter Manager"
+    }
+  },
+  "error": {
+    "generic": "Something went wrong.",
+    "retry": "Try again"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Go to start"
+  }
+}

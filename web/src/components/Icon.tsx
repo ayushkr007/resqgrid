@@ -1,0 +1,44 @@
+/** Inline stroke icons (no icon library). Decorative by default; pass `label` when an icon stands alone. */
+const PATHS = {
+  home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+  book: 'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7',
+  shelter: 'M3 21V10l9-7 9 7v11M9 21v-6h6v6',
+  list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
+  alert: 'M12 3l10 18H2zM12 10v5M12 18h.01',
+  wifi: 'M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01',
+  wifiOff: 'M2 9a15 15 0 015-3M22 9a15 15 0 00-9-3.9M5 12.5a10 10 0 014-2.4M19 12.5a10 10 0 00-2-1.4M8.5 16a5 5 0 017 0M12 19.5h.01M3 3l18 18',
+  sync: 'M20 11a8 8 0 00-14.9-4M4 4v4h4M4 13a8 8 0 0014.9 4M20 20v-4h-4',
+  globe: 'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18',
+  dashboard: 'M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z',
+  megaphone: 'M3 10v4h4l8 5V5L7 10zM19 9a4 4 0 010 6',
+  clock: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 3',
+  tasks: 'M9 6h12M9 12h12M9 18h12M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17',
+  user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',
+  userPlus: 'M10 12a4 4 0 100-8 4 4 0 000 8zM2 21a8 8 0 0116 0M19 8v6M16 11h6',
+  logout: 'M15 4h4v16h-4M10 17l5-5-5-5M15 12H3',
+  swap: 'M7 7h13l-4-4M17 17H4l4 4',
+  cloudUp: 'M7 18a5 5 0 01-.6-10A7 7 0 0120 9a4 4 0 01-1 9M12 12v8M9 15l3-3 3 3',
+  key: 'M14 7a4 4 0 11-3.9 5H3v4h3v-2h2v2h2.1A4 4 0 0114 7z',
+} as const;
+
+export type IconName = keyof typeof PATHS;
+
+export function Icon({ name, className = 'h-5 w-5', label }: { name: IconName; className?: string; label?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      focusable="false"
+    >
+      <path d={PATHS[name]} />
+    </svg>
+  );
+}

@@ -20,3 +20,11 @@ Decisions are final unless the whole team agrees to change them. Add new ones at
 - [ ] Second Puri village name and coordinates (QA owner)
 - [ ] AI provider and model for D3 (decide in Phase 5; needs an API key in `api/.env`, never committed)
 - [ ] Control-room phone number for the SMS fallback button (`VITE_SMS_FALLBACK_NUMBER`)
+
+## Added in Phase 1 (2026-12-12)
+
+| # | Decision | Chosen | Why |
+| --- | --- | --- | --- |
+| D11 | Library versions | zod 4, react-router 7 (package `react-router`), i18next 27 instead of zod 3 / react-router-dom 6 / i18next 23 from the v1.0 plan | The older versions have published security advisories; no code depended on them yet. 0 production vulnerabilities after the change. |
+| D12 | Alert lifecycle | `draft → approved → published` (plus `cancelled`, `superseded`) | Makes the Collector-approval step visible and enforceable; publish is refused until approved. |
+| D13 | Mock vs offline service worker | MSW (mock mode) and the PWA service worker never run together; the offline worker is active only in a production build with `VITE_API_MODE=live` | Both need scope `/` and would replace each other. |

@@ -1,0 +1,145 @@
+{
+  "_meta": {
+    "odiaReview": "pending native-speaker review"
+  },
+  "app": {
+    "name": "ResQGrid",
+    "tagline": "ବାତ୍ୟା ପ୍ରସ୍ତୁତି ଓ ସହାୟତା"
+  },
+  "drill": {
+    "banner": "ଅଭ୍ୟାସ ଡ୍ରିଲ — ପ୍ରକୃତ ସରକାରୀ ଚେତାବନୀ ନୁହେଁ"
+  },
+  "lang": {
+    "label": "ଭାଷା",
+    "or": "ଓଡ଼ିଆ",
+    "en": "EN"
+  },
+  "net": {
+    "online": "ଅନଲାଇନ",
+    "offline": "ଅଫଲାଇନ — ସଞ୍ଚିତ ତଥ୍ୟ ଦେଖାଉଛି",
+    "syncing_one": "{{count}}ଟି ପଠାଯାଉଛି…",
+    "syncing_other": "{{count}}ଟି ପଠାଯାଉଛି…",
+    "lastSynced": "ଶେଷ ଥର {{time}}ରେ ପଠାଗଲା"
+  },
+  "nav": {
+    "main": "ମୁଖ୍ୟ ମେନୁ",
+    "home": "ମୂଳ ପୃଷ୍ଠା",
+    "guidance": "ନିର୍ଦ୍ଦେଶ",
+    "shelters": "ଆଶ୍ରୟସ୍ଥଳୀ",
+    "myRequests": "ମୋ ଅନୁରୋଧ",
+    "tasks": "କାର୍ଯ୍ୟ",
+    "shelter": "ଆଶ୍ରୟସ୍ଥଳୀ",
+    "registerResident": "ବାସିନ୍ଦା ପଞ୍ଜୀକରଣ",
+    "dashboard": "ଡ୍ୟାସବୋର୍ଡ",
+    "newAlert": "ନୂଆ ଚେତାବନୀ",
+    "sheltersAcks": "ଆଶ୍ରୟସ୍ଥଳୀ ଓ ସ୍ୱୀକୃତି",
+    "timeline": "ସମୟରେଖା ଓ SITREP"
+  },
+  "status": {
+    "sos": {
+      "received": "ମିଳିଛି",
+      "verified": "ଯାଞ୍ଚ ହୋଇଛି",
+      "assigned": "ଦାୟିତ୍ୱ ଦିଆଯାଇଛି",
+      "in_progress": "କାମ ଚାଲିଛି",
+      "resolved": "ସମାଧାନ ହୋଇଛି",
+      "escalated": "ଉପରକୁ ପଠାଯାଇଛି",
+      "duplicate": "ପୁନରାବୃତ୍ତି"
+    },
+    "task": {
+      "assigned": "ଦାୟିତ୍ୱ ଦିଆଯାଇଛି",
+      "accepted": "ଗ୍ରହଣ କରାଯାଇଛି",
+      "on_the_way": "ବାଟରେ ଅଛି",
+      "reached": "ପହଞ୍ଚିଛି",
+      "resolved": "ସମାଧାନ ହୋଇଛି",
+      "needs_help": "ଅଧିକ ସାହାଯ୍ୟ ଦରକାର",
+      "escalated": "ଉପରକୁ ପଠାଯାଇଛି"
+    },
+    "shelter": {
+      "ready": "ପ୍ରସ୍ତୁତ",
+      "filling": "ଭରୁଛି",
+      "full": "ପୂର୍ଣ୍ଣ",
+      "stale": "ନିକଟରେ ଯାଞ୍ଚ ହୋଇନାହିଁ"
+    },
+    "alert": {
+      "draft": "ଡ୍ରାଫ୍ଟ",
+      "approved": "ଅନୁମୋଦିତ",
+      "published": "ପ୍ରକାଶିତ",
+      "cancelled": "ବାତିଲ",
+      "superseded": "ବଦଳାଯାଇଛି"
+    },
+    "ack": {
+      "acknowledged": "ସ୍ୱୀକାର କରାଯାଇଛି",
+      "citizens_only": "କେବଳ ନାଗରିକ",
+      "pending": "ଉତ୍ତର ନାହିଁ"
+    },
+    "pending_sync": "ପଠାଯିବା ବାକି"
+  },
+  "pendingSync": {
+    "badge": "ପଠାଯିବା ବାକି",
+    "hint": "ଏହି ଫୋନରେ ସଞ୍ଚିତ। ନେଟୱର୍କ ଫେରିଲେ ପଠାଯିବ।"
+  },
+  "sos": {
+    "button": "SOS — ସାହାଯ୍ୟ ଦରକାର"
+  },
+  "placeholder": {
+    "phase": "ଏହି ପୃଷ୍ଠା {{phase}} ରେ ତିଆରି ହେବ।",
+    "sosSlot": "SOS ବଟନ Phase 3 ରେ ଆସିବ।"
+  },
+  "screens": {
+    "setupLanguage": "ଭାଷା ବାଛନ୍ତୁ",
+    "setupPhone": "ମୋବାଇଲ ନମ୍ବର",
+    "setupOtp": "OTP ଦିଅନ୍ତୁ",
+    "setupVillage": "ଗ୍ରାମ ଓ ପରିବାର",
+    "home": "ମୂଳ ପୃଷ୍ଠା",
+    "guidance": "କ'ଣ କରିବେ",
+    "shelters": "ଆଶ୍ରୟସ୍ଥଳୀ",
+    "sos": "SOS ପଠାନ୍ତୁ",
+    "myRequests": "ମୋ ଅନୁରୋଧ",
+    "fieldHome": "ମୋ କାର୍ଯ୍ୟ",
+    "taskDetail": "କାର୍ଯ୍ୟ",
+    "shelterUpdate": "ଆଶ୍ରୟସ୍ଥଳୀ ଅପଡେଟ",
+    "registerResident": "ବାସିନ୍ଦା ପଞ୍ଜୀକରଣ",
+    "controlLogin": "କର୍ମଚାରୀ ଲଗଇନ",
+    "dashboard": "DEOC ଡ୍ୟାସବୋର୍ଡ",
+    "alertComposer": "ନୂଆ ଚେତାବନୀ",
+    "sosTriage": "SOS ଯାଞ୍ଚ",
+    "sheltersAdmin": "ଆଶ୍ରୟସ୍ଥଳୀ ଓ ସ୍ୱୀକୃତି",
+    "villageTimeline": "ଗ୍ରାମ ସମୟରେଖା ଓ SITREP"
+  },
+  "login": {
+    "title": "କର୍ମଚାରୀ ଲଗଇନ",
+    "subtitle": "ନିୟନ୍ତ୍ରଣ କକ୍ଷ ଓ ଫିଲ୍ଡ ଦଳ",
+    "identifier": "ଆକାଉଣ୍ଟ ID",
+    "identifierHint": "ଉଦାହରଣ: deoc@demo",
+    "password": "ପାସୱାର୍ଡ",
+    "submit": "ଲଗଇନ କରନ୍ତୁ",
+    "submitting": "ଲଗଇନ ହେଉଛି…",
+    "quickSwitch": "ଡେମୋ କ୍ୱିକ ସୁଇଚ",
+    "quickSwitchHint": "କେବଳ ଡେମୋ ମୋଡ। ଗୋଟିଏ ଟ୍ୟାପରେ ଏହି ଆକାଉଣ୍ଟରେ ଲଗଇନ।",
+    "citizenLink": "ଆପଣ ବାସିନ୍ଦା କି? ନାଗରିକ ଆପ ଖୋଲନ୍ତୁ",
+    "errors": {
+      "required": "ଆକାଉଣ୍ଟ ID ଓ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ।",
+      "failed": "ଲଗଇନ ହେଲା ନାହିଁ। ବିବରଣୀ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+    }
+  },
+  "user": {
+    "signedInAs": "ଲଗଇନ:",
+    "switch": "ଆକାଉଣ୍ଟ ବଦଳାନ୍ତୁ",
+    "logout": "ଲଗଆଉଟ",
+    "role": {
+      "collector": "କଲେକ୍ଟର",
+      "deoc_officer": "DEOC ଅଧିକାରୀ",
+      "block_officer": "ବ୍ଲକ ଅଧିକାରୀ",
+      "volunteer": "ସ୍ୱେଚ୍ଛାସେବୀ",
+      "shelter_manager": "ଆଶ୍ରୟସ୍ଥଳୀ ପରିଚାଳକ"
+    }
+  },
+  "error": {
+    "generic": "କିଛି ଭୁଲ ହେଲା।",
+    "retry": "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
+  },
+  "notFound": {
+    "title": "ପୃଷ୍ଠା ମିଳିଲା ନାହିଁ",
+    "back": "ଆରମ୍ଭକୁ ଯାଆନ୍ତୁ"
+  }
+}
