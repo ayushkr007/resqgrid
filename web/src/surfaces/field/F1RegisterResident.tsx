@@ -63,8 +63,8 @@ export default function F1RegisterResident() {
     return (
       <div className="space-y-3">
         <p role="status" className="flex items-start gap-2 rounded-2xl bg-[#DDF3E4] p-4 font-semibold text-[#14652F]">
-          <Icon name="check" className="mt-0.5 shrink-0" />
-          {t('field.register.done', { name: done.name ?? '', phone: done.phoneMasked })}
+          <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0" />
+          <span className="min-w-0 flex-1">{t('field.register.done', { name: done.name ?? '', phone: done.phoneMasked })}</span>
         </p>
         <button type="button" onClick={again} className={`${btn.primary} w-full`}>
           <Icon name="userPlus" />{t('field.register.another')}

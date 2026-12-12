@@ -103,3 +103,18 @@ describe('My requests merge', () => {
     expect(mergeRequests([{ req: req('a', 1), item: { ...out('a', 'failed'), lastError: 'Village not found' } }], [])[0]).toMatchObject({ local: 'failed', lastError: 'Village not found' });
   });
 });
+
+import { hasSize } from '../components/Icon';
+describe('Icon size guard', () => {
+  it('keeps the default size when no size class is given', () => {
+    expect(hasSize('')).toBe(false);
+    expect(hasSize('mt-0.5 shrink-0')).toBe(false);
+    expect(hasSize('text-green')).toBe(false);
+  });
+  it('respects explicit sizes', () => {
+    expect(hasSize('h-4 w-4')).toBe(true);
+    expect(hasSize('mt-1 h-3.5 w-3.5 shrink-0')).toBe(true);
+    expect(hasSize('size-6')).toBe(true);
+    expect(hasSize('md:h-6 md:w-6')).toBe(true);
+  });
+});

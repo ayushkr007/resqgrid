@@ -36,7 +36,15 @@ const PATHS = {
 
 export type IconName = keyof typeof PATHS;
 
-export function Icon({ name, className = 'h-5 w-5', label }: { name: IconName; className?: string; label?: string }) {
+/** True when the classes already set a size (h-*, w-* or size-*, incl. responsive variants like md:h-6). */
+export function hasSize(className: string): boolean {
+  return /(^|\s)([a-z0-9]+:)*(h|w|size)-/.test(className);
+}
+
+export function Icon({ name, className = '', label }: { name: IconName; className?: string; label?: string }) {
+  // An SVG with no width/height grows to fill its container, so always keep the 20 px default
+  // unless the caller gives a size. (A class like "text-green" alone must not drop the size.)
+  const cls = hasSize(className) ? className : `h-5 w-5 ${className}`.trim();
   return (
     <svg
       viewBox="0 0 24 24"
@@ -45,7 +53,7 @@ export function Icon({ name, className = 'h-5 w-5', label }: { name: IconName; c
       strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={className}
+      className={cls}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}

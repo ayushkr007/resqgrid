@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResQGrid diagnostics</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #F2F4F8; color: #0B1530; }
+    header { background: #0B1530; color: #fff; padding: 14px 16px; font-weight: 700; }
+    main { padding: 12px 16px; }
+    .row { background: #fff; border: 1px solid #D9DEE8; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 14px; word-break: break-all; }
+    .k { font-weight: 700; display: block; margin-bottom: 2px; }
+    .ok { color: #1B7F3B; } .bad { color: #C62828; }
+    button { min-height: 48px; width: 100%; border: 0; border-radius: 10px; background: #0B1530; color: #fff; font-size: 15px; font-weight: 600; margin-top: 8px; }
+    button.danger { background: #C62828; }
+  </style>
+</head>
+<body>
+  <header>ResQGrid — offline diagnostics</header>
+  <main>
+    <div id="out"></div>
+    <button id="refresh" type="button">Refresh</button>
+    <button id="reset" type="button" class="danger">Remove all workers and caches, then reload the app</button>
+  </main>
+  <script>
+    const out = document.getElementById('out');
+    function row(k, v, good) {
+      const d = document.createElement('div'); d.className = 'row';
+      const s = document.createElement('span'); s.className = 'k'; s.textContent = k;
+      const val = document.createElement('span'); val.textContent = v;
+      if (good === true) val.className = 'ok'; if (good === false) val.className = 'bad';
+      d.append(s, val); out.appendChild(d);
+    }
+    async function run() {
+      out.textContent = '';
+      row('Page', location.href);
+      row('Secure context', String(window.isSecureContext), window.isSecureContext);
+      row('Online', String(navigator.onLine));
+      row('User agent', navigator.userAgent);
+      if (!('serviceWorker' in navigator)) { row('Service worker API', 'missing', false); return; }
+      const c = navigator.serviceWorker.controller;
+      row('Controlling worker', c ? c.scriptURL + ' (' + c.state + ')' : 'none', !!c);
+      const regs = await navigator.serviceWorker.getRegistrations();
+      row('Registrations', String(regs.length));
+      regs.forEach((r, i) => row('Registration ' + (i + 1),
+        'scope ' + r.scope +
+        ' | active: ' + (r.active ? r.active.scriptURL + ' ' + r.active.state : 'none') +
+        ' | waiting: ' + (r.waiting ? r.waiting.state : 'none') +
+        ' | installing: ' + (r.installing ? r.installing.state : 'none')));
+      const keys = await caches.keys();
+      row('Caches', keys.join(', ') || 'none', keys.some((k) => k.startsWith('workbox-precache')));
+      for (const k of keys.filter((k) => k.startsWith('workbox-precache'))) {
+        const reqs = await (await caches.open(k)).keys();
+        row('Precache entries', reqs.length + ' — index.html cached: ' + reqs.some((r) => r.url.includes('index.html')), reqs.some((r) => r.url.includes('index.html')));
+      }
+      try { const s = JSON.parse(localStorage.getItem('resqgrid-session') || '{}'); row('Session', (s.state && s.state.actorKind) || 'none'); } catch (e) { row('Session', 'unreadable'); }
+    }
+    document.getElementById('refresh').onclick = run;
+    document.getElementById('reset').onclick = async () => {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+      for (const k of await caches.keys()) await caches.delete(k);
+      location.href = '/';
+    };
+    run().catch((e) => row('Error', String(e), false));
+  </script>
+</body>
+</html>
