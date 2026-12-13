@@ -5,7 +5,7 @@
   "buildCommand": "npm run build -w web",
   "outputDirectory": "web/dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://resqgrid-api.onrender.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://resqgrid-api-teu5.onrender.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
