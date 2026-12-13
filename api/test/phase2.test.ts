@@ -35,8 +35,8 @@ const auth = (t: string) => ({ Authorization: `Bearer ${t}` });
 const device = (t: string, d = DEVICE_A) => ({ Authorization: `Bearer ${t}`, 'X-Device-Id': d });
 
 async function approveAndPublish(app: Express, alertId = SEED.alertDraft) {
-  const collector = await staffToken(app, 'collector@demo');
-  const deoc = await staffToken(app, 'deoc@demo');
+  const collector = await staffToken(app, 'deo@demo');
+  const deoc = await staffToken(app, 'deocop@demo');
   expect((await request(app).post(`${BASE}/alerts/${alertId}/approve`).set(auth(collector))).status).toBe(200);
   const pub = await request(app).post(`${BASE}/alerts/${alertId}/publish`).set(auth(deoc));
   expect(pub.status, JSON.stringify(pub.body)).toBe(200);
@@ -56,14 +56,14 @@ async function citizenLogin(app: Express, phone = '9000000001', deviceId = DEVIC
 describe('staff login', () => {
   it('logs in with the right password and returns the area name', async () => {
     const { app } = setup();
-    const res = await request(app).post(`${BASE}/auth/login`).send({ identifier: 'deoc@demo', password: 'demo123' });
+    const res = await request(app).post(`${BASE}/auth/login`).send({ identifier: 'deocop@demo', password: 'demo123' });
     const d = data('login', res) as { user: { role: string; jurisdiction: { name: string } } };
     expect(d.user.role).toBe('deoc_officer');
     expect(d.user.jurisdiction.name).toBe('Puri');
   });
   it('gives the same message for a wrong password and an unknown account', async () => {
     const { app } = setup();
-    const a = await request(app).post(`${BASE}/auth/login`).send({ identifier: 'deoc@demo', password: 'wrong-pass' });
+    const a = await request(app).post(`${BASE}/auth/login`).send({ identifier: 'deocop@demo', password: 'wrong-pass' });
     const b = await request(app).post(`${BASE}/auth/login`).send({ identifier: 'nobody@demo', password: 'wrong-pass' });
     expect(a.status).toBe(401);
     expect(errOf(a).message).toBe('Wrong account or password');
@@ -71,8 +71,8 @@ describe('staff login', () => {
   });
   it('rate-limits repeated attempts on one account', async () => {
     const { app } = setup({ LOGIN_LIMIT_PER_MIN: '3' });
-    for (let i = 0; i < 3; i++) await request(app).post(`${BASE}/auth/login`).send({ identifier: 'deoc@demo', password: 'wrong-pass' });
-    const res = await request(app).post(`${BASE}/auth/login`).send({ identifier: 'deoc@demo', password: 'demo123' });
+    for (let i = 0; i < 3; i++) await request(app).post(`${BASE}/auth/login`).send({ identifier: 'deocop@demo', password: 'wrong-pass' });
+    const res = await request(app).post(`${BASE}/auth/login`).send({ identifier: 'deocop@demo', password: 'demo123' });
     expect(res.status).toBe(429);
     expect(errOf(res).code).toBe('RATE_LIMIT');
     expect(errOf(res).retryAfterSec).toBeGreaterThan(0);
@@ -237,7 +237,7 @@ describe('alert lifecycle', () => {
     const block = await staffToken(app, 'block@demo');
     expect((await request(app).post(`${BASE}/alerts`).set(auth(block)).send(newAlert())).status).toBe(403);
 
-    const deoc = await staffToken(app, 'deoc@demo');
+    const deoc = await staffToken(app, 'deocop@demo');
     expect((await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/approve`).set(auth(deoc))).status).toBe(403);
 
     const early = await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/publish`).set(auth(deoc));
@@ -246,8 +246,8 @@ describe('alert lifecycle', () => {
   });
 
   it('draft → approved → published → cancelled, with names and audit', async () => {
-    const collector = await staffToken(app, 'collector@demo');
-    const deoc = await staffToken(app, 'deoc@demo');
+    const collector = await staffToken(app, 'deo@demo');
+    const deoc = await staffToken(app, 'deocop@demo');
     const created = data('createAlert', await request(app).post(`${BASE}/alerts`).set(auth(deoc)).send(newAlert())) as
       { id: string; status: string; createdBy: string; demoSimulated: boolean; guidance: { reviewedBy: string; aiDrafted: boolean }[] };
     expect(created.status).toBe('draft');
@@ -283,7 +283,7 @@ describe('alert lifecycle', () => {
   });
 
   it('unreviewed AI-drafted guidance blocks approval until reviewed', async () => {
-    const collector = await staffToken(app, 'collector@demo');
+    const collector = await staffToken(app, 'deo@demo');
     db.prepare("UPDATE guidance_items SET ai_drafted = 1, reviewed_by = NULL, reviewed_at = NULL WHERE id = 'gdn-1'").run();
     const blocked = await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/approve`).set(auth(collector));
     expect(blocked.status).toBe(409);
@@ -303,7 +303,7 @@ describe('alert lifecycle', () => {
   });
 
   it('cannot target villages outside your area or unknown villages', async () => {
-    const deoc = await staffToken(app, 'deoc@demo');
+    const deoc = await staffToken(app, 'deocop@demo');
     const unknown = await request(app).post(`${BASE}/alerts`).set(auth(deoc)).send({ ...newAlert(), targetVillageIds: ['vil-nowhere'] });
     expect(unknown.status).toBe(400);
     db.prepare("INSERT INTO districts (id, name, name_or) VALUES ('dist-other', 'Other', 'ଅନ୍ୟ')").run();
@@ -315,7 +315,7 @@ describe('alert lifecycle', () => {
   });
 
   it('AI drafting is off', async () => {
-    const deoc = await staffToken(app, 'deoc@demo');
+    const deoc = await staffToken(app, 'deocop@demo');
     const r = await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/guidance/draft`).set(auth(deoc));
     expect(r.status).toBe(409);
     expect(errOf(r).message).toBe('AI drafting is not enabled — pre-written guidance is used');
@@ -427,7 +427,7 @@ describe('acknowledgements, coverage and dashboard', () => {
     const vol = await staffToken(app, 'volunteer@demo');
     expect((await request(app).get(`${BASE}/dashboard?jurisdictionId=${SEED.villageA}`).set(auth(vol))).status).toBe(403);
 
-    const deoc = await staffToken(app, 'deoc@demo');
+    const deoc = await staffToken(app, 'deocop@demo');
     const first = await request(app).get(`${BASE}/dashboard?jurisdictionId=${SEED.district}`).set(auth(deoc));
     const etag = first.headers.etag as string;
     expect(etag).toBeTruthy();

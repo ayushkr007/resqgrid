@@ -43,7 +43,7 @@ async function api(method, path, body, token, deviceId) {
   return { status: res.status, ...json };
 }
 const staff = {};
-for (const [key, id] of [['collector', 'collector@demo'], ['deoc', 'deoc@demo'], ['block', 'block@demo'], ['volunteer', 'volunteer@demo'], ['shelter', 'shelter@demo']]) {
+for (const [key, id] of [['collector', 'deo@demo'], ['deoc', 'deocop@demo'], ['block', 'block@demo'], ['volunteer', 'volunteer@demo'], ['shelter', 'shelter@demo']]) {
   const r = await api('POST', '/auth/demo-switch', { identifier: id });
   if (!r.ok) throw new Error(`demo-switch ${id} failed: ${JSON.stringify(r)}`);
   staff[key] = r.data;

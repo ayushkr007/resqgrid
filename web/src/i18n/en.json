@@ -146,7 +146,7 @@
     "title": "Authorised staff sign in",
     "subtitle": "Control room and field teams",
     "identifier": "Account ID",
-    "identifierHint": "For example deoc@demo",
+    "identifierHint": "For example deocop@demo",
     "password": "Password",
     "submit": "Sign in to portal",
     "submitting": "Signing in…",

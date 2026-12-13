@@ -133,7 +133,7 @@ check('back online → Received within 10 s', received);
 await cit.shot('a06-requests-received.png');
 
 // ── 5. Control room (API): verify + assign to the volunteer ───────────────────
-const deoc = (await api('POST', '/auth/login', null, { identifier: 'deoc@demo', password: 'demo123' })).data;
+const deoc = (await api('POST', '/auth/login', null, { identifier: 'deocop@demo', password: 'demo123' })).data;
 const list = (await api('GET', '/sos?jurisdictionId=dist-puri', deoc.token)).data ?? [];
 const sos = list.filter((s) => s.status === 'received' && s.type === 'medical' && s.peopleCount === 2).sort((a, b) => b.receivedAt - a.receivedAt)[0];
 check('SOS is in the control-room list (live API)', !!sos, sos ? `(${sos.id}, source ${sos.source}, priority ${sos.priority})` : JSON.stringify(list).slice(0, 200));

@@ -59,25 +59,25 @@ const staff = async (identifier) => { await go('/control/login', 3000); await cl
 
 // ── IC-1: staff logins land on the right surface ──
 await size(1280, 860);
-for (const [id, path] of [['collector@demo','/control'],['deoc@demo','/control'],['block@demo','/control'],['volunteer@demo','/field'],['shelter@demo','/field']]) {
+for (const [id, path] of [['deo@demo','/control'],['deocop@demo','/control'],['block@demo','/control'],['volunteer@demo','/field'],['shelter@demo','/field']]) {
   await staff(id);
   const p = await ev('location.pathname');
   await check(`IC-1 ${id} → ${path} (got ${p})`, p.startsWith(path));
 }
 
 // ── IC-2: publish blocked before approval ──
-await staff('deoc@demo');
+await staff('deocop@demo');
 await go('/control/alerts/alt-cyclone-daya', 4000);
 await check('IC-2 draft has no Publish button for DEOC', !(await ev(`[...document.querySelectorAll('button')].some(b => b.textContent.trim() === 'Publish')`)));
 await check('IC-2 UI says approval is needed first', await has("Publishing needs the DEO's approval first."));
 await shot('ic-1-refused.png');
 
-await staff('collector@demo');
+await staff('deo@demo');
 await go('/control/alerts/alt-cyclone-daya', 4000);
 await click('Approve', 2500);
 await check('IC-2 DEO approves', await has('Approved. It can now be published.'));
 
-await staff('deoc@demo');
+await staff('deocop@demo');
 await go('/control/alerts/alt-cyclone-daya', 4000);
 await click('Publish', 3000);
 await check('IC-2 DEOC publishes after approval', await has('Published to the target villages.'));
@@ -104,7 +104,7 @@ await shot('ic-4-citizen-acked.png');
 
 // ── IC-2 dashboard moves within one poll ──
 await size(1280, 860);
-await staff('deoc@demo');
+await staff('deocop@demo');
 await go('/control', 7000);
 const after = await kpiAck();
 console.log('      dashboard villages acknowledged after:', after);

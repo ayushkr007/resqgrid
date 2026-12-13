@@ -73,7 +73,7 @@ await shot('ic4-f3-saved.png');
 
 // ── Step 11b: control room sees the update (A5) ──
 await size(1280, 860);
-await staff('deoc@demo');
+await staff('deocop@demo');
 await go('/control/shelters', 5000);
 await check('A5 shows 180 / 400', await has('180 / 400'));
 await check('A5 shows Filling', await has('Filling'));

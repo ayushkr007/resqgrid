@@ -60,7 +60,7 @@ const guidanceRows = (db: DB) =>
 describe('draftGuidance', () => {
   it('AI_PROVIDER=none → 409 with a clear message; nothing changes', async () => {
     const { app, db } = setup({ provider: 'none' });
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const before = guidanceRows(db).length;
     const res = await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/guidance/draft`).set(auth(deoc));
     expect(res.status).toBe(409);
@@ -70,7 +70,7 @@ describe('draftGuidance', () => {
 
   it('only deoc_officer may draft (collector → 403)', async () => {
     const { app } = setup({ drafter: new FakeDrafter() });
-    const collector = await staff(app, 'collector@demo');
+    const collector = await staff(app, 'deo@demo');
     const res = await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/guidance/draft`).set(auth(collector));
     expect(res.status).toBe(403);
   });
@@ -78,9 +78,9 @@ describe('draftGuidance', () => {
   it('non-draft alert → 409 and the AI is not called', async () => {
     const fake = new FakeDrafter();
     const { app } = setup({ drafter: fake });
-    const collector = await staff(app, 'collector@demo');
+    const collector = await staff(app, 'deo@demo');
     await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/approve`).set(auth(collector)).expect(200);
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const res = await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/guidance/draft`).set(auth(deoc));
     expect(res.status).toBe(409);
     expect(errOf(res).message).toBe('Only drafts can be drafted with AI');
@@ -90,7 +90,7 @@ describe('draftGuidance', () => {
   it('stores 2 rows per item (en + or) unreviewed, replaces earlier unreviewed AI rows, keeps human rows', async () => {
     const fake = new FakeDrafter();
     const { app, db } = setup({ drafter: fake });
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const human = guidanceRows(db).filter((g) => g.ai_drafted === 0).length;
     expect(human).toBe(4);
 
@@ -115,11 +115,11 @@ describe('draftGuidance', () => {
 
   it('approve is blocked until every AI row is reviewed, then works', async () => {
     const { app } = setup({ drafter: new FakeDrafter() });
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const drafted = data('draftGuidance', await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/guidance/draft`).set(auth(deoc))) as {
       id: string; phase: string; profileKey: string; lang: string; title: string; body: string;
     }[];
-    const collector = await staff(app, 'collector@demo');
+    const collector = await staff(app, 'deo@demo');
     const blocked = await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/approve`).set(auth(collector));
     expect(blocked.status).toBe(409);
     expect(errOf(blocked).message).toBe('Review all AI-drafted guidance first');
@@ -135,7 +135,7 @@ describe('draftGuidance', () => {
   it('drafter connection failure → 500 with the fallback message; nothing stored', async () => {
     const fake = new FakeDrafter(async () => { throw new Anthropic.APIConnectionError({ message: 'socket hang up' }); });
     const { app, db } = setup({ drafter: fake });
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const before = guidanceRows(db).length;
     const res = await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/guidance/draft`).set(auth(deoc));
     expect(res.status).toBe(500);
@@ -148,7 +148,7 @@ describe('draftGuidance', () => {
       throw new Anthropic.RateLimitError(429, { type: 'error' }, 'slow down', new Headers());
     });
     const { app } = setup({ drafter: fake });
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const res = await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/guidance/draft`).set(auth(deoc));
     expect(res.status).toBe(429);
     expect(errOf(res).code).toBe('RATE_LIMIT');
@@ -207,7 +207,7 @@ describe('createAnthropicDrafter', () => {
   it('refusal through the route → 409 with the same message', async () => {
     const { client } = fakeClient({ stop_reason: 'refusal', parsed_output: null });
     const { app } = setup({ drafter: createAnthropicDrafter(cfg(), client) });
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const res = await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/guidance/draft`).set(auth(deoc));
     expect(res.status).toBe(409);
     expect(errOf(res).message).toBe('AI declined this request; write the guidance by hand.');
@@ -224,7 +224,7 @@ describe('nudgeShelter', () => {
 
   it('records the request, refuses a second within 10 min, and a shelter update keeps it', async () => {
     const { app, db } = setup({ provider: 'none' });
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const before = data('getShelter', await request(app).get(`${BASE}/shelters/${SEED.shelterA}`)) as { lastNudgedAt: number | null };
     expect(before.lastNudgedAt).toBeNull();
 

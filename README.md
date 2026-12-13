@@ -130,8 +130,8 @@ Off by default (`AI_PROVIDER=none`): pre-written guidance is used. To turn it on
 
 | Who | Login | Password / code |
 | --- | --- | --- |
-| DEO · Puri | `collector@demo` | `demo123` |
-| DEOC Operator · Puri | `deoc@demo` | `demo123` |
+| DEO · Puri | `deo@demo` | `demo123` |
+| DEOC Operator · Puri | `deocop@demo` | `demo123` |
 | Block Officer · Brahmagiri | `block@demo` | `demo123` |
 | Volunteer · Arakhakuda | `volunteer@demo` | `demo123` |
 | Shelter Manager · Arakhakuda | `shelter@demo` | `demo123` |

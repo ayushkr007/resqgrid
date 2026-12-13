@@ -41,9 +41,9 @@ try {
   if (!h.ok || !h.data.dbOk) fix('API health check failed', 'restart the API: npm run dev:api');
   else ok(`API on :4000 (database ${h.data.lastMigration})`);
   h.data?.demoMode ? ok('Demo mode on (on-screen OTP, quick switch)') : fix('Demo mode is off', 'set DEMO_MODE=true in api/.env and restart the API');
-  const login = await api('/auth/login', { method: 'POST', body: JSON.stringify({ identifier: 'deoc@demo', password: 'demo123' }) });
+  const login = await api('/auth/login', { method: 'POST', body: JSON.stringify({ identifier: 'deocop@demo', password: 'demo123' }) });
   token = login.data?.token ?? null;
-  token ? ok('Staff login works (deoc@demo)') : fix('Staff login failed', 'run: npm run demo:reset');
+  token ? ok('Staff login works (deocop@demo)') : fix('Staff login failed', 'run: npm run demo:reset');
 } catch {
   fix('API is not running on :4000', 'start it: npm run dev:api');
 }

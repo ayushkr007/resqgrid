@@ -19,7 +19,7 @@ function addOtherArea(db: DB) {
   db.prepare("INSERT INTO blocks (id, district_id, name, name_or) VALUES ('blk-other', ?, 'Other block', 'ଅନ୍ୟ ବ୍ଲକ')").run(SEED.district);
   db.prepare("INSERT INTO gram_panchayats (id, block_id, name, name_or) VALUES ('gp-other', 'blk-other', 'Other GP', 'ଅନ୍ୟ GP')").run();
   db.prepare("INSERT INTO villages (id, gp_id, name, name_or, lat, lng, population) VALUES ('vil-other', 'gp-other', 'Other village', 'ଅନ୍ୟ ଗ୍ରାମ', 19.9, 85.9, 500)").run();
-  const hash = (db.prepare("SELECT password_hash FROM users WHERE identifier = 'deoc@demo'").get() as { password_hash: string }).password_hash;
+  const hash = (db.prepare("SELECT password_hash FROM users WHERE identifier = 'deocop@demo'").get() as { password_hash: string }).password_hash;
   db.prepare(`INSERT INTO users (id, identifier, name, password_hash, role, jurisdiction_type, jurisdiction_id, created_at)
               VALUES ('usr-block-other', 'blockother@demo', 'Block Officer Other', ?, 'block_officer', 'block', 'blk-other', ?)`).run(hash, now);
 }
@@ -62,8 +62,8 @@ async function demoFlow() {
   const db = testDb();
   addOtherArea(db);
   const app = createApp({ db, cfg: testConfig(FAST) });
-  const collector = await staff(app, 'collector@demo');
-  const deoc = await staff(app, 'deoc@demo');
+  const collector = await staff(app, 'deo@demo');
+  const deoc = await staff(app, 'deocop@demo');
   const vol = await staff(app, 'volunteer@demo');
   const manager = await staff(app, 'shelter@demo');
 

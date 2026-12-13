@@ -20,7 +20,7 @@ function addOtherArea(db: DB) {
   db.prepare("INSERT INTO blocks (id, district_id, name, name_or) VALUES ('blk-other', ?, 'Other block', 'ଅନ୍ୟ ବ୍ଲକ')").run(SEED.district);
   db.prepare("INSERT INTO gram_panchayats (id, block_id, name, name_or) VALUES ('gp-other', 'blk-other', 'Other GP', 'ଅନ୍ୟ GP')").run();
   db.prepare("INSERT INTO villages (id, gp_id, name, name_or, lat, lng, population) VALUES ('vil-other', 'gp-other', 'Other village', 'ଅନ୍ୟ ଗ୍ରାମ', 19.9, 85.9, 500)").run();
-  const hash = (db.prepare("SELECT password_hash FROM users WHERE identifier = 'deoc@demo'").get() as { password_hash: string }).password_hash;
+  const hash = (db.prepare("SELECT password_hash FROM users WHERE identifier = 'deocop@demo'").get() as { password_hash: string }).password_hash;
   const ins = db.prepare(`INSERT INTO users (id, identifier, name, password_hash, role, jurisdiction_type, jurisdiction_id, created_at)
                           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
   ins.run('usr-vol-other', 'volother@demo', 'Volunteer Other', hash, 'volunteer', 'village', 'vil-other', now);
@@ -87,7 +87,7 @@ describe('createSos', () => {
     expect(c.source).toBe('volunteer_assisted');
     expect(c.priority).toBe('critical');
 
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const d = data('createSos', await request(app).post(`${BASE}/sos`).set(auth(deoc))
       .send(sosBody({ type: 'evacuation', peopleCount: 12, vulnerability: VUL0, callbackPhone: '9876543210' }))) as Sos;
     expect(d.source).toBe('phone_logged');
@@ -100,7 +100,7 @@ describe('createSos', () => {
     const g = await guest(app);
     const r = await request(app).post(`${BASE}/sos`).set(device(g, DEVICE_B)).send(sosBody({ villageId: SEED.villageB }));
     expect(r.status).toBe(403);
-    const col = await staff(app, 'collector@demo');
+    const col = await staff(app, 'deo@demo');
     expect((await request(app).post(`${BASE}/sos`).set(auth(col)).send(sosBody())).status).toBe(403);
   });
 
@@ -128,7 +128,7 @@ describe('mySos', () => {
     expect(mine.map((m) => m.type)).toEqual(['medical']);
     expect(theirs.map((m) => m.type)).toEqual(['other']);
     // staff cannot call it
-    expect((await request(app).get(`${BASE}/sos/mine`).set(auth(await staff(app, 'deoc@demo')))).status).toBe(403);
+    expect((await request(app).get(`${BASE}/sos/mine`).set(auth(await staff(app, 'deocop@demo')))).status).toBe(403);
   });
 });
 
@@ -137,7 +137,7 @@ describe('SOS loop: received → verified → assigned → in progress → resol
   it('moves the SOS with the task and records the timeline', async () => {
     const { app } = setup();
     const cit = await citizen(app);
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const vol = await staff(app, 'volunteer@demo');
     const sos = data('createSos', await request(app).post(`${BASE}/sos`).set(device(cit)).send(sosBody())) as Sos;
 
@@ -199,7 +199,7 @@ describe('SOS loop: received → verified → assigned → in progress → resol
 describe('area and role rules', () => {
   it('a volunteer outside the village cannot be assigned', async () => {
     const { app } = setup();
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const sos = data('createSos', await request(app).post(`${BASE}/sos`).set(auth(deoc)).send(sosBody())) as Sos;
     await request(app).post(`${BASE}/sos/${sos.id}/verify`).set(auth(deoc)).expect(200);
     const r = await request(app).post(`${BASE}/sos/${sos.id}/assign`).set(auth(deoc)).send({ volunteerUserId: 'usr-vol-other' });
@@ -209,7 +209,7 @@ describe('area and role rules', () => {
 
   it('a block officer cannot act on another block', async () => {
     const { app } = setup();
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const other = await staff(app, 'blockother@demo');
     const sos = data('createSos', await request(app).post(`${BASE}/sos`).set(auth(deoc)).send(sosBody())) as Sos;
     expect((await request(app).post(`${BASE}/sos/${sos.id}/verify`).set(auth(other))).status).toBe(404);
@@ -218,7 +218,7 @@ describe('area and role rules', () => {
 
   it('another volunteer cannot read or move the task', async () => {
     const { app } = setup();
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const sos = data('createSos', await request(app).post(`${BASE}/sos`).set(auth(deoc)).send(sosBody({ villageId: 'vil-other' }))) as Sos;
     await request(app).post(`${BASE}/sos/${sos.id}/verify`).set(auth(deoc)).expect(200);
     const task = data('assignSos', await request(app).post(`${BASE}/sos/${sos.id}/assign`).set(auth(deoc)).send({ volunteerUserId: 'usr-vol-other' })) as Task;
@@ -229,7 +229,7 @@ describe('area and role rules', () => {
 
   it('escalate then re-assign marks the old task escalated', async () => {
     const { app, db } = setup();
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const sos = data('createSos', await request(app).post(`${BASE}/sos`).set(auth(deoc)).send(sosBody())) as Sos;
     await request(app).post(`${BASE}/sos/${sos.id}/verify`).set(auth(deoc)).expect(200);
     const first = data('assignSos', await request(app).post(`${BASE}/sos/${sos.id}/assign`).set(auth(deoc)).send({ volunteerUserId: SEED.users.volunteer })) as Task;
@@ -246,7 +246,7 @@ describe('area and role rules', () => {
 
   it('marks duplicates only against another request in the area', async () => {
     const { app } = setup();
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const a = data('createSos', await request(app).post(`${BASE}/sos`).set(auth(deoc)).send(sosBody())) as Sos;
     const b = data('createSos', await request(app).post(`${BASE}/sos`).set(auth(deoc)).send(sosBody())) as Sos;
     expect((await request(app).post(`${BASE}/sos/${b.id}/duplicate`).set(auth(deoc)).send({ duplicateOf: b.id })).status).toBe(400);
@@ -260,7 +260,7 @@ describe('area and role rules', () => {
 describe('volunteers and task lists', () => {
   it('lists volunteers in the area, nearest first', async () => {
     const { app } = setup();
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const list = data('listVolunteers', await request(app).get(`${BASE}/volunteers?villageId=${SEED.villageA}`).set(auth(deoc))) as { id: string; distanceM: number }[];
     expect(list.map((v) => v.id)).toEqual([SEED.users.volunteer, 'usr-vol-other']);
     expect(list[0]!.distanceM).toBe(0);
@@ -272,7 +272,7 @@ describe('volunteers and task lists', () => {
 
   it('orders my tasks: open by priority, then resolved', async () => {
     const { app } = setup();
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const vol = await staff(app, 'volunteer@demo');
     const mk = async (over: Record<string, unknown>) => {
       const s = data('createSos', await request(app).post(`${BASE}/sos`).set(auth(deoc)).send(sosBody(over))) as Sos;
@@ -348,8 +348,8 @@ describe('/sync', () => {
   it('processes a mixed batch item by item', async () => {
     const { app, db } = setup();
     // publish the draft alert so a citizen ack is valid
-    const col = await staff(app, 'collector@demo');
-    const deoc = await staff(app, 'deoc@demo');
+    const col = await staff(app, 'deo@demo');
+    const deoc = await staff(app, 'deocop@demo');
     await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/approve`).set(auth(col)).expect(200);
     await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/publish`).set(auth(deoc)).expect(200);
 
@@ -401,7 +401,7 @@ describe('/sync', () => {
     };
     expect(r1.results[0]).toMatchObject({ status: 'rejected', error: { code: 'CONFLICT' } });
 
-    const deoc = await staff(app, 'deoc@demo');
+    const deoc = await staff(app, 'deocop@demo');
     const vol = await staff(app, 'volunteer@demo');
     const s = data('createSos', await request(app).post(`${BASE}/sos`).set(auth(deoc)).send(sosBody())) as Sos;
     await request(app).post(`${BASE}/sos/${s.id}/verify`).set(auth(deoc)).expect(200);

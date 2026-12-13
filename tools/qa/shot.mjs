@@ -1,6 +1,6 @@
 // QA screenshots at real phone widths via Chrome DevTools Protocol (no dependencies; Node 22+).
 // Usage: node tools/qa/shot.mjs <url> <out.png> [width=360] [height=740] [waitMs=6000]
-//        CLICK="deoc@demo" node tools/qa/shot.mjs …   clicks the first button containing that text, then reports the new path.
+//        CLICK="deocop@demo" node tools/qa/shot.mjs …   clicks the first button containing that text, then reports the new path.
 //        SCROLL="#offline" scrolls that element to the top first · DPR=1 renders at normal density (for very tall shots).
 // Prints scrollWidth vs clientWidth: if sw > cw the page overflows sideways at that width.
 // macOS Chrome path below; set CHROME=/path/to/chrome on other systems.

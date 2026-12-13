@@ -111,7 +111,7 @@
 "App screen text","web/src/i18n/or.json","login.title","Staff login","କର୍ମଚାରୀ ଲଗଇନ","",""
 "App screen text","web/src/i18n/or.json","login.subtitle","Control room and field teams","ନିୟନ୍ତ୍ରଣ କକ୍ଷ ଓ ଫିଲ୍ଡ ଦଳ","",""
 "App screen text","web/src/i18n/or.json","login.identifier","Account ID","ଆକାଉଣ୍ଟ ID","",""
-"App screen text","web/src/i18n/or.json","login.identifierHint","For example deoc@demo","ଉଦାହରଣ: deoc@demo","",""
+"App screen text","web/src/i18n/or.json","login.identifierHint","For example deocop@demo","ଉଦାହରଣ: deocop@demo","",""
 "App screen text","web/src/i18n/or.json","login.password","Password","ପାସୱାର୍ଡ","",""
 "App screen text","web/src/i18n/or.json","login.submit","Log in","ଲଗଇନ କରନ୍ତୁ","",""
 "App screen text","web/src/i18n/or.json","login.submitting","Logging in…","ଲଗଇନ ହେଉଛି…","",""

@@ -164,7 +164,7 @@ async function main() {
 
   await test('T01', 'Login routing: 5 demo accounts, roles and areas', async () => {
     const want = {
-      'collector@demo': ['collector', 'district'], 'deoc@demo': ['deoc_officer', 'district'], 'block@demo': ['block_officer', 'block'],
+      'deo@demo': ['collector', 'district'], 'deocop@demo': ['deoc_officer', 'district'], 'block@demo': ['block_officer', 'block'],
       'volunteer@demo': ['volunteer', 'village'], 'shelter@demo': ['shelter_manager', 'village'],
     };
     const seen = [];
@@ -175,7 +175,7 @@ async function main() {
       staffTokens[id] = r.data.token;
       seen.push(`${role}:${r.data.user.jurisdiction.name}`);
     }
-    const bad = await api('POST', '/auth/login', { body: { identifier: 'deoc@demo', password: 'wrong-pass' } });
+    const bad = await api('POST', '/auth/login', { body: { identifier: 'deocop@demo', password: 'wrong-pass' } });
     expect(bad.status === 401, `wrong password gave ${bad.status}`);
     return `${seen.join(', ')}; wrong password → 401 (surface routing COVERED-BY checkpoint-ic2.mjs)`;
   });
@@ -195,17 +195,17 @@ async function main() {
   });
 
   await test('T04', 'SIMULATED guard: every alert is a drill', async () => {
-    const r = await api('GET', '/alerts', { token: await staff('deoc@demo') });
+    const r = await api('GET', '/alerts', { token: await staff('deocop@demo') });
     expect(r.status === 200 && r.data.length > 0, 'no alerts');
     expect(r.data.every((a) => a.demoSimulated === true), 'an alert has demoSimulated false');
     return `${r.data.length} alert(s), all demoSimulated:true; DB CHECK(demo_simulated=1) is tested in api/test/db.test.ts; banner on every surface COVERED-BY checkpoint-ic2.mjs`;
   });
 
   await test('T03', 'Alert publish: approve (Collector) → publish (DEOC) → citizen sees it', async () => {
-    const deoc = await staff('deoc@demo');
+    const deoc = await staff('deocop@demo');
     const early = await api('POST', `/alerts/${SEED.alert}/publish`, { token: deoc });
     expect(early.status === 409, `publish before approval gave ${early.status}`);
-    const ap = await api('POST', `/alerts/${SEED.alert}/approve`, { token: await staff('collector@demo') });
+    const ap = await api('POST', `/alerts/${SEED.alert}/approve`, { token: await staff('deo@demo') });
     expect(ap.status === 200 && ap.data.status === 'approved', `approve ${ap.status}`);
     const pub = await api('POST', `/alerts/${SEED.alert}/publish`, { token: deoc });
     expect(pub.status === 200 && pub.data.status === 'published', `publish ${pub.status}`);
@@ -235,7 +235,7 @@ async function main() {
   });
 
   await test('T05', 'Citizen ack → dashboard ackNum increments', async () => {
-    const deoc = await staff('deoc@demo');
+    const deoc = await staff('deocop@demo');
     const before = (await dashboard(deoc)).data.kpis.ackNum;
     ctx.ackClient = randomUUID();
     const a = await api('POST', '/ack', { token: ctx.cit.token, device: ctx.cit.device, body: { clientId: ctx.ackClient, alertId: SEED.alert, villageId: SEED.villageA, source: 'citizen' } });
@@ -248,7 +248,7 @@ async function main() {
 
   await test('T19', 'Dashboard reflects an action on the very next poll', async () => {
     // T05 already showed the first GET after the ack has the new count. The UI polls every 5 s while visible.
-    const d = await dashboard(await staff('deoc@demo'));
+    const d = await dashboard(await staff('deocop@demo'));
     expect(d.data.kpis.ackNum === ctx.ackNum, 'stale KPI');
     return 'next GET after the ack already shows it (server side, no cache); UI poll interval is 5 s — ACCEPTED DEVIATION from the v1.0 plan\'s ≤3 s';
   });
@@ -258,16 +258,16 @@ async function main() {
     expect(again.status === 200 && again.data.duplicate === true, `same clientId: ${again.status} dup=${again.data?.duplicate}`);
     const sameDevice = await api('POST', '/ack', { token: ctx.cit.token, device: ctx.cit.device, body: { clientId: randomUUID(), alertId: SEED.alert, villageId: SEED.villageA, source: 'citizen' } });
     expect(sameDevice.status === 200 && sameDevice.data.duplicate === true, `same device new clientId: dup=${sameDevice.data?.duplicate}`);
-    const cov = await api('GET', `/ack/coverage?alertId=${SEED.alert}&jurisdictionId=${SEED.district}`, { token: await staff('deoc@demo') });
+    const cov = await api('GET', `/ack/coverage?alertId=${SEED.alert}&jurisdictionId=${SEED.district}`, { token: await staff('deocop@demo') });
     const row = cov.data.find((r) => r.villageId === SEED.villageA);
     expect(row.citizenCount === 1, `citizenCount ${row.citizenCount}`);
-    const after = (await dashboard(await staff('deoc@demo'))).data.kpis.ackNum;
+    const after = (await dashboard(await staff('deocop@demo'))).data.kpis.ackNum;
     expect(after === ctx.ackNum, `ackNum moved to ${after}`);
     return `same clientId → duplicate, same device → duplicate; citizenCount 1, ackNum stays ${after}`;
   });
 
   await test('T20a', 'ETag: unchanged dashboard → 304', async () => {
-    const deoc = await staff('deoc@demo');
+    const deoc = await staff('deocop@demo');
     const a = await dashboard(deoc);
     const etag = a.headers.get('etag');
     expect(etag, 'no ETag header');
@@ -289,13 +289,13 @@ async function main() {
   });
 
   await test('T20b', 'ETag: after a change → 200 with a new ETag', async () => {
-    const r = await conditionalGet(`/dashboard?jurisdictionId=${SEED.district}`, await staff('deoc@demo'), ctx.etag);
+    const r = await conditionalGet(`/dashboard?jurisdictionId=${SEED.district}`, await staff('deocop@demo'), ctx.etag);
     expect(r.status === 200 && r.etag !== ctx.etag, `gave ${r.status}`);
     return 'new SOS → 200, ETag changed';
   });
 
   await test('T11', 'Synced SOS appears in listSos and the dashboard queue', async () => {
-    const deoc = await staff('deoc@demo');
+    const deoc = await staff('deocop@demo');
     const list = await api('GET', `/sos?jurisdictionId=${SEED.district}`, { token: deoc });
     const row = list.data.find((s) => s.id === ctx.sosId);
     expect(row && row.source === 'citizen_app' && row.priority === 'critical', `row ${JSON.stringify(row)}`);
@@ -309,13 +309,13 @@ async function main() {
     expect(s.data.results[0].status === 'duplicate' && s.data.results[0].serverId === ctx.sosId, `got ${JSON.stringify(s.data.results[0])}`);
     const direct = await api('POST', '/sos', { token: ctx.cit.token, device: ctx.cit.device, body: sosPayload(ctx.sosClient) });
     expect(direct.status === 200 && direct.data.id === ctx.sosId, `POST /sos returned ${direct.data?.id}`);
-    const list = await api('GET', `/sos?jurisdictionId=${SEED.district}`, { token: await staff('deoc@demo') });
+    const list = await api('GET', `/sos?jurisdictionId=${SEED.district}`, { token: await staff('deocop@demo') });
     expect(list.data.filter((s) => s.clientId === ctx.sosClient).length === 1, 'more than one row');
     return 'sync → duplicate (same serverId); POST /sos → same id; 1 row';
   });
 
   await test('T14', 'Invalid transitions are refused', async () => {
-    const deoc = await staff('deoc@demo');
+    const deoc = await staff('deocop@demo');
     const early = await api('POST', `/sos/${ctx.sosId}/assign`, { token: deoc, body: { volunteerUserId: SEED.volunteer } });
     expect(early.status === 409 && early.error.code === 'CONFLICT', `assign before verify gave ${early.status}`);
     const v = await api('POST', `/sos/${ctx.sosId}/verify`, { token: deoc });
@@ -354,7 +354,7 @@ async function main() {
   });
 
   await test('T23', 'Audit for the SOS shows each step', async () => {
-    const r = await api('GET', `/audit?entityType=sos&entityId=${ctx.sosId}`, { token: await staff('deoc@demo') });
+    const r = await api('GET', `/audit?entityType=sos&entityId=${ctx.sosId}`, { token: await staff('deocop@demo') });
     const acts = r.data.map((e) => e.action);
     for (const want of ['sos.create', 'sos.verify', 'sos.assign']) expect(acts.includes(want), `missing ${want} in ${acts}`);
     expect(acts.some((a) => /resolve/.test(a)), `no resolve entry in ${acts}`);
@@ -388,7 +388,7 @@ async function main() {
   });
 
   await test('T21', 'Village timeline lists the events in order', async () => {
-    const r = await api('GET', `/timeline/village/${SEED.villageA}`, { token: await staff('deoc@demo') });
+    const r = await api('GET', `/timeline/village/${SEED.villageA}`, { token: await staff('deocop@demo') });
     expect(r.status === 200, `timeline ${r.status}`);
     const kinds = r.data.entries.map((e) => e.kind);
     const order = ['alert.published', 'ack', 'sos.received', 'sos.verified', 'sos.assigned', 'sos.resolved', 'shelter.update'];
@@ -403,10 +403,10 @@ async function main() {
 
   await test('T22', 'SITREP: verified, pending, officers', async () => {
     const now = Date.now();
-    const r = await api('POST', '/sitrep', { token: await staff('deoc@demo'), body: { jurisdictionId: SEED.district, jurisdictionType: 'district', from: now - 24 * 3600_000, to: now } });
+    const r = await api('POST', '/sitrep', { token: await staff('deocop@demo'), body: { jurisdictionId: SEED.district, jurisdictionType: 'district', from: now - 24 * 3600_000, to: now } });
     expect(r.status === 200, `sitrep ${r.status}`);
     expect(r.data.verified.length > 0 && r.data.pending.length > 0 && r.data.officers.length > 0, 'an empty section');
-    const tooLong = await api('POST', '/sitrep', { token: await staff('deoc@demo'), body: { jurisdictionId: SEED.district, jurisdictionType: 'district', from: now - 8 * 24 * 3600_000, to: now } });
+    const tooLong = await api('POST', '/sitrep', { token: await staff('deocop@demo'), body: { jurisdictionId: SEED.district, jurisdictionType: 'district', from: now - 8 * 24 * 3600_000, to: now } });
     expect(tooLong.status === 400, `8-day window gave ${tooLong.status}`);
     return `${r.data.jurisdiction}: ${r.data.verified.length} verified, ${r.data.unverified.length} unverified, ${r.data.pending.length} pending, ${r.data.officers.length} officers; 8-day window → 400`;
   });
@@ -449,7 +449,7 @@ async function main() {
     const cid = randomUUID();
     const s = await api('POST', '/sync', { token: g.data.token, device: dev, body: { deviceId: dev, items: [sosItem(cid)] } });
     expect(s.data.results[0].status === 'accepted', `sync ${JSON.stringify(s.data.results[0])}`);
-    const list = await api('GET', `/sos?jurisdictionId=${SEED.district}`, { token: await staff('deoc@demo') });
+    const list = await api('GET', `/sos?jurisdictionId=${SEED.district}`, { token: await staff('deocop@demo') });
     const row = list.data.find((x) => x.id === s.data.results[0].serverId);
     expect(row.source === 'citizen_guest' && row.callbackPhone === null, `row source ${row.source}`);
     const other = await api('POST', '/sos', { token: g.data.token, device: dev, body: sosPayload(randomUUID(), SEED.villageB) });
@@ -548,7 +548,7 @@ async function main() {
     expect(h.data.demoMode === false, 'health demoMode true');
     const o = await api('POST', '/auth/citizen/otp', { body: { phone: '9000000007', lang: 'en' } });
     expect(o.status === 200 && o.data.demoOtp === undefined, `otp ${o.status} demoOtp=${o.data?.demoOtp}`);
-    const d = await api('POST', '/auth/demo-switch', { body: { identifier: 'deoc@demo' } });
+    const d = await api('POST', '/auth/demo-switch', { body: { identifier: 'deocop@demo' } });
     expect(d.status === 403, `demo-switch gave ${d.status}`);
     return 'health demoMode false; OTP response has no demoOtp; demo-switch 403';
   });
