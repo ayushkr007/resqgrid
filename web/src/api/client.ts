@@ -32,10 +32,15 @@ type Opts<K extends RouteKey> =
   & (RouteReq<K> extends undefined ? { body?: undefined } : { body: RouteReq<K> })
   & { signal?: AbortSignal };
 
-function authHeaders(): Record<string, string> {
+/**
+ * Public routes (sign-in, quick switch, OTP, guest, public lists) never send the saved login:
+ * they don't need it, and a stale login (e.g. an account removed by a demo reset) would
+ * otherwise be rejected before the user could sign in again.
+ */
+function authHeaders(isPublic: boolean): Record<string, string> {
   const { token, actorKind } = useSession.getState();
   const h: Record<string, string> = { Accept: 'application/json' };
-  if (token) h.Authorization = `Bearer ${token}`;
+  if (token && !isPublic) h.Authorization = `Bearer ${token}`;
   if (actorKind !== 'staff') h['X-Device-Id'] = getDeviceId();
   return h;
 }
@@ -59,7 +64,7 @@ export async function request<K extends RouteKey>(key: K, ...args: {} extends Op
     body = JSON.stringify(parsed.data);
   }
 
-  const headers = authHeaders();
+  const headers = authHeaders(route.auth === 'public');
   if (body !== undefined) headers['Content-Type'] = 'application/json';
 
   let res: Response;
