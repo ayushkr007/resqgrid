@@ -1,0 +1,16 @@
+# Never upload secrets, local data, certificates or research material.
+.env
+.env.*
+!web/.env.production
+**/.env
+**/.env.*
+.certs/
+api/data/
+research/
+ppt/
+node_modules/
+**/node_modules/
+web/dist/
+*.db
+*.db-*
+.claude/

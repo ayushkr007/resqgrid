@@ -1,0 +1,33 @@
+# Render Blueprint for the ResQGrid API (public demo of a SIMULATED DRILL).
+# Free plan: the disk is temporary, so the demo data is reloaded on every start.
+# DEMO_MODE stays on (on-screen OTP, staff quick switch); the API refuses DEMO_MODE with
+# NODE_ENV=production, so this demo service runs with NODE_ENV=development on purpose.
+services:
+  - type: web
+    name: resqgrid-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev
+    startCommand: npm run seed -w api && npm run start -w api
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: development
+      - key: DEMO_MODE
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        value: ./data/resqgrid.db
+      # All browser traffic arrives through Vercel's proxy, so per-IP limits are shared by every visitor.
+      - key: PUBLIC_AUTH_IP_LIMIT
+        value: "2000"
+      - key: LOGIN_LIMIT_PER_MIN
+        value: "300"
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: LOG_LEVEL
+        value: info
