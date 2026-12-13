@@ -347,7 +347,7 @@ function History({ currentId, refreshKey }: { currentId?: string; refreshKey: nu
 }
 
 // ── screen ───────────────────────────────────────────────────────────────────
-/** A3 — alert composer: draft → Collector approval → publish; target area tree; bilingual guidance. */
+/** A3 — alert composer: draft → DEO approval → publish; target area tree; bilingual guidance. */
 export default function A3AlertComposer() {
   const { t } = useTranslation();
   const lang = useLang();

@@ -99,7 +99,7 @@ export function seedDemo(db: DB, opts: { bcryptCost: number; now?: number }): Se
       now - 30 * 60_000,
     );
 
-    // draft alert: DEOC drafts, Collector approves, DEOC publishes during the demo
+    // draft alert: DEOC drafts, DEO approves, DEOC publishes during the demo
     db.prepare(`
       INSERT INTO alerts (id, source, severity, title, title_or, original_text, issued_at, expires_at,
                           status, demo_simulated, created_by, created_at)

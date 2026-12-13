@@ -69,13 +69,13 @@ for (const [id, path] of [['collector@demo','/control'],['deoc@demo','/control']
 await staff('deoc@demo');
 await go('/control/alerts/alt-cyclone-daya', 4000);
 await check('IC-2 draft has no Publish button for DEOC', !(await ev(`[...document.querySelectorAll('button')].some(b => b.textContent.trim() === 'Publish')`)));
-await check('IC-2 UI says approval is needed first', await has("Publishing needs the Collector's approval first."));
+await check('IC-2 UI says approval is needed first', await has("Publishing needs the DEO's approval first."));
 await shot('ic-1-refused.png');
 
 await staff('collector@demo');
 await go('/control/alerts/alt-cyclone-daya', 4000);
 await click('Approve', 2500);
-await check('IC-2 Collector approves', await has('Approved. It can now be published.'));
+await check('IC-2 DEO approves', await has('Approved. It can now be published.'));
 
 await staff('deoc@demo');
 await go('/control/alerts/alt-cyclone-daya', 4000);

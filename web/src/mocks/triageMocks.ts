@@ -23,7 +23,7 @@ function current(id: string): SosDTO {
   return store.get(id) ?? { ...fixtures.getSos, id };
 }
 
-function log(id: string, action: string, actorName = 'DEOC Officer (demo)') {
+function log(id: string, action: string, actorName = 'DEOC Operator (demo)') {
   const list = history.get(id) ?? [];
   list.push({ id: `aud-mock-${++seq}`, actorKind: 'staff', actorName, action, entityType: 'sos', entityId: id, before: null, after: null, createdAt: Date.now() });
   history.set(id, list);

@@ -7,7 +7,7 @@ import { formatDistance } from '../../lib/geo';
 /** Buttons A4 may show. Derived only from the contracts state machine and the user's role. */
 export type TriageAction = 'verify' | 'duplicate' | 'assign' | 'verifyAssign' | 'escalate';
 
-/** Only DEOC and Block officers act on SOS requests; the Collector sees A4 read-only. */
+/** Only DEOC and Block officers act on SOS requests; the DEO sees A4 read-only. */
 export const TRIAGE_ROLES: readonly Role[] = ['deoc_officer', 'block_officer'];
 
 export function canTriage(role: Role | undefined | null): boolean {
@@ -26,7 +26,7 @@ export function legalActions(status: SosStatus, role: Role | undefined | null): 
   return out;
 }
 
-/** Control-room roles that may open A4 at all (Collector included, read-only). */
+/** Control-room roles that may open A4 at all (DEO included, read-only). */
 export const canViewTriage = (role: Role | undefined | null): boolean =>
   !!role && (CONTROL_ROLES as readonly Role[]).includes(role);
 

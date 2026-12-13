@@ -130,7 +130,7 @@ describe('villageTimeline', () => {
     expect(titles[6]).toBe('Medical SOS assigned to Volunteer (demo)');
     expect(titles.slice(7, 10).map((t) => t.split(':')[0])).toEqual(['Volunteer accepted', 'Volunteer on the way', 'Volunteer reached']);
     expect(titles[11]).toBe('Arakhakuda Multipurpose Cyclone Shelter: 180 of 400, water low, needs 200 drinking water packets');
-    expect(res.entries[0]!.actorName).toBe('DEOC Officer (demo)');
+    expect(res.entries[0]!.actorName).toBe('DEOC Operator (demo)');
     expect(res.entries[4]!.actorName).toMatch(/^Citizen \+91 90•••••001$/);
     // oldest first, ids unique
     const at = res.entries.map((e) => e.at);
@@ -197,8 +197,8 @@ describe('sitrep', () => {
 
     // officers: most active first; DEOC published + verified + assigned
     expect(r.officers[0]!.name).toBe('Volunteer (demo)');
-    expect(r.officers.find((o) => o.name === 'DEOC Officer (demo)')).toEqual({ name: 'DEOC Officer (demo)', role: 'deoc_officer', actions: 3 });
-    expect(r.officers.find((o) => o.name === 'Collector (demo)')?.actions).toBe(1);
+    expect(r.officers.find((o) => o.name === 'DEOC Operator (demo)')).toEqual({ name: 'DEOC Operator (demo)', role: 'deoc_officer', actions: 3 });
+    expect(r.officers.find((o) => o.name === 'DEO (demo)')?.actions).toBe(1);
     const counts = r.officers.map((o) => o.actions);
     expect([...counts].sort((a, b) => b - a)).toEqual(counts);
   });

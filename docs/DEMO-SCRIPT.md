@@ -27,8 +27,8 @@ Do **not** run `demo:reset` again after the phone has logged in. If you must, lo
 
 | # | Who | Do | Say (one line) |
 | --- | --- | --- | --- |
-| 1 | Driver | `/control/login` → **Demo quick switch** → **DEOC Officer**. | "This is the district control room in Puri." |
-| 2 | Driver | **Alerts** → open **Cyclone Daya** (draft). Point at the yellow **SIMULATED DRILL** banner and the Odia guidance marked **Reviewed**. Quick switch to **Collector** → **Approve**. Switch back to **DEOC Officer** → **Publish**. | "No warning goes out without the Collector's approval. The system enforces it: Publish is refused until it is approved." |
+| 1 | Driver | `/control/login` → **Demo quick switch** → **DEOC Operator**. | "This is the district control room in Puri." |
+| 2 | Driver | **Alerts** → open **Cyclone Daya** (draft). Point at the yellow **SIMULATED DRILL** banner and the Odia guidance marked **Reviewed**. Quick switch to **DEO** → **Approve**. Switch back to **DEOC Operator** → **Publish**. | "No warning goes out without the DEO's approval. The system enforces it: Publish is refused until it is approved." |
 | 3 | Phone | Pull down to refresh Home. The red alert card appears in Odia. | "Within seconds the warning is on a villager's phone, in Odia." |
 | 4 | Phone → Driver | Tap **I have received this**. Driver opens **Dashboard**: **Villages acknowledged** goes up, and the activity feed shows it. | "Officers now know who has seen the warning, and which village has not." |
 | 5 | Phone | Show the **For your household · Elderly person** card at the top, then tap **Listen**. | "Guidance is personalised to the household, and can be read out loud." |
@@ -37,8 +37,8 @@ Do **not** run `demo:reset` again after the phone has logged in. If you must, lo
 | 8 | Driver | Click the SOS → **Verify and assign** → **Volunteer**. | "The officer checks it and gives it to the nearest volunteer." |
 | 9 | Driver | Quick switch to **Volunteer** → open the task → **Accept task** → **On the way** → **Reached** → write "Taken to shelter" → **Mark resolved**. | "The volunteer updates the task from the field." |
 | 10 | Phone | **My requests** → **Show progress**: every step with times, then **Help reached you. Stay safe.** | "The family can see that help is coming, and when it arrived." |
-| 11 | Driver | Quick switch to **Shelter manager** → occupancy **180** of 400, water **Low** → **Save and mark verified now**. Switch to **DEOC Officer** → **Shelters & acks**: the shelter is **Filling**, verified just now. | "Shelter readiness is checked, not assumed." |
-| 12 | Driver | **Timeline & SITREP** → **Generate SITREP** → **Print / Save as PDF**. | "And the situation report for the Collector is one click: verified actions, pending items, officers." |
+| 11 | Driver | Quick switch to **Shelter manager** → occupancy **180** of 400, water **Low** → **Save and mark verified now**. Switch to **DEOC Operator** → **Shelters & acks**: the shelter is **Filling**, verified just now. | "Shelter readiness is checked, not assumed." |
+| 12 | Driver | **Timeline & SITREP** → **Generate SITREP** → **Print / Save as PDF**. | "And the situation report for the DEO is one click: verified actions, pending items, officers." |
 
 Close: *"One traceable flow, from warning to acknowledgement, SOS to resolution, and the report. It works offline, in Odia, on phones people already own."*
 

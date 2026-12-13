@@ -24,8 +24,8 @@ export const SEED = {
 
 /** Staff accounts for the demo quick switch. Password is set by the seed (see README), never shipped here. */
 export const DEMO_STAFF_ACCOUNTS: readonly { identifier: string; name: string; role: Role; label: string }[] = [
-  { identifier: 'collector@demo', name: 'Collector (demo)', role: 'collector', label: 'Collector · Puri' },
-  { identifier: 'deoc@demo', name: 'DEOC Officer (demo)', role: 'deoc_officer', label: 'DEOC Officer · Puri' },
+  { identifier: 'collector@demo', name: 'DEO (demo)', role: 'collector', label: 'DEO · Puri' },
+  { identifier: 'deoc@demo', name: 'DEOC Operator (demo)', role: 'deoc_officer', label: 'DEOC Operator · Puri' },
   { identifier: 'block@demo', name: 'Block Officer (demo)', role: 'block_officer', label: 'Block Officer · Brahmagiri' },
   { identifier: 'volunteer@demo', name: 'Volunteer (demo)', role: 'volunteer', label: 'Volunteer · Arakhakuda' },
   { identifier: 'shelter@demo', name: 'Shelter Manager (demo)', role: 'shelter_manager', label: 'Shelter Manager · Arakhakuda' },

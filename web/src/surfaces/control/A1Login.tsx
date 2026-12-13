@@ -15,7 +15,7 @@ import { homePathFor, isControlRole, isFieldRole, useSession } from '../../state
 const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
 
 /**
- * MOCK ONLY: the demoSwitch fixture always returns the Collector. While that route is mocked,
+ * MOCK ONLY: the demoSwitch fixture always returns the DEO. While that route is mocked,
  * give the returned user the chosen account's role and area so the quick switch visibly works.
  * Once demoSwitch is live, the real API returns the right user and this is skipped.
  */

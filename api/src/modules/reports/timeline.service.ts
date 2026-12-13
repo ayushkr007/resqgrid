@@ -117,7 +117,7 @@ export function villageTimeline(ctx: AppContext, actor: StaffActor, villageId: s
         const reason = typeof after.reason === 'string' ? `: ${after.reason}` : '';
         kind = 'sos.escalated';
         title = after.to === 'seoc' ? `${label} routed to SEOC${reason}`
-          : after.to === 'collector' ? `${label} escalated to Collector${reason}`
+          : after.to === 'collector' ? `${label} escalated to the DEO${reason}`
           : `${label} escalated by the volunteer`;
         break;
       }

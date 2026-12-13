@@ -161,7 +161,7 @@ export function approveAlert(ctx: AppContext, actor: StaffActor, id: string) {
 export function publishAlert(ctx: AppContext, actor: StaffActor, id: string) {
   const { db } = ctx;
   const row = alertInArea(db, actor, id);
-  if (row.status === 'draft') throw new ConflictError('The Collector must approve this alert first');
+  if (row.status === 'draft') throw new ConflictError('The DEO must approve this alert first');
   if (row.status !== 'approved') throw new ConflictError('Only approved alerts can be published');
   const now = Date.now();
   if (row.expires_at <= now) throw new ConflictError('This alert has already expired');

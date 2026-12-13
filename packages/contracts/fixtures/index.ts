@@ -32,18 +32,18 @@ const villageA = { id: SEED.villageA, name: 'Arakhakuda', nameOr: 'ଆରଖକ�
 const villageB = { id: SEED.villageB, name: 'Puri village B (TBC)', nameOr: 'ଗ୍ରାମ B', lat: 19.76, lng: 85.65, ...ref };
 
 const staff = {
-  collector: { id: SEED.users.collector, name: 'Collector (demo)', role: 'collector' as const, jurisdiction: { type: 'district' as const, id: SEED.district, name: 'Puri' } },
-  deoc: { id: SEED.users.deoc, name: 'DEOC Officer (demo)', role: 'deoc_officer' as const, jurisdiction: { type: 'district' as const, id: SEED.district, name: 'Puri' } },
+  collector: { id: SEED.users.collector, name: 'DEO (demo)', role: 'collector' as const, jurisdiction: { type: 'district' as const, id: SEED.district, name: 'Puri' } },
+  deoc: { id: SEED.users.deoc, name: 'DEOC Operator (demo)', role: 'deoc_officer' as const, jurisdiction: { type: 'district' as const, id: SEED.district, name: 'Puri' } },
 };
 
 const vul = { elderly: true, disability: false, pregnant: false, children: false };
 const profile = { ...vul, fisherfolk: true, farmer: false };
 
 const guidance = [
-  { id: 'gdn-1', alertId: SEED.alertDraft, phase: 'before' as const, profileKey: 'general' as const, lang: 'en' as const, title: 'Prepare to evacuate', body: 'Pack documents, medicines and drinking water. Go to the nearest cyclone shelter when told.', audioUrl: null, aiDrafted: false, reviewedBy: 'Collector (demo)', reviewedAt: T0 },
-  { id: 'gdn-2', alertId: SEED.alertDraft, phase: 'before' as const, profileKey: 'general' as const, lang: 'or' as const, title: 'ଘର ଛାଡ଼ିବାକୁ ପ୍ରସ୍ତୁତ ହୁଅନ୍ତୁ', body: 'ଜରୁରୀ ଦସ୍ତାବିଜ, ଔଷଧ ଓ ପାନୀୟ ଜଳ ସାଙ୍ଗରେ ରଖନ୍ତୁ।', audioUrl: null, aiDrafted: false, reviewedBy: 'Collector (demo)', reviewedAt: T0 },
-  { id: 'gdn-3', alertId: SEED.alertDraft, phase: 'before' as const, profileKey: 'fisherfolk' as const, lang: 'en' as const, title: 'Do not go to sea', body: 'All fishing must stop. Secure boats and nets above the high-tide line.', audioUrl: null, aiDrafted: false, reviewedBy: 'Collector (demo)', reviewedAt: T0 },
-  { id: 'gdn-4', alertId: SEED.alertDraft, phase: 'before' as const, profileKey: 'elderly' as const, lang: 'en' as const, title: 'Arrange help early', body: 'Tell your village volunteer now if an elderly person needs help to reach the shelter.', audioUrl: null, aiDrafted: false, reviewedBy: 'Collector (demo)', reviewedAt: T0 },
+  { id: 'gdn-1', alertId: SEED.alertDraft, phase: 'before' as const, profileKey: 'general' as const, lang: 'en' as const, title: 'Prepare to evacuate', body: 'Pack documents, medicines and drinking water. Go to the nearest cyclone shelter when told.', audioUrl: null, aiDrafted: false, reviewedBy: 'DEO (demo)', reviewedAt: T0 },
+  { id: 'gdn-2', alertId: SEED.alertDraft, phase: 'before' as const, profileKey: 'general' as const, lang: 'or' as const, title: 'ଘର ଛାଡ଼ିବାକୁ ପ୍ରସ୍ତୁତ ହୁଅନ୍ତୁ', body: 'ଜରୁରୀ ଦସ୍ତାବିଜ, ଔଷଧ ଓ ପାନୀୟ ଜଳ ସାଙ୍ଗରେ ରଖନ୍ତୁ।', audioUrl: null, aiDrafted: false, reviewedBy: 'DEO (demo)', reviewedAt: T0 },
+  { id: 'gdn-3', alertId: SEED.alertDraft, phase: 'before' as const, profileKey: 'fisherfolk' as const, lang: 'en' as const, title: 'Do not go to sea', body: 'All fishing must stop. Secure boats and nets above the high-tide line.', audioUrl: null, aiDrafted: false, reviewedBy: 'DEO (demo)', reviewedAt: T0 },
+  { id: 'gdn-4', alertId: SEED.alertDraft, phase: 'before' as const, profileKey: 'elderly' as const, lang: 'en' as const, title: 'Arrange help early', body: 'Tell your village volunteer now if an elderly person needs help to reach the shelter.', audioUrl: null, aiDrafted: false, reviewedBy: 'DEO (demo)', reviewedAt: T0 },
 ];
 
 const alertBase = {
@@ -56,8 +56,8 @@ const alertBase = {
   issuedAt: T0,
   expiresAt: T0 + 24 * HOUR,
   demoSimulated: true as const,
-  createdBy: 'DEOC Officer (demo)',
-  approvedBy: 'Collector (demo)',
+  createdBy: 'DEOC Operator (demo)',
+  approvedBy: 'DEO (demo)',
   approvedAt: T0 + 10 * MIN,
   publishedAt: T0 + 15 * MIN,
   cancelReason: null,
@@ -98,7 +98,7 @@ const task = {
   villageName: 'Arakhakuda',
   assigneeUserId: SEED.users.volunteer,
   assigneeName: 'Volunteer (demo)',
-  assignedByName: 'DEOC Officer (demo)',
+  assignedByName: 'DEOC Operator (demo)',
   title: 'Medical help: 2 people, elderly',
   titleOr: 'ଚିକିତ୍ସା ସହାୟତା: ୨ ଜଣ, ବୟସ୍କ',
   priority: 'high' as const,
@@ -230,17 +230,17 @@ export const fixtures: { [K in RouteKey]: RouteRes<K> } = {
     unacknowledged: [coverageB],
     activity: [
       { id: 'aud-2', actorName: 'Citizen +91 90•••••001', action: 'sos.create', entityType: 'sos', entityId: sos.id, createdAt: sos.receivedAt },
-      { id: 'aud-1', actorName: 'DEOC Officer (demo)', action: 'alert.publish', entityType: 'alert', entityId: SEED.alertDraft, createdAt: T0 + 15 * MIN },
+      { id: 'aud-1', actorName: 'DEOC Operator (demo)', action: 'alert.publish', entityType: 'alert', entityId: SEED.alertDraft, createdAt: T0 + 15 * MIN },
     ],
   },
   villageTimeline: {
     villageId: SEED.villageA,
     villageName: 'Arakhakuda',
     entries: [
-      { id: 'tl-1', at: T0 + 15 * MIN, kind: 'alert.published', title: 'Cyclone Daya warning published (SIMULATED)', actorName: 'DEOC Officer (demo)', entityType: 'alert', entityId: SEED.alertDraft },
+      { id: 'tl-1', at: T0 + 15 * MIN, kind: 'alert.published', title: 'Cyclone Daya warning published (SIMULATED)', actorName: 'DEOC Operator (demo)', entityType: 'alert', entityId: SEED.alertDraft },
       { id: 'tl-2', at: T0 + 20 * MIN, kind: 'ack', title: '12 citizens acknowledged', actorName: 'Citizens', entityType: 'alert', entityId: SEED.alertDraft },
       { id: 'tl-3', at: sos.receivedAt, kind: 'sos.received', title: 'Medical SOS, 2 people', actorName: 'Citizen +91 90•••••001', entityType: 'sos', entityId: sos.id },
-      { id: 'tl-4', at: T0 + 47 * MIN, kind: 'sos.assigned', title: 'Assigned to Volunteer (demo)', actorName: 'DEOC Officer (demo)', entityType: 'sos', entityId: sos.id },
+      { id: 'tl-4', at: T0 + 47 * MIN, kind: 'sos.assigned', title: 'Assigned to Volunteer (demo)', actorName: 'DEOC Operator (demo)', entityType: 'sos', entityId: sos.id },
     ],
   },
   sitrep: {
@@ -251,13 +251,13 @@ export const fixtures: { [K in RouteKey]: RouteRes<K> } = {
     unverified: ['1 SOS awaiting verification'],
     pending: ['Puri village B has not acknowledged the warning'],
     officers: [
-      { name: 'DEOC Officer (demo)', role: 'deoc_officer', actions: 4 },
+      { name: 'DEOC Operator (demo)', role: 'deoc_officer', actions: 4 },
       { name: 'Volunteer (demo)', role: 'volunteer', actions: 2 },
     ],
     generatedAt: T0 + 2 * HOUR,
   },
   audit: [
-    { id: 'aud-3', actorKind: 'staff', actorName: 'DEOC Officer (demo)', action: 'sos.assign', entityType: 'sos', entityId: sos.id, before: { status: 'verified' }, after: { status: 'assigned' }, createdAt: sosAssigned.assignedAt },
+    { id: 'aud-3', actorKind: 'staff', actorName: 'DEOC Operator (demo)', action: 'sos.assign', entityType: 'sos', entityId: sos.id, before: { status: 'verified' }, after: { status: 'assigned' }, createdAt: sosAssigned.assignedAt },
   ],
 };
 

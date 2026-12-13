@@ -9,7 +9,7 @@ One installable app with three surfaces:
 | --- | --- | --- | --- |
 | Citizen | Residents, fisherfolk, farmers, families | Own phone | Mobile number + OTP, or guest SOS without login |
 | Field | Volunteer / VDMC, shelter manager | Phone | Staff account |
-| Control room | DEOC / Block officer, Collector | Laptop | Staff account |
+| Control room | DEOC / Block officer, DEO | Laptop | Staff account |
 
 Stack (slide 7, unchanged): React + Vite, Tailwind CSS, Node.js + Express, SQLite, PWA + Service Workers, IndexedDB, Leaflet.
 
@@ -124,14 +124,14 @@ Each prints PASS/FAIL per check and exits 1 on any failure. They change the demo
 
 ## AI guidance draft (optional)
 
-Off by default (`AI_PROVIDER=none`): pre-written guidance is used. To turn it on, put `AI_PROVIDER=anthropic` and `AI_API_KEY=<your key>` in `api/.env` (never commit it), restart the API, then check once with `cd api && npx tsx --env-file-if-exists=.env scripts/ai-smoke.ts`. Drafts use `claude-opus-5-5` with server-side refusal fallback; every AI line must be reviewed by a person before the Collector can approve.
+Off by default (`AI_PROVIDER=none`): pre-written guidance is used. To turn it on, put `AI_PROVIDER=anthropic` and `AI_API_KEY=<your key>` in `api/.env` (never commit it), restart the API, then check once with `cd api && npx tsx --env-file-if-exists=.env scripts/ai-smoke.ts`. Drafts use `claude-opus-5-5` with server-side refusal fallback; every AI line must be reviewed by a person before the DEO can approve.
 
 ## Demo accounts
 
 | Who | Login | Password / code |
 | --- | --- | --- |
-| Collector · Puri | `collector@demo` | `demo123` |
-| DEOC Officer · Puri | `deoc@demo` | `demo123` |
+| DEO · Puri | `collector@demo` | `demo123` |
+| DEOC Operator · Puri | `deoc@demo` | `demo123` |
 | Block Officer · Brahmagiri | `block@demo` | `demo123` |
 | Volunteer · Arakhakuda | `volunteer@demo` | `demo123` |
 | Shelter Manager · Arakhakuda | `shelter@demo` | `demo123` |

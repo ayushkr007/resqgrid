@@ -242,7 +242,7 @@ describe('alert lifecycle', () => {
 
     const early = await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/publish`).set(auth(deoc));
     expect(early.status).toBe(409);
-    expect(errOf(early).message).toBe('The Collector must approve this alert first');
+    expect(errOf(early).message).toBe('The DEO must approve this alert first');
   });
 
   it('draft → approved → published → cancelled, with names and audit', async () => {
@@ -251,12 +251,12 @@ describe('alert lifecycle', () => {
     const created = data('createAlert', await request(app).post(`${BASE}/alerts`).set(auth(deoc)).send(newAlert())) as
       { id: string; status: string; createdBy: string; demoSimulated: boolean; guidance: { reviewedBy: string; aiDrafted: boolean }[] };
     expect(created.status).toBe('draft');
-    expect(created.createdBy).toBe('DEOC Officer (demo)');
+    expect(created.createdBy).toBe('DEOC Operator (demo)');
     expect(created.demoSimulated).toBe(true);
-    expect(created.guidance[0]).toMatchObject({ reviewedBy: 'DEOC Officer (demo)', aiDrafted: false });
+    expect(created.guidance[0]).toMatchObject({ reviewedBy: 'DEOC Operator (demo)', aiDrafted: false });
 
     const approved = data('approveAlert', await request(app).post(`${BASE}/alerts/${created.id}/approve`).set(auth(collector))) as { status: string; approvedBy: string };
-    expect(approved).toMatchObject({ status: 'approved', approvedBy: 'Collector (demo)' });
+    expect(approved).toMatchObject({ status: 'approved', approvedBy: 'DEO (demo)' });
 
     const edit = await request(app).put(`${BASE}/alerts/${created.id}`).set(auth(deoc)).send(newAlert());
     expect(edit.status).toBe(409);
@@ -291,7 +291,7 @@ describe('alert lifecycle', () => {
 
     const reviewed = data('reviewGuidance', await request(app).put(`${BASE}/guidance/gdn-1`).set(auth(collector))
       .send({ phase: 'before', profileKey: 'general', lang: 'en', title: 'Prepare to leave', body: 'Pack documents and water.' })) as { aiDrafted: boolean; reviewedBy: string };
-    expect(reviewed).toMatchObject({ aiDrafted: true, reviewedBy: 'Collector (demo)' });
+    expect(reviewed).toMatchObject({ aiDrafted: true, reviewedBy: 'DEO (demo)' });
     expect((await request(app).post(`${BASE}/alerts/${SEED.alertDraft}/approve`).set(auth(collector))).status).toBe(200);
   });
 
@@ -447,7 +447,7 @@ describe('acknowledgements, coverage and dashboard', () => {
     const d = data('dashboard', await request(app).get(`${BASE}/dashboard?jurisdictionId=${SEED.district}`).set(auth(deoc))) as unknown as
       { activity: { actorName: string; action: string }[] };
     expect(d.activity[0]).toMatchObject({ action: 'ack.confirm', actorName: 'Citizen +91 90•••••001' });
-    expect(d.activity.some((a) => a.action === 'alert.publish' && a.actorName === 'DEOC Officer (demo)')).toBe(true);
+    expect(d.activity.some((a) => a.action === 'alert.publish' && a.actorName === 'DEOC Operator (demo)')).toBe(true);
   });
 });
 

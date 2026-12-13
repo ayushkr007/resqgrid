@@ -6,7 +6,7 @@ function expired(expiresAt: number | null): boolean {
   return expiresAt !== null && expiresAt <= Date.now();
 }
 
-/** Control-room routes: Collector, DEOC or Block officer only. */
+/** Control-room routes: DEO (collector role), DEOC operator or Block officer only. */
 export function RequireControl() {
   const { actorKind, staff, expiresAt } = useSession();
   const location = useLocation();

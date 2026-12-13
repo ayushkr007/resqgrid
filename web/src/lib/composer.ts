@@ -151,7 +151,7 @@ export function aiSummary(rows: readonly GuidanceRow[]): { total: number; pendin
   return { total: ai.length, pending: ai.filter((r) => r.status === 'aiDraft').length };
 }
 
-/** The Collector cannot approve (and the draft should not be re-saved) while AI drafts are unreviewed. */
+/** The DEO cannot approve (and the draft should not be re-saved) while AI drafts are unreviewed. */
 export const approveBlocked = (rows: readonly GuidanceRow[]): boolean => rows.some((r) => r.status === 'aiDraft');
 
 /**

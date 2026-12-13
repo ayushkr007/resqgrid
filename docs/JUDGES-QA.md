@@ -5,13 +5,13 @@ Answer in two or three sentences, then stop. If you don't know, say so and say h
 ## Safety and the government chain
 
 **Could someone send a fake cyclone warning?**
-No. Only a Collector account can approve a warning and only a DEOC officer can publish it. The server refuses Publish until there is an approval, and every step is in the audit log with who did it and when. In this prototype every alert is a SIMULATED DRILL, and the banner is on every screen.
+No. Only a DEO account can approve a warning and only a DEOC operator can publish it. The server refuses Publish until there is an approval, and every step is in the audit log with who did it and when. In this prototype every alert is a SIMULATED DRILL, and the banner is on every screen.
 
 **Does this replace OSDMA / SATARK / SACHET?**
 No. Those systems forecast and send the warning. ResQGrid covers what happens after the warning reaches the village: who acknowledged it, which shelter is ready, who needs help, and whether that help arrived. In a real rollout the warning would come in from the official source instead of being typed in.
 
 **Who sees what?**
-Each officer sees only their area. A block officer sees one block, and the Collector and DEOC see the whole district. Volunteers see only the tasks given to them. Citizens see only their own requests.
+Each officer sees only their area. A block officer sees one block, and the DEO and DEOC see the whole district. Volunteers see only the tasks given to them. Citizens see only their own requests.
 
 **What about fake or prank SOS requests?**
 Every SOS is checked by an officer (**Verify**) before a volunteer is sent. A logged-in citizen's number is verified by OTP, so the officer can call back. The same request sent twice from one phone is stored once.
@@ -43,7 +43,7 @@ Every screen and message has Odia text. A native speaker is reviewing all 705 st
 ## AI
 
 **Where is the AI, and can it make mistakes?**
-The officer can ask AI (Claude) to simplify and translate the guidance into Odia and English. Every AI line is marked as AI-written, and the Collector cannot approve the alert until a person has reviewed each one. If AI is unavailable, pre-written, reviewed guidance is used. In today's demo the guidance is pre-written; we don't present it as live AI.
+The officer can ask AI (Claude) to simplify and translate the guidance into Odia and English. Every AI line is marked as AI-written, and the DEO cannot approve the alert until a person has reviewed each one. If AI is unavailable, pre-written, reviewed guidance is used. In today's demo the guidance is pre-written; we don't present it as live AI.
 
 ## Login and SMS
 

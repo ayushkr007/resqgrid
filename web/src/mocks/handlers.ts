@@ -24,7 +24,7 @@ function alertFromBody(body: Record<string, unknown>, base: AlertDTO): AlertDTO 
     ? (body.guidance as Record<string, unknown>[]).map((gd, i) => ({
         id: `gdn-mock-${i}`, alertId: base.id, phase: gd.phase, profileKey: gd.profileKey, lang: gd.lang,
         title: gd.title, body: gd.body, audioUrl: (gd.audioUrl as string | undefined) ?? null,
-        aiDrafted: false, reviewedBy: 'DEOC Officer (demo)', reviewedAt: Date.now(),
+        aiDrafted: false, reviewedBy: 'DEOC Operator (demo)', reviewedAt: Date.now(),
       }))
     : base.guidance;
   return {
@@ -65,7 +65,7 @@ const overrides: Partial<Record<RouteKey, Override>> = {
   approveAlert: () => {
     const a = currentAlert();
     if (a.guidance.some((g) => g.aiDrafted && !g.reviewedBy)) throw new MockError('CONFLICT', 'Review all AI-drafted guidance first', 409);
-    return (mockAlert = { ...a, status: 'approved', approvedBy: 'Collector (demo)', approvedAt: Date.now() });
+    return (mockAlert = { ...a, status: 'approved', approvedBy: 'DEO (demo)', approvedAt: Date.now() });
   },
   draftGuidance: async () => {
     await new Promise((r) => setTimeout(r, 1500)); // the real call takes 10–40 s
@@ -83,7 +83,7 @@ const overrides: Partial<Record<RouteKey, Override>> = {
     const a = currentAlert();
     const old = a.guidance.find((g) => g.id === id);
     if (!old) throw new MockError('NOT_FOUND', 'Guidance not found', 404);
-    const updated: GuidanceDTO = { ...old, title: body.title ?? old.title, body: body.body ?? old.body, reviewedBy: 'DEOC Officer (demo)', reviewedAt: Date.now() };
+    const updated: GuidanceDTO = { ...old, title: body.title ?? old.title, body: body.body ?? old.body, reviewedBy: 'DEOC Operator (demo)', reviewedAt: Date.now() };
     mockAlert = { ...a, guidance: a.guidance.map((g) => (g.id === id ? updated : g)) };
     return updated;
   },

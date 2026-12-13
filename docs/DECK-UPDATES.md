@@ -7,7 +7,7 @@ Rule for every slide: claim only what the demo shows. Where something is planned
 ## Changes to existing slides
 
 ### Slide 6: Proposed solution
-- **01 Input:** "Authorities import an official cyclone warning" → **"An officer enters the official warning (source, severity, issue time, target villages). The Collector approves; only then can the DEOC publish."** (We did not build an import from IMD or SACHET; it is typed in.)
+- **01 Input:** "Authorities import an official cyclone warning" → **"An officer enters the official warning (source, severity, issue time, target villages). The DEO approves; only then can the DEOC publish."** (We did not build an import from IMD or SACHET; it is typed in.)
 - **02 Personalise:** keep. Add at the end: **"Every AI line is reviewed by a person before approval; pre-written guidance is the fallback."** Audio: "with audio" → **"read aloud in Odia on the phone"**.
 - **03 Prepare:** add **"Citizens log in with mobile number + OTP; anyone can send an emergency SOS without login; volunteers can sign up residents who have no smartphone."**
 
@@ -42,7 +42,7 @@ Strip of numbers along the bottom:
 
 ### New slide after "What we built": "Safety by design"
 - Every alert is a **SIMULATED DRILL** in this prototype, and the banner is on every screen.
-- **Two-person rule:** the Collector approves, the DEOC publishes. The server enforces it.
+- **Two-person rule:** the DEO approves, the DEOC publishes. The server enforces it.
 - AI text can't be approved until a person reviews it.
 - Officers see only their own area, and every action is in an audit log.
 - An SOS is shown as sent only after the server confirms it.

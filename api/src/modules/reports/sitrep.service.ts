@@ -147,7 +147,7 @@ export function buildSitrep(ctx: AppContext, actor: StaffActor, req: { jurisdict
     pending.push(`${sosTitle(s.type, s.people_count)}, ${s.village_name}: ${SOS_STATUS_LABEL[s.status]}${s.assignee_name ? ` (${s.assignee_name})` : ''}, open ${minutesBetween(s.received_at, now)} min.`);
   }
   for (const s of sos.filter((x) => x.status === 'escalated')) {
-    const where = s.escalated_to === 'seoc' ? 'routed to SEOC' : s.escalated_to === 'collector' ? 'escalated to the Collector' : 'escalated by the volunteer';
+    const where = s.escalated_to === 'seoc' ? 'routed to SEOC' : s.escalated_to === 'collector' ? 'escalated to the DEO' : 'escalated by the volunteer';
     pending.push(`${sosTitle(s.type, s.people_count)}, ${s.village_name}: ${where}${s.escalation_reason ? ` (${s.escalation_reason})` : ''} — awaiting decision.`);
   }
   for (const s of shelters) {

@@ -239,7 +239,7 @@ function Stakeholders() {
     { icon: 'heart', name: 'Field volunteers', note: 'On-ground help and assisted sign-up' },
     { icon: 'home', name: 'Shelter managers', note: 'Occupancy, supplies and readiness' },
     { icon: 'phone', name: 'Citizens', note: 'Alerts, guidance and SOS on their phone' },
-    { icon: 'shield', name: 'District authorities', note: 'Collector approval and situation reports' },
+    { icon: 'shield', name: 'District authorities', note: 'DEO approval and situation reports' },
   ];
   return (
     <section aria-labelledby="lp-stake" className="mx-auto mt-12 max-w-6xl px-4 sm:px-6">
@@ -306,7 +306,7 @@ function Challenge() {
 
 function Features() {
   const features: { icon: LIconName; title: string; points: string[] }[] = [
-    { icon: 'bell', title: 'Early Warning and Alerts', points: ['Create alerts; the Collector approves before publishing', 'Safety guidance in Odia and English, read aloud', 'Reaches citizens in the target villages', 'Village-level acknowledgement tracking'] },
+    { icon: 'bell', title: 'Early Warning and Alerts', points: ['Create alerts; the DEO approves before publishing', 'Safety guidance in Odia and English, read aloud', 'Reaches citizens in the target villages', 'Village-level acknowledgement tracking'] },
     { icon: 'sos', title: 'SOS and Offline-first Requests', points: ['Citizens send emergency requests', 'Saved on the phone when offline', 'Sent automatically when the network returns', 'Status tracked until help arrives'] },
     { icon: 'home', title: 'Shelter Management', points: ['Find the nearest shelter', 'Capacity and current occupancy', 'Ready, Filling, Full or Stale status', 'Facilities and supply levels'] },
     { icon: 'box', title: 'Resource Tracking', points: ['Water, food and medical stock per shelter', 'Shelters list what they need', 'Low and out-of-stock items stand out', 'Helps officers decide where to send relief'] },
@@ -362,7 +362,7 @@ function ChallengeAndSolution() {
 function HowItWorks() {
   const steps: { n: string; icon: LIconName; title: string; body: string }[] = [
     { n: '01', icon: 'radar', title: 'Detect', body: 'Officers take the cyclone warning from trusted official sources and record its source and issue time.' },
-    { n: '02', icon: 'bell', title: 'Alert', body: 'After the Collector approves, at-risk villages are notified and every acknowledgement is counted.' },
+    { n: '02', icon: 'bell', title: 'Alert', body: 'After the DEO approves, at-risk villages are notified and every acknowledgement is counted.' },
     { n: '03', icon: 'route', title: 'Coordinate', body: 'SOS requests are verified, routed to volunteers and tracked alongside shelters and supplies.' },
     { n: '04', icon: 'checkCircle', title: 'Respond', body: 'Field teams update each task until it is resolved, and the situation report is one click.' },
   ];
@@ -406,7 +406,7 @@ function HowItWorks() {
 function Roles() {
   const roles: { icon: LIconName; title: string; who: string; points: string[]; cta: string; to: string; tint: string }[] = [
     {
-      icon: 'building', title: 'Admin / Control Room', who: 'For DEOC officers, Block officers and the Collector.', tint: 'bg-teal-50 ring-teal-100',
+      icon: 'building', title: 'Admin / Control Room', who: 'For DEOC operators, Block officers and the DEO (District Emergency Officer).', tint: 'bg-teal-50 ring-teal-100',
       points: ['Monitor the disaster situation', 'Create, review, approve and publish alerts', 'Verify and prioritise SOS requests', 'Assign volunteers', 'Monitor shelters and supplies', 'Generate Situation Reports (SITREPs)'],
       cta: 'Control Room Access', to: '/control/login',
     },
