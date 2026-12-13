@@ -62,7 +62,7 @@ await size(1280, 860);
 for (const [id, path] of [['deo@demo','/control'],['deocop@demo','/control'],['block@demo','/control'],['volunteer@demo','/field'],['shelter@demo','/field']]) {
   await staff(id);
   const p = await ev('location.pathname');
-  await check(`IC-1 ${id} → ${path} (got ${p})`, p.startsWith(path));
+  await check(`IC-1 ${id} → ${path} (got ${p})`, p === path);
 }
 
 // ── IC-2: publish blocked before approval ──

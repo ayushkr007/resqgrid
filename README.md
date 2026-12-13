@@ -94,6 +94,13 @@ Full target structure: plan doc section 17.
 - Messages in the team channel use three types only: `CONTRACT-CHANGE`, `BLOCKED`, `CHECKPOINT`.
 - Never commit `.env`, the database file, or real phone numbers.
 
+## Live deployment
+
+- **Website (Vercel):** https://resqgrid-eta.vercel.app — `vercel.json`; `/api/*` is forwarded to the API.
+- **API (Render, free plan):** https://resqgrid-api-teu5.onrender.com/api/v1/health — `render.yaml`; demo data is reloaded on every start; sleeps after ~15 min idle (first request then takes 30–60 s).
+- **Redeploy the website:** `npx vercel --prod` from the repo root (`.vercelignore` keeps secrets, the API code and `research/` out of the upload). Render redeploys the API on every push to `main`.
+- Public demo of a SIMULATED DRILL with demo logins; not for real use.
+
 ## Demo day
 
 - **Stage script, recovery steps, backup video:** [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md)

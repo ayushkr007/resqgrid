@@ -1,7 +1,6 @@
 # Never upload secrets, local data, certificates or research material.
 .env
 .env.*
-!web/.env.production
 **/.env
 **/.env.*
 .certs/
@@ -14,3 +13,15 @@ web/dist/
 *.db
 *.db-*
 .claude/
+# The API runs on Render. Vercel treats code under /api as serverless functions, so upload
+# only api/package.json (needed by the npm workspace install), never the server code.
+api/src/
+api/test/
+api/scripts/
+api/migrations/
+api/tsconfig.json
+api/vitest.config.*
+
+# Keep the public build flags (VITE_API_MODE=live, VITE_DEMO_MODE=true; no secrets). Must stay LAST
+# so no earlier .env rule hides it.
+!web/.env.production
